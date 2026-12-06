@@ -1,0 +1,265 @@
+<!--{"file":"parsing.html","title":"ניתוח תחבירי","order":9,"num":9}-->
+<section id="syntax">
+<h2>תחביר ומרכיבים</h2>
+<p>״תחביר״ (<bdi dir="ltr">syntax</bdi>) בא מהיוונית <bdi dir="ltr">syntaxis</bdi>, ״סידור יחד״: הדרך שבה מילים מסודרות במשפט. ״<bdi dir="ltr">parsing</bdi>״ בא מהלטינית <bdi dir="ltr">pars</bdi>, ״חלק״ (כמו ב-<bdi dir="ltr">part of speech</bdi>). תחביר חוקר את המבנה של שפה טבעית. ההנחה: לשפה יש מבנה, ולא כל רצף מילים תקין. ״<bdi dir="ltr">can you see this picture?</bdi>״ תקין, ״<bdi dir="ltr">*this you picture see can?</bdi>״ לא (הכוכבית מסמנת משפט לא דקדוקי). נוח לחשוב על המבנה כעל עץ.</p>
+<h3>מרכיבים (constituents)</h3>
+<p>משפט מתחלק ל<strong>מרכיבים:</strong> קבוצות מילים שמתנהגות כיחידה אחת ושייכות לקטגוריה בדקדוק. ב-<bdi dir="ltr">All the roads lead to ___</bdi> אפשר להכניס <bdi dir="ltr">Rome</bdi>, <bdi dir="ltr">the Dead Sea</bdi>, <bdi dir="ltr">my cousin’s house</bdi>, <bdi dir="ltr">the big old house on the hill</bdi>: כולם <b>צירוף שמני</b> (NP), שיכול לשמש נושא, מושא ישיר או מושא עקיף.</p>
+<ul><li><strong>ראיה 1: מופיעים בסביבות תחביריות דומות</strong> (למשל לפני פועל או אחריו): <bdi dir="ltr">three parties from Brooklyn (NP) arrive</bdi>, <bdi dir="ltr">Maya (NP) brought me (NP) a very interesting book (NP) last night (NP)</bdi>.</li>
+<li><strong>ראיה 2: אפשר להזיז אותם כיחידה:</strong> <bdi dir="ltr">on September 15th (PP)</bdi> יכול לבוא בתחילת המשפט, בסופו או באמצע.</li></ul>
+<div class="tbl"><table><tr><th>צירוף</th><th>ראש הצירוף</th><th>דוגמאות</th></tr>
+<tr><td>NP (שמני)</td><td>שם עצם או כינוי</td><td><bdi dir="ltr">houses, old houses, the big old houses on the hill, she, I</bdi></td></tr>
+<tr><td>VP (פועלי)</td><td>פועל</td><td><bdi dir="ltr">visited, visited the houses yesterday, surprisingly visited the houses</bdi></td></tr>
+<tr><td>AP (תוארי)</td><td>שם תואר</td><td><bdi dir="ltr">high, rather high, much higher than me</bdi></td></tr>
+<tr><td>PP (יחס)</td><td>מילת יחס</td><td><bdi dir="ltr">on time, in the morning, at the station</bdi></td></tr></table></div>
+</section>
+
+<section id="parsing">
+<h2>ניתוח תחבירי (constituency parsing)</h2>
+<p>ניתוח תחבירי הוא שיוך מבנה תחבירי למשפט. יש שני סוגים: <strong>מבנה מרכיבים</strong> (נושא הפרק) ו<strong>מבנה תלויות</strong>.</p>
+<figure class="fig"><svg viewBox="0 0 420 250" style="max-width:420px"><g font-size="14" text-anchor="middle" class="mono">
+<text x="180" y="25" class="tlos" font-weight="700">S</text>
+<text x="90" y="75" class="tlos">NP</text><text x="260" y="75" class="tlos">VP</text>
+<text x="90" y="130" class="thyp">PRP</text><text x="200" y="130" class="thyp">VBD</text><text x="320" y="130" class="tlos">NP</text>
+<text x="280" y="180" class="thyp">DT</text><text x="360" y="180" class="thyp">NN</text>
+<text x="90" y="235" class="tdat" font-weight="700">I</text><text x="200" y="235" class="tdat" font-weight="700">saw</text><text x="280" y="235" class="tdat" font-weight="700">a</text><text x="360" y="235" class="tdat" font-weight="700">fox</text>
+<g class="lk"><line x1="175" y1="30" x2="95" y2="60"/><line x1="185" y1="30" x2="255" y2="60"/><line x1="90" y1="80" x2="90" y2="115"/><line x1="255" y1="80" x2="205" y2="115"/><line x1="265" y1="80" x2="315" y2="115"/><line x1="315" y1="135" x2="285" y2="165"/><line x1="325" y1="135" x2="355" y2="165"/><line x1="90" y1="135" x2="90" y2="220"/><line x1="200" y1="135" x2="200" y2="220"/><line x1="280" y1="185" x2="280" y2="220"/><line x1="360" y1="185" x2="360" y2="220"/></g>
+</g></svg><figcaption>שלוש שכבות: מרכיבים (כתום), תגיות חלקי דיבר (כחול) ומילים (ירוק).</figcaption></figure>
+<p><strong>למה זה חשוב?</strong> בדיקת דקדוק, תרגום מכונה, הבנת דיאלוג, מענה על שאלות, הערכת רמת שליטה בשפה. דוגמאות:</p>
+<ul><li>״<bdi dir="ltr">why are <b>mountain tops</b> colder than their sea level bottoms?</bdi>״: <bdi dir="ltr">mountain tops</bdi> הוא NP, וצריך לחפש אותו כיחידה. בתרגום לגרמנית הוא הופך למילה אחת: <bdi dir="ltr">Berggipfel</bdi>.</li>
+<li>״<bdi dir="ltr">why do women live <b>on average</b> longer than men?</bdi>״: <bdi dir="ltr">on average</bdi> הוא PP שבדרך כלל לא נושא את עיקר המשפט.</li></ul>
+</section>
+
+<section id="cfg">
+<h2>דקדוק חסר-הקשר (CFG)</h2>
+<p>דקדוק הוא קבוצת חוקים ולקסיקון שמגדירים שפה. <strong>דקדוק חסר-הקשר</strong> הוא הבסיס של הרבה מודלים פורמליים של תחביר: חוקים (<bdi dir="ltr">productions</bdi>) שאומרים איך סמלים מתקבצים ומסתדרים.</p>
+<ul><li><strong>טרמינלים:</strong> המילים בשפה (<bdi dir="ltr">flight</bdi>).</li><li><strong>משתנים</strong> (<bdi dir="ltr">non-terminals</bdi>): הפשטות מעל הטרמינלים (NP, VP, Noun).</li><li>בצד ימין של חוק יש רשימה <b>מסודרת</b> של טרמינלים ומשתנים. <bdi dir="ltr">|</bdi> פירושו ״או״.</li></ul>
+<div class="box rule"><h4>הגדרה פורמלית</h4><p>דקדוק חסר-הקשר הוא רביעייה $G=(N,\Sigma,R,S)$:</p><ul><li>$N$: קבוצה סופית של משתנים.</li><li>$\Sigma$: קבוצה סופית של טרמינלים (מילים, טוקנים).</li><li>$R$: קבוצה סופית של חוקי גזירה.</li><li>$S\in N$: משתנה ההתחלה.</li></ul></div>
+<div class="stp" data-static>
+<div class="q"><b>גזירה של <bdi dir="ltr">I prefer a morning flight</bdi></b></div>
+<div class="s"><div class="b"><div class="calc">S    → NP VP          Noun → morning | flight
+VP   → Verb NP        Verb → prefer
+NP   → Det NP         Pron → I
+NP   → Noun Noun      Det  → a
+NP   → Pron</div></div><div class="t"><span class="sh">הדקדוק</span><p>חמישה חוקים תחביריים (משמאל) וחוקי לקסיקון שמחברים משתנים למילים (מימין).</p></div></div>
+<div class="s"><div class="b"><div class="calc">S
+⇒ NP VP                  [S → NP VP]
+⇒ Pron VP                [NP → Pron]
+⇒ I VP                   [Pron → I]
+⇒ I Verb NP              [VP → Verb NP]
+⇒ I prefer NP            [Verb → prefer]
+⇒ I prefer Det NP        [NP → Det NP]
+⇒ I prefer a NP          [Det → a]
+⇒ I prefer a Noun Noun   [NP → Noun Noun]
+⇒ I prefer a morning flight</div></div><div class="t"><span class="sh">הגזירה</span><p>בכל צעד מחליפים משתנה אחד לפי חוק. כל תת-עץ מכסה רצף רציף: <bdi dir="ltr">I</bdi> (NP), <bdi dir="ltr">prefer a morning flight</bdi> (VP), <bdi dir="ltr">a morning flight</bdi> (NP), <bdi dir="ltr">morning flight</bdi> (NP).</p></div></div>
+<div class="s"><div class="b"><div class="calc">*I a prefer morning flight     ✗  צריך Det לפני VP: אין חוק כזה
+*prefer a morning flight I     ✗  צריך VP ואחריו NP: אין חוק S → VP NP</div></div><div class="t"><span class="sh">מה לא נגזר</span><p>משפט שהדקדוק גוזר נחשב <b>דקדוקי</b>. ב-<bdi dir="ltr">*I a prefer…</bdi> צריך ש-<bdi dir="ltr">a</bdi> יופיע לפני VP, ואין חוק כזה. ב-<bdi dir="ltr">*prefer a morning flight I</bdi> צריך VP ואחריו NP, ואין חוק כזה.</p></div></div>
+</div>
+<p><strong>חוקים ברמת המשפט</strong> (מהשקף): $S\to NP\ VP$ (<bdi dir="ltr">I enjoyed this morning’s flight</bdi>), $S\to VP$ (ציווי: <bdi dir="ltr">Give me the Sunday’s flights…</bdi>), $S\to Aux\ NP\ VP$ (שאלת כן/לא: <bdi dir="ltr">Can you give me…</bdi>), $S\to Wh\text{-}NP\ VP$ (<bdi dir="ltr">What airlines fly from Toronto…</bdi>), $S\to Wh\text{-}NP\ Aux\ NP\ VP$ (<bdi dir="ltr">What flights do you have…</bdi>).</p>
+<p><strong>חוסר-הקשר:</strong> תת-עץ תלוי רק במילים שהוא שולט בהן. NP של <bdi dir="ltr">I</bdi> הוא יחידה, בלי קשר למה שבא אחריו. המיפוי ממחרוזת מילים לעץ נקרא <b>ניתוח תחבירי</b>.</p>
+<h3>צורה נורמלית של חומסקי (CNF)</h3>
+<p>דקדוק שבו כל חוק הוא אחד משניים:</p>
+$$A\to B\,C\quad(B,C\in N)\qquad\text{or}\qquad A\to a\quad(a\in\Sigma)$$
+<p>בדוגמה: $S\to NP\ VP$ ו-$NP\to Noun\ Noun$ ו-$Noun\to morning$ כבר ב-CNF. $S\to Aux\ NP\ VP$ (שלושה סמלים) ו-$NP\to Noun$ (משתנה יחיד) לא. כל CFG אפשר להמיר לדקדוק שקול (חלש) ב-CNF:</p>
+<ul><li><strong>יותר משני סמלים:</strong> מפצלים עם משתנה חדש. $S\to Aux\ NP\ VP$ הופך ל-$S\to Aux\ X_1$ ו-$X_1\to NP\ VP$.</li>
+<li><strong>חוק יחידה</strong> $A\to B$: מחליפים בחוקים של $B$. $NP\to Noun$ עם $Noun\to flight$ הופך ל-$NP\to flight$.</li>
+<li><strong>טרמינל בתוך חוק ארוך</strong>, כמו $VP\to to\ VP$: מוסיפים $T\to to$ ומקבלים $VP\to T\ VP$.</li></ul>
+</section>
+
+<section id="cky">
+<h2>אלגוריתם CKY</h2>
+<p>אלגוריתמים קלאסיים מעבדים משפט מלמעלה-למטה או מלמטה-למעלה (היום יש גם מבוססי רשתות וטרנספורמרים). <strong>CKY</strong> (Cocke, Kasami, Younger) הוא אחד מאלגוריתמי הזיהוי והניתוח הראשונים:</p>
+<ul><li>עובד <b>מלמטה למעלה</b>, ב<b>תכנות דינמי</b>.</li><li>הגרסה הרגילה עובדת רק עם דקדוק ב-<b>CNF</b> (אפשר להרחיב).</li><li><b>זיהוי:</b> האם המחרוזת $s$ שייכת ל-$L(G)$, השפה של הדקדוק? כן או לא.</li><li><b>ניתוח:</b> גזירת העץ (או העצים) של המשפט.</li></ul>
+<div class="box rule"><h4>האלגוריתם</h4><ol>
+<li>לכל מילה, רושמים את כל המשתנים שגוזרים אותה ישירות.</li>
+<li>עוברים לתת-מחרוזות באורך 2, אחר כך 3, וכן הלאה.</li>
+<li>לתת-מחרוזת באורך 2 ומעלה, בודקים <b>כל חלוקה</b> לשני חלקים רצופים, ומחפשים חוק $A\to B\,C$ כך ש-$B$ מתאים לחלק הראשון ו-$C$ לשני. אם יש, רושמים את $A$.</li>
+<li>המחרוזת מתקבלת אם בתא של המחרוזת כולה יש $S$.</li></ol></div>
+<p>הדוגמה מהשקפים. הדקדוק (ב-CNF):</p>
+<div class="calc">S → A B | X B
+T → A B | X B
+X → A T
+A → a
+B → b</div>
+<p><b>(1)</b> האם <bdi dir="ltr">aaabb</bdi> בשפה?</p>
+<div class="stp ckytool" data-s="aaabb" data-rules='[["S","A","B"],["S","X","B"],["T","A","B"],["T","X","B"],["X","A","T"]]' data-lex='{"a":["A"],"b":["B"]}'></div>
+<p><b>(2)</b> האם <bdi dir="ltr">aaabbb</bdi> בשפה? אפשר גם להקליד מחרוזת אחרת:</p>
+<div class="tool wide ckytool" data-free data-s="aaabbb" data-rules='[["S","A","B"],["S","X","B"],["T","A","B"],["T","X","B"],["X","A","T"]]' data-lex='{"a":["A"],"b":["B"]}'></div>
+<div class="box tip"><h4>מה השפה הזו?</h4><p>$T$ גוזר $a^nb^n$ ($n\ge1$): <bdi dir="ltr">ab</bdi>, ו-$X\to AT$ מוסיף <bdi dir="ltr">a</bdi> בהתחלה, ואחריו $XB$ מוסיף <bdi dir="ltr">b</bdi> בסוף. $S$ גוזר אותה שפה. לכן <bdi dir="ltr">aaabbb</bdi> מתקבלת ו-<bdi dir="ltr">aaabb</bdi> לא: מספר ה-a וה-b לא שווה.</p></div>
+<div class="box"><h4>למה CKY צריך CNF?</h4><p>בכל תא CKY מחלק את תת-המחרוזת ל<b>שני</b> חלקים בדיוק ומחפש חוק עם <b>שני</b> משתנים. חוק עם שלושה סמלים בצד ימין דורש חלוקה לשלושה, וחוק יחידה ($A\to B$) לא מתאים לאף חלוקה. בזכות CNF מספיק לבדוק את כל נקודות החלוקה. סיבוכיות: $O(n^3\cdot|G|)$.</p></div>
+<div class="box lect"><h4>שאלה 8 בתשפ״ו: מה נכון על CKY</h4>
+<div class="tf">
+<span class="tag-t f">לא נכון</span><span>״יכול לפענח כל דקדוק חסר-הקשר בלי המרה מוקדמת״. צריך CNF.</span>
+<span class="tag-t f">לא נכון</span><span>״פועל מלמעלה למטה ומנסה לנחש מבנים אפשריים״. הוא מלמטה למעלה, ולא מנחש: בודק את כל האפשרויות באופן שיטתי.</span>
+<span class="tag-t t">נכון</span><span>״משתמש בתכנות דינמי ובונה ניתוחים לתת-מקטעים של המשפט, מהקטנים לגדולים״.</span>
+<span class="tag-t t">נכון</span><span>״אם יש כמה ניתוחים אפשריים, CKY יכול לייצג את כולם בטבלה לפני הבחירה הסופית״. בתא אחד יכולים להיות כמה משתנים, וכמה חלוקות שמובילות אליהם.</span>
+<span class="tag-t f">לא נכון</span><span>״מבטיח למצוא את העץ הנכון מבחינת משמעות המשפט״. CKY רק אומר מה <b>דקדוקי</b>. בעמימות, הוא לא יודע איזה עץ נכון (בשביל זה PCFG, וגם הוא לא מושלם).</span></div></div>
+</section>
+
+<section id="ambig">
+<h2>עמימות תחבירית ו-PCFG</h2>
+<p><strong>עמימות מבנית:</strong> למשפט אחד יש יותר מעץ אחד. ״<bdi dir="ltr">astronomers saw stars with craters</bdi>״: הכוכבים עם המכתשים (PP מחובר ל-NP), או שהאסטרונומים השתמשו במכתשים כדי לראות (PP מחובר ל-VP)?</p>
+<div class="twotrees"><div><p class="small">T1: ה-PP מחובר ל-NP (״כוכבים עם מכתשים״)</p><div class="tree">                  S                       
+      ____________|____                    
+     |                 VP                 
+     |        _________|___                
+     |       |             NP             
+     |       |     ________|____           
+     |       |    |             PP        
+     |       |    |         ____|_____     
+     NP      V    NP       P          NP  
+     |       |    |        |          |    
+astronomers saw stars     with     craters</div></div><div><p class="small">T2: ה-PP מחובר ל-VP (״ראו בעזרת מכתשים״)</p><div class="tree">                      S                       
+      ________________|____                    
+     |                     VP                 
+     |            _________|________           
+     |           VP                 PP        
+     |        ___|____          ____|_____     
+     NP      V        NP       P          NP  
+     |       |        |        |          |    
+astronomers saw     stars     with     craters</div></div></div>
+<p>עוד דוגמאות: ״<bdi dir="ltr">I saw a man on the mountain with a telescope</bdi>״, ״<bdi dir="ltr">the professor said on Monday he would give an exam</bdi>״, ״<bdi dir="ltr">the burglar threatened the student with the knife</bdi>״, ״<bdi dir="ltr">visiting relatives can be boring</bdi>״, ״<bdi dir="ltr">the chicken is ready to eat</bdi>״.</p>
+<h3>דקדוק חסר-הקשר הסתברותי (PCFG)</h3>
+<div class="box rule"><h4>הגדרה</h4><p>חמישייה $G=(N,\Sigma,R,S,P)$: CFG ועוד פונקציה $P$ שנותנת לכל חוק הסתברות. לכל משתנה $A$, ההסתברויות של כל החוקים שלו מסתכמות ל-1:</p>$$P:R\to(0,1]\qquad\sum_{\{\alpha\,\mid\,A\to\alpha\}}P(A\to\alpha)=1$$<p>הסתברות של עץ (בהנחת אי-התלות של CFG) היא מכפלת ההסתברויות של כל החוקים בו:</p>$$P(t)=\prod_{i=1}^{k}P(A_i\to\alpha_i)$$</div>
+<div class="tbl"><table class="mtx"><tr><th>rule</th><th>P</th><th>rule</th><th>P</th></tr>
+<tr><td>S → NP VP</td><td>1.00</td><td>P → with</td><td>1.00</td></tr>
+<tr><td>PP → P NP</td><td>1.00</td><td>V → saw</td><td>0.70</td></tr>
+<tr><td>VP → V NP</td><td>0.70</td><td>V → created</td><td>0.30</td></tr>
+<tr><td>VP → VP PP</td><td>0.30</td><td>NP → astronomers</td><td>0.20</td></tr>
+<tr><td>NP → NP PP</td><td>0.40</td><td>NP → telescope</td><td>0.20</td></tr>
+<tr><td></td><td></td><td>NP → craters</td><td>0.01</td></tr>
+<tr><td></td><td></td><td>NP → stars</td><td>0.01</td></tr></table></div>
+<p>את ההסתברויות מעריכים מספירות ב-<span class="gt" tabindex="0" data-tip="קורפוס של משפטים עם עצי תחביר מתויגים ידנית, למשל Penn Treebank.">treebank</span>: $P(A\to\alpha)=C(A\to\alpha)/C(A)$.</p>
+<div class="stp" data-static>
+<div class="q"><b>מי משני העצים סביר יותר?</b></div>
+<div class="s"><div class="b"><div class="calc">T1 (PP → NP):
+S→NP VP      1.0
+NP→astronomers 0.2
+VP→V NP      0.7
+V→saw        0.7
+NP→NP PP     0.4
+NP→stars     0.01
+PP→P NP      1.0
+P→with       1.0
+NP→craters   0.01
+P(T1) = 1.0·0.2·0.7·0.7·0.4·0.01·1.0·1.0·0.01 = 0.00000392</div></div><div class="t"><span class="sh">עץ 1</span><p>מכפילים את ההסתברות של כל חוק שהשתמשנו בו, פעם אחת לכל צומת בעץ (9 חוקים).</p></div></div>
+<div class="s"><div class="b"><div class="calc">T2 (PP → VP):
+S→NP VP      1.0
+NP→astronomers 0.2
+VP→VP PP     0.3
+VP→V NP      0.7
+PP→P NP      1.0
+P→with       1.0
+NP→stars     0.01
+V→saw        0.7
+NP→craters   0.01
+P(T2) = 1.0·0.2·0.3·0.7·1.0·1.0·0.01·0.7·0.01 = 0.00000294</div></div><div class="t"><span class="sh">עץ 2</span><p>אותם חוקים חוץ מאחד: במקום $NP\to NP\,PP$ (0.4) יש $VP\to VP\,PP$ (0.3).</p><p>$P(T_1)>P(T_2)$, ולכן PCFG בוחר בעץ 1: הכוכבים עם המכתשים. כאן זה נכון.</p></div></div>
+</div>
+<div class="box warn"><h4>האם PCFG פותר את העמימות?</h4><p>רק חלקית. ב-<bdi dir="ltr">saw stars with telescope</bdi> החישוב כמעט זהה: שוב רק $0.4$ מול $0.3$ (ו-<bdi dir="ltr">telescope</bdi> במקום <bdi dir="ltr">craters</bdi> בשני העצים), ולכן PCFG שוב יבחר ״כוכבים עם טלסקופ״, וזה שגוי. הבעיה: PCFG <b>לא רגיש למידע לקסיקלי</b>. ההחלטה תלויה במבנה בלבד, לא במילים. PCFG מעריך כמה מבנה דקדוקי סביר, אבל לא כמה המשמעות סבירה. פתרון חלקי: <b>PCFG מלוקסק</b> (<bdi dir="ltr">lexicalized</bdi>), שבו החוקים מותנים גם במילת הראש.</p></div>
+<p>במחברת ההרצאה, ה-<bdi dir="ltr">Berkeley Neural Parser</bdi> (מבוסס רשת, לא PCFG) מקבל נכון את שני המקרים: עם <bdi dir="ltr">craters</bdi> ה-PP מחובר ל-NP, ועם <bdi dir="ltr">telescope</bdi> ל-VP:</p>
+<div class="tree">astronomers saw stars with telescope
+            TOP
+             |
+             S
+      _______|____
+     |            VP
+     |        ____|_________
+     |       |    |         PP
+     |       |    |     ____|______
+     NP      |    NP   |           NP
+     |       |    |    |           |
+    NNS     VBD  NNS   IN          NN
+     |       |    |    |           |
+astronomers saw stars with     telescope</div>
+</section>
+
+<section id="eval">
+<h2>הערכת ניתוח תחבירי</h2>
+<p>שיטות: <b>סוגריים</b> (<bdi dir="ltr">bracketing</bdi>), מרחק עריכה מינימלי בין עצים (פרק 3), והערכת <bdi dir="ltr">leaf-ancestor</bdi>. בשיטת הסוגריים, כל מרכיב בעץ הוא תווית ותחום מילים, וסופרים כמה מרכיבים של המועמד נמצאים גם בעץ הזהב.</p>
+<div class="stp" data-static>
+<div class="q"><b>הדוגמה מהשקף</b>המילים ממוספרות: <bdi dir="ltr">astronomers(1) saw(2) stars(3) with(4) craters(5)</bdi>. עץ הזהב הוא T1, והמועמד הוא T2.</div>
+<div class="s"><div class="b"><table class="dp"><tr><th>זהב (T1)</th><th>מועמד (T2)</th></tr><tr><td>S(1:5)</td><td class="path">S(1:5)</td></tr><tr><td>VP(2:5)</td><td class="path">VP(2:5)</td></tr><tr><td>NP(3:5)</td><td class="cur">VP(2:3)</td></tr><tr><td>PP(4:5)</td><td class="path">PP(4:5)</td></tr></table></div><div class="t"><span class="sh">משווים סוגריים</span><p>3 מתוך 4 המרכיבים של המועמד (ירוק) נמצאים בזהב. $VP(2{:}3)$ (כתום) לא.</p>$$P=\frac{3}{4}=0.75\qquad R=\frac{3}{4}=0.75\qquad F_1=0.75$$<p>precision: מכל המרכיבים שהמועמד הציע, כמה נכונים. recall: מכל המרכיבים בזהב, כמה נמצאו. (מרכיבים של מילה בודדת כמו NP→stars לא נספרים כאן.)</p></div></div>
+</div>
+</section>
+
+<section id="yoda">
+<h2>תמיד דקדוקי? וסדר המילים של יודה</h2>
+<p>צירופים שאינם משפטים שלמים אבל נשמעים טוב: <bdi dir="ltr">Because the night</bdi> (שיר), <bdi dir="ltr">The fire next time</bdi> (ספר), <bdi dir="ltr">Love actually</bdi> (סרט).</p>
+<p>יודה מ״מלחמת הכוכבים״: ״<bdi dir="ltr">much to learn you still have</bdi>״, ״<bdi dir="ltr">patience you must have, my young man</bdi>״. באנגלית הסדר הרגיל הוא <b>SVO</b> (נושא-פועל-מושא): <bdi dir="ltr">I (NP) prefer (Verb) a morning flight (NP)</bdi>. יודה מדבר ב-<b>OSV:</b> <bdi dir="ltr">much to learn (O) you (S) still have (V)</bdi>, כלומר <bdi dir="ltr">NP NP Verb</bdi>. בשפות העולם, SOV הוא ברירת המחדל ב-45%, SVO ב-42%, ו-OSV בפחות מ-1%. OSV קיים גם בסינית ובעברית, והוא ברירת המחדל בכמה שפות באמזונס. מוזר לאוזן, אבל דקדוקי? כדי שהדקדוק יקבל אותו, צריך חוק כמו $S\to NP\ NP\ VP$.</p>
+</section>
+
+<section id="app">
+<h2>יישום: שפה של מודלים מול שפה של אנשים (Zamaraeva et al., ACL 2025)</h2>
+<p>השוו טקסטי חדשות שכתבו אנשים לכאלה שכתבו מודלי שפה (באותם נושאים), בעזרת ניתוח תחבירי, והשוו את התפלגות המבנים התחביריים.</p>
+<p><strong>מדד הגיוון: אינדקס שאנון (אנטרופיה)</strong>, שמתחשב גם במספר הקטגוריות וגם בכמה שווה הפיזור ביניהן:</p>
+$$H=-\sum_{i=1}^{C}p_i\ln p_i$$
+<div class="calc">אדום 5/10, ירוק 3/10, כחול 2/10:
+H = −(0.5·ln0.5 + 0.3·ln0.3 + 0.2·ln0.2) = −(−0.347 − 0.361 − 0.322) = 1.03
+כחול 10/10:
+H = −(1·ln1) = 0</div>
+<p>מבנים שנבדקו: תיאום צירופים שמניים בלי מילים נוספות (<bdi dir="ltr">I bought apples and oranges</bdi>), צמדי סמנים (<bdi dir="ltr">either … or, not only … but also</bdi>), פסוקיות בינוני (<bdi dir="ltr">Walking down the street, she saw…</bdi>), נושא בראש המשפט (המקרה הנפוץ), וצירופי כמות (<bdi dir="ltr">several students</bdi>).</p>
+<p><strong>הממצאים:</strong> המודלים דומים זה לזה יותר מאשר לבני אדם. לבני אדם יש יותר גיוון (אנטרופיה גבוהה יותר), והמודלים נראים כמו ״כותב אנושי ממוצע״. מבנים נפוצים אצל אנשים נפוצים עוד יותר אצל המודלים, ומבנים פחות נפוצים, שבהם אנשים מרשים לעצמם חופש, המודלים נוטים להימנע מהם.</p>
+</section>
+
+<section id="practice">
+<h2>תרגול</h2>
+<div class="box lect"><h4>שאלה 9 בתשפ״ה: עץ תחביר</h4><div class="tree">                         TOP                                   
+                          |                                     
+                          S                                    
+  ________________________|__________________________________   
+ |              VP                                           | 
+ |    __________|_________                                   |  
+ |   |                   ADJP                                | 
+ |   |     _______________|____                              |  
+ |   |    |     |              S                             | 
+ |   |    |     |              |                             |  
+ |   |    |     |              VP                            | 
+ |   |    |     |      ________|______                       |  
+ |   |    |     |     |               VP                     | 
+ |   |    |     |     |    ___________|_____                 |  
+ |   |    |     |     |   |                SBAR              | 
+ |   |    |     |     |   |                 |                |  
+ |   |    |     |     |   |                 S                | 
+ |   |    |     |     |   |     ____________|____            |  
+ |   |    |     |     |   |    |                 VP          | 
+ |   |    |     |     |   |    |       __________|___        |  
+ |   |    |     |     |   |    |      |              PP      | 
+ |   |    |     |     |   |    |      |           ___|___    |  
+ NP  |    |     |     |   |    NP     |          |       NP  | 
+ |   |    |     |     |   |    |      |          |       |   |  
+PRP VBZ   JJ    RB    TO  VB   DT    VBZ         IN     PRP  . 
+ |   |    |     |     |   |    |      |          |       |   |  
+ He  &#x27;s smart enough  to say  that matters       to      me  . </div>
+<p><strong>א. תרגמו לעברית בצורה שמשקפת את המשמעות בדיוק.</strong> התשובה הרשמית: ״הוא מספיק חכם כדי להגיד שזה חשוב לי״. לפי העץ, <bdi dir="ltr">that</bdi> הוא DT (״זה״) ונושא של המשפט הטפל <bdi dir="ltr">that matters to me</bdi>, ולא מילת קישור.</p>
+<p><strong>ב. שנו קצת את סדר המילים כך שיהיה משפט הגיוני עם עץ אחר.</strong> לפי הפתרון הרשמי היו הרבה הצעות, וכיוון שהסעיף התגלה כמבלבל, רובן קיבלו ניקוד מלא. הצעה אחת: להעביר את <bdi dir="ltr">to me</bdi> אל אחרי <bdi dir="ltr">say</bdi>: <bdi dir="ltr">He 's smart enough to say to me that matters</bdi> (״הוא מספיק חכם כדי לומר לי: זה חשוב״). עכשיו ה-PP מחובר לפועל <bdi dir="ltr">say</bdi> ולא ל-<bdi dir="ltr">matters</bdi>:</p><div class="tree">                         TOP                                   
+                          |                                     
+                          S                                    
+  ________________________|__________________________________   
+ |              VP                                           | 
+ |    __________|_________                                   |  
+ |   |                   ADJP                                | 
+ |   |     _______________|____                              |  
+ |   |    |     |              S                             | 
+ |   |    |     |              |                             |  
+ |   |    |     |              VP                            | 
+ |   |    |     |      ________|_______                      |  
+ |   |    |     |     |                VP                    | 
+ |   |    |     |     |    ____________|________             |  
+ |   |    |     |     |   |        |           SBAR          | 
+ |   |    |     |     |   |        |            |            |  
+ |   |    |     |     |   |        PP           S            | 
+ |   |    |     |     |   |     ___|___     ____|______      |  
+ NP  |    |     |     |   |    |       NP  NP          VP    | 
+ |   |    |     |     |   |    |       |   |           |     |  
+PRP VBZ   JJ    RB    TO  VB   IN     PRP  DT         VBZ    . 
+ |   |    |     |     |   |    |       |   |           |     |  
+ He  &#x27;s smart enough  to say   to      me that      matters  . </div></div>
+<ol class="qa">
+<li>המירו ל-CNF: $S\to Aux\ NP\ VP$, $NP\to Det\ Adj\ Noun$, $VP\to Verb$, $Verb\to fly$.<details class="ans"><summary>פתרון</summary><div class="calc">S  → Aux X1        X1 → NP VP
+NP → Det X2        X2 → Adj Noun
+VP → fly           (חוק היחידה VP → Verb הוחלף בחוקים של Verb)</div></details></li>
+<li>הריצו במחשבון CKY למעלה את <bdi dir="ltr">aabb</bdi> ואת <bdi dir="ltr">abab</bdi>. מה מתקבל ומה לא? למה?<details class="ans"><summary>פתרון</summary><p><bdi dir="ltr">aabb</bdi> מתקבלת: אורך 2 ב-<bdi dir="ltr">ab</bdi> נותן S,T; אורך 3 <bdi dir="ltr">aab</bdi> נותן X (מ-A ואחריו T); אורך 4 נותן S,T (מ-X ואחריו B). <bdi dir="ltr">abab</bdi> נדחית: התא של <bdi dir="ltr">ba</bdi> ריק, ואין חוק שמחבר שני S/T זה לצד זה. השפה היא $a^nb^n$, והסדר <bdi dir="ltr">abab</bdi> לא בה.</p></details></li>
+<li>ב-PCFG מהשקף, מה ההסתברות של שני העצים של <bdi dir="ltr">astronomers saw stars with telescope</bdi>, ומה PCFG יבחר?<details class="ans"><summary>פתרון</summary><p>בדיוק כמו עם <bdi dir="ltr">craters</bdi>, אבל $NP\to telescope=0.2$ במקום 0.01:</p>$$P(T_1)=1\cdot0.2\cdot0.7\cdot0.7\cdot0.4\cdot0.01\cdot1\cdot1\cdot0.2=0.0000784$$$$P(T_2)=1\cdot0.2\cdot0.3\cdot0.7\cdot1\cdot1\cdot0.01\cdot0.7\cdot0.2=0.0000588$$<p>PCFG בוחר שוב ב-T1 (״כוכבים עם טלסקופ״), שגוי מבחינת משמעות. היחס בין העצים תלוי רק ב-0.4 מול 0.3, לא במילה.</p></details></li>
+<li>עץ זהב: S(1:6), NP(1:2), VP(3:6), NP(4:6). מועמד: S(1:6), NP(1:2), VP(3:4), NP(5:6), VP(3:6). חשבו P, R, F1.<details class="ans"><summary>פתרון</summary><p>משותפים: S(1:6), NP(1:2), VP(3:6) = 3. מועמד: 5 מרכיבים, זהב: 4.</p>$$P=\frac35=0.6\qquad R=\frac34=0.75\qquad F_1=\frac{2\cdot0.6\cdot0.75}{1.35}\approx0.667$$</details></li>
+<li>חשבו את אינדקס שאנון ל-4 קטגוריות שוות (כל אחת 1/4).<details class="ans"><summary>פתרון</summary>$$H=-4\cdot\tfrac14\ln\tfrac14=\ln4\approx1.386$$<p>זה המקסימום ל-4 קטגוריות: פיזור שווה הוא הכי מגוון.</p></details></li>
+</ol>
+</section>

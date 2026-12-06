@@ -1,0 +1,66 @@
+<!--{"file":"neural.html","title":"מודלי שפה מבוססי רשתות","order":10,"num":10}-->
+<div class="box warn"><h4>על הפרק הזה</h4><p>הרצאה 8 (מודלי שפה מבוססי רשתות נוירונים) לא הייתה בחומר שקיבלתי, אבל לפי מה שנאמר בהרצאה 5 היא כן בחומר לבוחן. הפרק בנוי לפי מה שנשאל עליה בשני מבחני העבר (שתי שאלות בכל מבחן) ולפי הרקע מהקורס במבוא ללמידת מכונה. כשיהיו המצגות של הרצאה 8, כדאי להשלים מהן.</p></div>
+<section id="limits">
+<h2>למה n-gram לא מספיק</h2>
+<ul>
+<li><strong>דלילות:</strong> רוב הצירופים לא מופיעים בקורפוס (ראינו בטבלת BeRP), וצריך החלקה כדי לא לקבל 0.</li>
+<li><strong>אין מושג של דמיון:</strong> אם ראינו <bdi dir="ltr">the cat is walking in the bedroom</bdi>, מודל n-gram לא יודע כלום על <bdi dir="ltr">the dog is running in the room</bdi>. בשבילו <bdi dir="ltr">cat</bdi> ו-<bdi dir="ltr">dog</bdi> הן מילים שונות לגמרי, בלי קשר.</li>
+<li><strong>הקשר קצר וקבוע:</strong> הגדלת $n$ מגדילה מאוד את מספר הצירופים האפשריים ($|V|^n$), ולכן גם את הדלילות.</li>
+</ul>
+</section>
+
+<section id="ffnn">
+<h2>מודל שפה feed-forward</h2>
+<p>הרעיון (Bengio et al., 2003): אותה הנחת מרקוב, $P(w_t\mid w_{t-n+1},\ldots,w_{t-1})$, אבל ההסתברות מחושבת ברשת נוירונים במקום בטבלת ספירות.</p>
+<figure class="fig"><svg viewBox="0 0 720 230" style="max-width:720px"><g font-size="13" text-anchor="middle">
+<g class="bx bdat"><rect x="20" y="170" width="80" height="30" rx="6"/><text x="60" y="190">w(t−3)</text></g>
+<g class="bx bdat"><rect x="120" y="170" width="80" height="30" rx="6"/><text x="160" y="190">w(t−2)</text></g>
+<g class="bx bdat"><rect x="220" y="170" width="80" height="30" rx="6"/><text x="260" y="190">w(t−1)</text></g>
+<g class="mat mmod"><rect class="cell" x="20" y="105" width="80" height="22"/><rect class="cell" x="120" y="105" width="80" height="22"/><rect class="cell" x="220" y="105" width="80" height="22"/></g>
+<text x="160" y="95" class="tmod">embeddings (שורה מ-E לכל מילה), משורשרים</text>
+<g class="bx bhyp"><rect x="360" y="100" width="120" height="34" rx="6"/><text x="420" y="122">hidden layer</text></g>
+<g class="bx blos"><rect x="540" y="100" width="150" height="34" rx="6"/><text x="615" y="122">softmax over |V|</text></g>
+<text x="615" y="165">P(w(t) | context)</text>
+<g class="arw ink"><line x1="60" y1="168" x2="60" y2="130"/><line x1="160" y1="168" x2="160" y2="130"/><line x1="260" y1="168" x2="260" y2="130"/><line x1="302" y1="116" x2="358" y2="116"/><line x1="482" y1="116" x2="538" y2="116"/></g>
+</g></svg><figcaption>כל מילה בהקשר עוברת ל-embedding (כמו ב-word2vec), הווקטורים משורשרים, עוברים שכבה נסתרת, ו-softmax נותן התפלגות על המילה הבאה.</figcaption></figure>
+<div class="box rule"><h4>למה הוא מכליל טוב יותר ממודל n-gram</h4><ul>
+<li><strong>מילים דומות מקבלות ייצוגים קרובים</strong>, ולכן מה שנלמד על רצף אחד עובר לרצפים דומים שלא נראו. אם <bdi dir="ltr">cat</bdi> ו-<bdi dir="ltr">dog</bdi> קרובות במרחב, החיזוי אחרי <bdi dir="ltr">the dog is</bdi> ייראה כמו אחרי <bdi dir="ltr">the cat is</bdi>.</li>
+<li><strong>אין אפסים:</strong> softmax תמיד נותן הסתברות חיובית לכל מילה, בלי החלקה ידנית.</li>
+<li><strong>מספר הפרמטרים</strong> גדל לינארית באורך ההקשר (עוד embedding בקלט), לא אקספוננציאלית כמו טבלת n-grams.</li></ul></div>
+<div class="box lect"><h4>שאלה 9 בתשפ״ו: למה FFNN מכליל טוב יותר למילים שלא הופיעו?</h4><p>סמנו את כל הנכונות: (א) תמיד משתמש בחלון גדול יותר מ-n-gram. (ב) softmax מבטיח הסתברויות מדויקות יותר. (ג) מאפשר לייצג מילים דומות בייצוגים קרובים, וכך לנצל דמיון סמנטי גם ברצפים שלא נצפו באימון. (ד) כל התשובות.</p><p><strong>התשובה הרשמית: ג בלבד.</strong> (א) לא נכון: ל-FFNN יש חלון קבוע, ואפשר לבנות אותו עם אותו חלון כמו trigram. (ב) לא נכון: softmax רק הופך ציונים להתפלגות, ולא מבטיח דיוק.</p></div>
+<div class="box lect"><h4>שאלה 10ב בתשפ״ה: שני יתרונות של מודלים נוירוניים על n-gram</h4><ul><li>הכללה לרצפים שלא נראו, בזכות ייצוגים צפופים שבהם מילים דומות קרובות (אין צורך שהרצף המדויק יופיע).</li><li>אין בעיית אפסים ודלילות (softmax נותן הסתברות לכל מילה), ומספר הפרמטרים לא מתפוצץ עם אורך ההקשר. (ובמודלים מתקדמים יותר, כמו RNN וטרנספורמרים, גם הקשר ארוך בהרבה.)</li></ul></div>
+</section>
+
+<section id="temp">
+<h2>softmax עם טמפרטורה</h2>
+<p>כשהמודל <b>מייצר</b> טקסט, הוא דוגם את המילה הבאה מההתפלגות של softmax. טמפרטורה $\theta$ (או $T$) שולטת כמה ״נועז״ הדגימה:</p>
+$$p_i=\frac{e^{v_i/\theta}}{\sum_{j}e^{v_j/\theta}}$$
+<ul><li>$\theta=1$: softmax רגיל.</li><li>$\theta>1$: מחלקים במספר גדול, הפערים בין הציונים קטנים, וההתפלגות <b>שטוחה</b> יותר: יותר גיוון, יותר הפתעות.</li><li>$\theta<1$: הפערים גדלים, וההתפלגות <b>חדה</b> יותר: המילה הסבירה מקבלת עוד יותר. כש-$\theta\to0$ זה בדיוק argmax.</li></ul>
+<div class="tool smtool" data-v="0, 1, 2"></div>
+<div class="stp" data-static>
+<div class="q"><b>שאלה 10 בתשפ״ו</b>וקטור לפני softmax: $[0,1,2]$. פלט $O_1$ עם $\theta=1$ ופלט $O_2$ עם $\theta=2$. מה נכון?</div>
+<div class="s"><div class="b"><div class="calc">θ = 1:  e^0 = 1,  e^1 = 2.718,  e^2 = 7.389     Σ = 11.107
+        O1 = [0.090, 0.245, 0.665]</div></div><div class="t"><span class="sh">$O_1$</span><p>softmax רגיל.</p></div></div>
+<div class="s"><div class="b"><div class="calc">θ = 2:  e^0 = 1,  e^0.5 = 1.649,  e^1 = 2.718   Σ = 5.367
+        O2 = [0.186, 0.307, 0.506]</div></div><div class="t"><span class="sh">$O_2$</span><p>מחלקים קודם ב-2: $[0,0.5,1]$, ואז softmax.</p></div></div>
+<div class="s"><div class="b"><div class="tf"><span class="tag-t f">לא</span><span>(א) ההסתברות של הסבירה ביותר תגדל וההתפלגות חדה יותר. היא ירדה מ-0.665 ל-0.506.</span><span class="tag-t t">כן</span><span>(ב) ההסתברויות מתקרבות וההתפלגות שטוחה יותר.</span><span class="tag-t f">לא</span><span>(ג) לא תשתנה כי softmax לא תלויה בטמפרטורה.</span><span class="tag-t f">לא</span><span>(ד) ההסתברות של המילה הראשונה 0: softmax לעולם לא נותן 0 ($e^0=1$).</span></div></div><div class="t"><span class="sh">התשובה: ב</span><p>כמו בפתרון הרשמי.</p></div></div>
+</div>
+</section>
+
+<section id="ce">
+<h2>Cross-entropy: פונקציית הטעות</h2>
+<p>במסווג עם softmax (ובמודל שפה, שהוא מסווג של ״איזו מילה באה״), הטעות לדוגמה אחת היא:</p>
+$$L=-\sum_{i}y^{(i)}_{true}\log y^{(i)}_{pred}=-\log y^{(c)}_{pred}$$
+<p>כי $y_{true}$ הוא one-hot: רק המחלקה הנכונה $c$ תורמת. כלומר <b>מינוס הלוג של ההסתברות שהמודל נתן לתשובה הנכונה</b>. הסתברות 1 ← טעות 0. הסתברות קרובה ל-0 ← טעות גדולה מאוד.</p>
+<div class="box lect"><h4>שאלה 10א בתשפ״ה</h4><p>מסווג עם 10 מחלקות נתן לדוגמה הסתברות שווה לכל אחת. מה ה-cross-entropy? (1) $-\log(10)$ (2) $-0.1\cdot\log(1)$ (3) $-\log(0.1)$ (4) $-10\cdot\log(0.1)$.</p><p><strong>תשובה 3.</strong> ההסתברות של המחלקה הנכונה היא $\tfrac{1}{10}$, ולכן $L=-\log0.1=\log10$ (בערך 2.303 בלוג טבעי). (1) שלילי, וטעות לא יכולה להיות שלילית. (2) שווה 0. (4) סוכם על כל 10 המחלקות, אבל $y_{true}$ הוא one-hot ולכן רק אחת תורמת.</p></div>
+<div class="box tip"><h4>הקשר ל-perplexity</h4><p>ממוצע ה-cross-entropy על מילים בטקסט הוא בדיוק ממוצע ה-surprisal (פרק 4), ו-perplexity הוא האקספוננט שלו: $PP=e^{\bar L}$ (או $2^{\bar L}$ בלוג בבסיס 2). מודל שנותן $\tfrac{1}{10}$ לכל מילה: $PP=10$.</p></div>
+</section>
+
+<section id="practice">
+<h2>תרגול</h2>
+<ol class="qa">
+<li>מודל נתן למילה הנכונה הסתברות 0.5. מה ה-cross-entropy (לוג טבעי)? ומה אם 0.01?<details class="ans"><summary>פתרון</summary>$$-\ln0.5\approx0.693\qquad-\ln0.01\approx4.605$$</details></li>
+<li>וקטור $[2,0,0]$ עם $\theta=0.5$ ו-$\theta=10$. מה ההסתברות של המילה הראשונה בכל מקרה?<details class="ans"><summary>פתרון</summary><p>$\theta=0.5$: $[4,0,0]$ ← $\frac{e^4}{e^4+2}=\frac{54.6}{56.6}\approx0.965$. $\theta=10$: $[0.2,0,0]$ ← $\frac{e^{0.2}}{e^{0.2}+2}=\frac{1.221}{3.221}\approx0.379$. כשהטמפרטורה עולה, ההתפלגות מתקרבת לאחידה ($\tfrac13$).</p></details></li>
+<li>ראינו באימון <bdi dir="ltr">I ate an apple</bdi> אבל לא <bdi dir="ltr">I ate a pear</bdi>. למה מודל FFNN עשוי לתת הסתברות סבירה ל-<bdi dir="ltr">pear</bdi> אחרי <bdi dir="ltr">I ate a</bdi>, ומודל trigram בלי החלקה לא?<details class="ans"><summary>פתרון</summary><p>ל-trigram, $C(\text{ate a pear})=0$ ולכן ההסתברות 0. ב-FFNN ל-<bdi dir="ltr">pear</bdi> ול-<bdi dir="ltr">apple</bdi> יש embeddings קרובים (הן מופיעות בהקשרים דומים במקומות אחרים בקורפוס), ולכן החיזוי אחרי הקשר של אכילה נותן לשתיהן הסתברות דומה.</p></details></li>
+</ol>
+</section>

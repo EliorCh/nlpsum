@@ -1,0 +1,43 @@
+<!--{"file":"formulas.html","title":"דף נוסחאות לבוחן","order":12,"kicker":"חזרה ומבחנים"}-->
+<p class="lede noprint">בבוחן מותר עמוד אחד של נוסחאות וסיכומים. זה עמוד כזה: כל הנוסחאות של הקורס, בסדר הפרקים. להדפסה: <button type="button" class="btn ghost" onclick="print()">🖨 הדפסה</button> (בהדפסה רק הדף עצמו יודפס, בלי תפריט).</p>
+<div class="fsheet">
+<div class="fs"><h4>הסתברות</h4>
+$P(A\mid B)=\frac{P(A\cap B)}{P(B)}$ · $P(B\mid A)=\frac{P(A\mid B)P(B)}{P(A)}$<br>
+$P(A_1..A_n)=\prod_i P(A_i\mid A_1..A_{i-1})$ · אי-תלות: $\prod_i P(A_i)$</div>
+<div class="fs"><h4>טקסט</h4>
+Heaps: $|V|=kN^{\beta}$, $0.67<\beta<0.75$, $10<k<100$<br>
+Zipf: $f(r)=a\,r^{-k}$, $k=1$ ← $f\cdot r=a$ (אוניברסלי). $f(N)/f(3N)=3$<br>
+BPE: מתחילים מתווים, $K$ מיזוגים של הזוג הסמוך הנפוץ ← $|V|=N+K$. מילה חדשה: חוקים לפי סדר הלמידה.</div>
+<div class="fs"><h4>מרחק עריכה (ins 1, del 1, sub 2)</h4>
+$D(i,0)=i$, $D(0,j)=j$<br>
+$D(i,j)=\min\{D(i{-}1,j)+1,\ D(i,j{-}1)+1,\ D(i{-}1,j{-}1)+(0\text{ or }2)\}$<br>
+זמן וזיכרון $O(MN)$, backtrace $O(M+N)$ · קיצור: $\text{MED}=M+N-2\,\text{LCS}$</div>
+<div class="fs"><h4>n-gram</h4>
+$P(w_i\mid w_{i-1})=\frac{C(w_{i-1}w_i)}{C(w_{i-1})}$ · $P(w_3\mid w_1w_2)=\frac{C(w_1w_2w_3)}{C(w_1w_2)}$<br>
+מרקוב: $P(w_1..w_n)\approx\prod_i P(w_i\mid w_{i-1})$ · לוג: $\sum\log P$<br>
+$PP(W)=\sqrt[n]{\prod_i 1/P(w_i\mid w_{i-1})}$ · $1\le PP\le|V|$ (אחיד) · surprisal $=-\log P(w_i\mid\cdot)$<br>
+Laplace: $\frac{C(w_{i-1}w_i)+1}{C(w_{i-1})+|V|}$ · add-k: $\frac{C+k}{C(w_{i-1})+k|V|}$ · OOV ← &lt;UNK&gt;</div>
+<div class="fs"><h4>Naive Bayes</h4>
+$\hat c=\arg\max_c P(c)\prod_i P(w_i\mid c)=\arg\max_c\big(\log P(c)+\sum_i\log P(w_i\mid c)\big)$<br>
+$P(c)=\frac{N_c}{N_{doc}}$ · $P(w\mid c)=\frac{\text{count}(w,c)+1}{\#\text{words in }c+|V|}$ · הנחה: אי-תלות בין מילים בהינתן $c$ (BOW)</div>
+<div class="fs"><h4>וקטורים ו-TF-IDF</h4>
+$TF=\log(\text{count}+1)$ · $IDF=\log\frac{N}{DF_t}$ · $w=TF\times IDF$<br>
+$\cos(v,w)=\frac{v\cdot w}{\lVert v\rVert\lVert w\rVert}$ · TF-IDF ≥ 0 ← $\cos\in[0,1]$<br>
+$\chi^2=\sum\frac{(O-E)^2}{E}$ (בחירת מאפיינים)</div>
+<div class="fs"><h4>הערכה</h4>
+$\text{acc}=\frac{TP+TN}{\text{all}}$ · $P=\frac{TP}{TP+FP}$ (אלכסון/עמודה) · $R=\frac{TP}{TP+FN}$ (אלכסון/שורה)<br>
+$F_1=\frac{2PR}{P+R}$ · parsing: סוגריים משותפים / של המועמד (P), / של הזהב (R)</div>
+<div class="fs"><h4>HMM ו-Viterbi</h4>
+$\hat t=\arg\max_t\prod_i P(w_i\mid t_i)P(t_i\mid t_{i-1})$ · $\pi_i$ התחלה, $a_{ij}$ מעבר $i\to j$, $b_i(o_k)$ פליטה<br>
+$A$: $\frac{C(t_{i-1},t_i)(+k)}{C(t_{i-1})(+k|T|)}$ · $B$: $\frac{C(t_i,w_i)(+k)}{C(t_i)(+k|V|)}$<br>
+$C(i,1)=\pi_i B(i,w_1)$ · $C(i,j)=\max_k C(k,j{-}1)A(k,i)B(i,w_j)$ · $D$=argmax · $O(m|T|^2)$</div>
+<div class="fs"><h4>סמנטיקה</h4>
+softmax: $p_i=\frac{e^{v_i/\theta}}{\sum_j e^{v_j/\theta}}$ ($\theta>1$ שטוח, $\theta<1$ חד)<br>
+skip-gram: $h=W_{in}^Tx$, $y=\text{softmax}(W_{out}h)$, $\theta$ בגודל $2V\times N$, emb $=W_{in}+W_{out}$<br>
+דמיון = הקשרים דומים (לא הופעה משותפת) · חלון קטן ← דמיון תחבירי, גדול ← אותו שדה<br>
+debias: $v_{new}=v-(v\cdot g)g$ · CE: $L=-\log y_{pred}^{(c)}$, אחיד על 10 ← $-\log0.1$</div>
+<div class="fs"><h4>תחביר</h4>
+CFG $=(N,\Sigma,R,S)$ · PCFG $+P$, $\sum_\alpha P(A\to\alpha)=1$, $P(t)=\prod P(A_i\to\alpha_i)$<br>
+CNF: $A\to BC$ או $A\to a$ · CKY: מלמטה למעלה, DP, כל החלוקות, $S$ בתא העליון ← מתקבל, $O(n^3|G|)$<br>
+Shannon: $H=-\sum p_i\ln p_i$</div>
+</div>

@@ -1,0 +1,116 @@
+<!--{"file":"vectors.html","title":"ייצוג מסמכים, TF-IDF והערכה","order":6,"num":6}-->
+<section id="features">
+<h2>מטקסט לווקטור של מספרים</h2>
+<p>מסווגים דיסקרימינטיביים (רגרסיה לוגיסטית, KNN, SVM, רשתות נוירונים) מקבלים <strong>וקטור מספרי</strong> של מאפיינים. בשקף, לחיזוי הצלחה בתואר: ציון פסיכומטרי, אחוז נוכחות, ממוצע. אבל מה הם המאפיינים המספריים של ביקורת סרט? צריך דרך להפוך טקסט לווקטור.</p>
+<h3>סמנטיקה וקטורית</h3>
+<ul><li>מגדירים משמעות לפי <strong>ההתפלגות הלשונית:</strong> באילו מילים משתמשים.</li><li>משמעות היא <strong>נקודה במרחב רב-ממדי</strong>, ווקטור של מספרים ממשיים.</li><li>מצפים שמסמכים דומים יהיו <strong>קרובים במרחב:</strong> מסמכים על מכוניות באזור אחד, על כלכלה באזור אחר, על חלל באזור שלישי.</li></ul>
+</section>
+
+<section id="tdm">
+<h2>מטריצת term-document</h2>
+<p>שורה לכל מילה, עמודה לכל מסמך, ובתא כמה פעמים המילה הופיעה במסמך. <strong>כל עמודה היא וקטור של מסמך</strong>, באורך גודל אוצר המילים $|V|$.</p>
+<div class="tbl"><table class="mtx"><tr><th>word</th><th>d1 (cars)</th><th>d2 (cars)</th><th>d3 (space)</th><th>d4 (economy)</th></tr>
+<tr><td>vehicle</td><td>4</td><td>6</td><td>1</td><td>0</td></tr><tr><td>astronomy</td><td>0</td><td>0</td><td>12</td><td>0</td></tr><tr><td>inflation</td><td>1</td><td>0</td><td>0</td><td>15</td></tr><tr><td>Space-X</td><td>0</td><td>0</td><td>8</td><td>0</td></tr><tr><td>wheel</td><td>10</td><td>13</td><td>1</td><td>0</td></tr><tr><td>interest</td><td>2</td><td>1</td><td>1</td><td>7</td></tr><tr><td>dollar</td><td>1</td><td>4</td><td>0</td><td>8</td></tr><tr><td>galaxy</td><td>0</td><td>0</td><td>7</td><td>0</td></tr><tr><td>gear</td><td>7</td><td>6</td><td>0</td><td>1</td></tr></table></div>
+<p>מטריצת term-document של ארבעה ערכים בוויקיפדיה. כבר ברור לעין ש-d1 ו-d2 דומים: הרבה <bdi dir="ltr">wheel</bdi> ו-<bdi dir="ltr">gear</bdi>.</p>
+</section>
+
+<section id="tfidf">
+<h2>TF-IDF</h2>
+<h3>TF: תדירות המילה במסמך</h3>
+<p>יש כמה גרסאות:</p>
+$$TF(t,d)=\text{count}(t,d)$$
+$$TF(t,d)=\frac{\text{count}(t,d)}{\sum_{t'\in d}\text{count}(t',d)}=\frac{\text{count}(t,d)}{\text{total \# of words in }d}$$
+$$TF(t,d)=\log\big(\text{count}(t,d)+1\big)$$
+<p>הגרסה היחסית מבטלת את השפעת אורך המסמך. הגרסה עם log ״מכווצת״ את הספירות: מילה שמופיעה 100 פעמים לא חשובה פי 100 ממילה שמופיעה פעם אחת. ה-$+1$ דואג שמילה שלא מופיעה תקבל $\log1=0$ ולא $\log0$.</p>
+<h3>IDF: כמה המילה מבחינה בין מסמכים</h3>
+<p>מילים נפוצות מאוד (<bdi dir="ltr">and, the, what</bdi>) מופיעות בכל מסמך, ומוסיפות רק רעש להשוואה. מילים שמופיעות רק בכמה מסמכים מבדילות אותם משאר האוסף, ולכן הן חשובות.</p>
+<ul><li>$DF_t$ (<bdi dir="ltr">document frequency</bdi>): <strong>בכמה מסמכים</strong> המילה מופיעה (לא כמה פעמים).</li><li>$N$: מספר המסמכים באוסף $D$.</li></ul>
+$$IDF(t,D)=\log\frac{N}{DF_t}$$
+<div class="tbl"><table class="mtx"><tr><th>word</th><th>DF</th><th>IDF = log10(1000/DF)</th></tr>
+<tr><td>vehicle</td><td>40</td><td>1.39</td></tr><tr><td>astronomy</td><td>14</td><td>1.85</td></tr><tr><td>inflation</td><td>27</td><td>1.56</td></tr><tr><td>…</td><td></td><td></td></tr><tr><td>the</td><td>1000</td><td>0 (= log 1)</td></tr><tr><td>good</td><td>850</td><td>0.07</td></tr></table></div>
+<p>בהנחה שבאוסף יש 1,000 מסמכים. <bdi dir="ltr">the</bdi> מופיעה בכולם, ולכן ה-IDF שלה 0: היא לא עוזרת להבדיל בין מסמכים.</p>
+<h3>TF-IDF: המשקל הסופי</h3>
+$$\text{weight}(t,d)=TF(t,d)\times IDF(t,D)=\log\big(\text{count}(t,d)+1\big)\times\log\frac{N}{DF_t}$$
+<div class="stp" data-static>
+<div class="q"><b>חישוב התאים מהשקף</b>הלוג הוא בבסיס 10, ה-IDF מהטבלה למעלה.</div>
+<div class="s"><div class="b"><div class="calc">weight(vehicle, d1) = log(4+1) × log(1000/40)
+                    = 0.699 × 1.398
+                    = 0.977  ≈ 0.97</div></div><div class="t"><span class="sh">vehicle ב-d1</span><p><bdi dir="ltr">vehicle</bdi> מופיעה 4 פעמים ב-d1. TF הוא $\log_{10}5$, וכופלים ב-IDF.</p></div></div>
+<div class="s"><div class="b"><div class="calc">weight(vehicle, d2) = log(6+1) × 1.398 = 0.845 × 1.398 = 1.18
+weight(vehicle, d3) = log(1+1) × 1.398 = 0.301 × 1.398 = 0.42
+weight(vehicle, d4) = log(0+1) × 1.398 = 0     × 1.398 = 0</div></div><div class="t"><span class="sh">שאר השורה</span><p>d2 תואם לשקף (1.17). ב-d3 יוצא <b>0.42</b>, ובשקף כתוב 0.66. כנראה טעות בשקף: עם $DF=40$ ו-$N=1000$ אין דרך לקבל 0.66 ממופע אחד. בבוחן חשבו בעצמכם.</p></div></div>
+<div class="s"><div class="b"><div class="calc">weight(astronomy, d3) = log(13) × log(1000/14) = 1.114 × 1.854 = 2.065
+weight(inflation, d1) = log(2)  × log(1000/27) = 0.301 × 1.569 = 0.472
+weight(inflation, d4) = log(16) × 1.569        = 1.204 × 1.569 = 1.889</div></div><div class="t"><span class="sh">astronomy ו-inflation</span><p>תואם לשקף (2.06, 0.46, 1.87, הפרשים קטנים מעיגול).</p></div></div>
+<div class="s"><div class="b"><div class="calc">weight(the, d) = log(count+1) × log(1000/1000)
+               = log(count+1) × 0
+               = 0     לכל מסמך</div></div><div class="t"><span class="sh">השורה של the (סימני השאלה בשקף)</span><p>לא משנה כמה פעמים <bdi dir="ltr">the</bdi> מופיעה, ה-IDF שלה 0, ולכן כל השורה 0. זו בדיוק המטרה: להעלים מילים שלא מבחינות בין מסמכים.</p></div></div>
+</div>
+<div class="box lect"><h4>שאלה 4 בתשפ״ה: מה המטרה של TF×IDF, ולמה משמש ה-IDF?</h4><p><strong>המטרה:</strong> לייצג מסמך כווקטור שבו המשקל של כל מילה משקף כמה היא חשובה <b>למסמך הזה:</b> כמה היא תדירה בו (TF), וכמה היא נדירה באוסף (IDF).</p><p><strong>ה-IDF:</strong> מוריד את המשקל של מילים שמופיעות בהרבה מסמכים, כי הן לא עוזרות להבחין בין מסמכים. דוגמה: באוסף של 1,000 כתבות, <bdi dir="ltr">the</bdi> מופיעה בכולן ($IDF=\log1=0$), ולכן גם אם היא מופיעה 50 פעמים בכתבה המשקל שלה 0. <bdi dir="ltr">astronomy</bdi> מופיעה ב-14 כתבות ($IDF\approx1.85$), ולכן כתבה שמזכירה אותה הרבה מקבלת משקל גבוה עליה, וזה מה שמבדיל אותה ככתבה על חלל.</p></div>
+</section>
+
+<section id="sim">
+<h2>דמיון בין וקטורים</h2>
+<p>מדדים אפשריים: מרחק אוקלידי (אפשר להמיר לדמיון), מכפלה פנימית וקוסינוס, ודמיון ז׳קאר (על bag of words, כקבוצות).</p>
+<p><strong>מכפלה פנימית</strong> (<bdi dir="ltr">dot product</bdi>) של $v$ ו-$w$ היא סקלר:</p>
+$$v\cdot w=v_1w_1+v_2w_2+\cdots+v_nw_n=\sum_{i=1}^{n}v_iw_i$$
+<p>הבעיה: היא גדלה עם אורך הווקטורים. מסמך ארוך יקבל מכפלה גדולה עם הכול. לכן מנרמלים: מחלקים באורכים. זה ה<strong>קוסינוס</strong> של הזווית בין הווקטורים:</p>
+$$\cos(v,w)=\frac{v\cdot w}{\lVert v\rVert\,\lVert w\rVert}=\frac{\sum_{i=1}^{n}v_iw_i}{\sqrt{\sum_{i=1}^{n}v_i^2}\,\sqrt{\sum_{i=1}^{n}w_i^2}}$$
+<div class="tbl"><table><tr><th>ערך</th><th>משמעות</th></tr><tr><td>$+1$</td><td>אותו כיוון (זווית 0°)</td></tr><tr><td>$0$</td><td>אורתוגונליים (90°): אין מילים משותפות</td></tr><tr><td>$-1$</td><td>כיוונים הפוכים (180°)</td></tr></table></div>
+<p>ערכי TF-IDF (וגם ספירות) <strong>אי-שליליים</strong>, ולכן הקוסינוס בין מסמכים נע בין 0 ל-1.</p>
+<div class="tool costool" data-a="4, 0, 1, 0, 10, 2, 1, 0, 7" data-b="6, 0, 0, 0, 13, 1, 4, 0, 6"></div>
+<p>במחשבון מוזנות העמודות d1 ו-d2 מהטבלה (9 המילים): $\cos(d_1,d_2)\approx0.96$. עם d3 יוצא בערך 0.08 ועם d4 בערך 0.18. שני מסמכי המכוניות כמעט באותו כיוון, והשניים האחרים רחוקים.</p>
+<div class="box lect"><h4>שאלה 8 בתשפ״ה: איך למדוד דמיון סמנטי בין שני וקטורי מילים?</h4><p>סמנו את כל הנכונות: (א) $\cos(V_1,V_2)$ (ב) $V_1\cdot V_2$ (ג) $V_1\cdot V_2$ כששני הווקטורים מנורמלים לאורך 1 (ד) $\frac{V_1\cdot V_2}{\lVert V_1\rVert\lVert V_2\rVert}$ (ה) כל התשובות.</p><p><strong>התשובה הרשמית: א, ג, ד.</strong> שלושתן אותו דבר: קוסינוס הוא בדיוק מכפלה פנימית של וקטורים מנורמלים. מכפלה פנימית רגילה (ב) לא נכונה, כי היא תלויה באורך הווקטורים, ומילים נפוצות (וקטורים ארוכים) ייראו דומות להכול.</p></div>
+<h3>אחזור מידע</h3>
+<p>דמיון בין וקטורים הוא הבסיס של מנועי חיפוש: השאילתה (״<bdi dir="ltr">what are the best hotels in Tel-Aviv?</bdi>״) מיוצגת כווקטור, כמו מסמך קצר מאוד, וכל המסמכים באוסף מדורגים לפי הקוסינוס שלהם עם השאילתה.</p>
+</section>
+
+<section id="dr">
+<h2>וקטורים ארוכים ודלילים: הקטנת ממד</h2>
+<p>וקטורי מסמכים אפשר להשתמש בהם כמאפיינים לסיווג (גם של פסקה או משפט). אבל הם <strong>ארוכים</strong> (באורך $|V|$, בדרך כלל 10–20 אלף) ו<strong>דלילים</strong> (רוב הערכים 0). שתי דרכים להקטין ממד:</p>
+<div class="tbl"><table><tr><th></th><th>בחירת מאפיינים (<bdi dir="ltr">feature selection</bdi>)</th><th>חילוץ מאפיינים (<bdi dir="ltr">feature extraction</bdi>)</th></tr>
+<tr><td>מה עושה</td><td>משאירה <b>תת-קבוצה</b> מהמאפיינים המקוריים ומסננת את הלא רלוונטיים</td><td>יוצרת מאפיינים <b>חדשים</b> ״מסכמים״, בדרך כלל פחות ($m<n$)</td></tr>
+<tr><td>איך</td><td>מבחנים סטטיסטיים (רווחי סמך, p-value), מתאם פירסון, χ²</td><td>PCA, LDA, embeddings</td></tr>
+<tr><td>פרשנות</td><td>קלה: אפשר להסביר אילו מילים נשארו</td><td>קשה: המאפיינים החדשים מופשטים</td></tr></table></div>
+<h3>SelectKBest עם מבחן χ²</h3>
+<p>הפונקציה <code>SelectKBest()</code> מ-<bdi dir="ltr">scikit-learn</bdi> נותנת לכל מאפיין ציון לפי כמה הוא קשור למחלקה, ומשאירה את ה-K הטובים. עם TF-IDF כל מאפיין הוא מילה, ולכן קל לפרש. בביקורות על מלונות: <bdi dir="ltr">spotless, comfortable</bdi> שכיחות בחיוביות, <bdi dir="ltr">dirty, noisy</bdi> בשליליות, ו-<bdi dir="ltr">hotel, restaurants</bdi> שכיחות בשתיהן ולכן לא עוזרות.</p>
+<div class="stp" data-static>
+<div class="q"><b>החישוב מהשקף: כמה <bdi dir="ltr">dirty</bdi> מבחינה בין המחלקות?</b>500 מילים בביקורות חיוביות ו-500 בשליליות.</div>
+<div class="s"><div class="b"><table class="dp"><tr><th></th><th>חיובי</th><th>שלילי</th><th>סה״כ</th></tr><tr><th>dirty</th><td>5</td><td>35</td><td>40</td></tr><tr><th>שאר המילים</th><td>495</td><td>465</td><td>960</td></tr><tr><th>סה״כ</th><td>500</td><td>500</td><td>1000</td></tr></table></div><div class="t"><span class="sh">התצפיות (O)</span><p>כמה פעמים <bdi dir="ltr">dirty</bdi> הופיעה בכל מחלקה, וכמה כל השאר.</p></div></div>
+<div class="s"><div class="b"><table class="dp"><tr><th></th><th>חיובי</th><th>שלילי</th></tr><tr><th>dirty</th><td class="cur">20</td><td class="cur">20</td></tr><tr><th>שאר המילים</th><td class="cur">480</td><td class="cur">480</td></tr></table></div><div class="t"><span class="sh">הצפוי (E) אם אין קשר</span><p>אם <bdi dir="ltr">dirty</bdi> לא קשורה לסנטימנט, 40 המופעים שלה היו מתחלקים שווה: 20 בכל מחלקה. ושאר המילים: 480 בכל מחלקה.</p></div></div>
+<div class="s"><div class="b">$$\chi^2=\sum\frac{(O-E)^2}{E}=\frac{(5-20)^2}{20}+\frac{(35-20)^2}{20}+\frac{(495-480)^2}{480}+\frac{(465-480)^2}{480}$$<div class="calc">= 11.25 + 11.25 + 0.469 + 0.469 = 23.44</div></div><div class="t"><span class="sh">החישוב</span><p>ככל שהתצפיות רחוקות יותר מהצפוי, הציון גבוה יותר, והמילה מבחינה טוב יותר בין המחלקות.</p><p class="small">המימוש של scikit-learn משתמש רק בשורת המילה עצמה (5 ו-35). הציון משמש להשוואה בין מילים, ולכן הערך המדויק פחות חשוב.</p></div></div>
+</div>
+<p>מדרגים את כל המילים לפי χ², ובוחרים K. בפועל אפשר לרדת מ-$|V|$ מאפיינים לכמה מאות בלי לפגוע בדיוק.</p>
+</section>
+
+<section id="eval">
+<h2>הערכת מסווג</h2>
+<div class="tbl"><table class="mtx"><tr><th></th><th>predicted pos</th><th>predicted neg</th></tr><tr><th>actual pos</th><td>true positive (TP)</td><td>false negative (FN)</td></tr><tr><th>actual neg</th><td>false positive (FP)</td><td>true negative (TN)</td></tr></table></div>
+$$\text{accuracy}=\frac{TP+TN}{TP+TN+FP+FN}\qquad\text{precision}=\frac{TP}{TP+FP}\qquad\text{recall}=\frac{TP}{TP+FN}$$
+$$F_1=\frac{2\cdot\text{precision}\cdot\text{recall}}{\text{precision}+\text{recall}}$$
+<ul><li><strong>accuracy:</strong> החלק של הדוגמאות שסווגו נכון.</li><li><strong>precision:</strong> מכל מה שהמערכת <b>סיווגה</b> כמחלקה, כמה צדקה.</li><li><strong>recall:</strong> מכל מה ש<b>באמת</b> שייך למחלקה, כמה המערכת מצאה.</li></ul>
+<p>בכמה מחלקות: precision של מחלקה = התא באלכסון חלקי <b>סכום העמודה</b> שלה, recall = התא באלכסון חלקי <b>סכום השורה</b> שלה.</p>
+<div class="tool conftool"></div>
+<div class="box lect"><h4>שאלה 6 בתשפ״ה (15 נקודות)</h4><p>במטריצה שבמחשבון (מהבוחן): סך הדוגמאות 220. אמיתיות ב-B: $20+50+20=90$. precision של A: $\tfrac{50}{50+20+5}=\tfrac{50}{75}$. recall של A: $\tfrac{50}{50+10+10}=\tfrac{50}{70}$. precision של C: $\tfrac{50}{10+20+50}=\tfrac{50}{80}$. recall של C: $\tfrac{50}{5+5+50}=\tfrac{50}{60}$. accuracy: $\tfrac{50+50+50}{220}=\tfrac{150}{220}$. אפשר להשאיר כשברים, כמו בפתרון הרשמי.</p></div>
+</section>
+
+<section id="tdm-q">
+<h2>שאלות נכון/לא נכון על ייצוג מסמכים</h2>
+<div class="box lect"><h4>שאלה 5 בתשפ״ו, סעיפים ג–ו</h4>
+<div class="tf">
+<span class="tag-t t">נכון</span><span>״ב-term-document matrix כל מסמך מיוצג כווקטור שאורכו גודל אוצר המילים״. עמודה = מסמך, ויש שורה לכל מילה.</span>
+<span class="tag-t t">נכון</span><span>״הגדלת אוצר המילים עלולה להקשות על אימון מסווג, בזמן ובאיכות״. וקטורים ארוכים ודלילים יותר: יותר פרמטרים, יותר זמן, וסכנה להתאמת-יתר על מילים נדירות. בגלל זה בוחרים מאפיינים.</span>
+<span class="tag-t t">נכון</span><span>״המעבר מ-TF ל-TF-IDF נועד לשפר את הייצוג בהתחשב במילים שכיחות שאינן אינפורמטיביות״. זה תפקיד ה-IDF.</span>
+<span class="tag-t f">לא נכון</span><span>״שני מסמכים שונים תמיד יקבלו ייצוג שונה ב-TF-IDF״. דוגמה נגדית: <bdi dir="ltr">dog bites man</bdi> ו-<bdi dir="ltr">man bites dog</bdi> מקבלים בדיוק אותו וקטור, כי הסדר לא נשמר. גם שני מסמכים שנבדלים רק במילים עם $IDF=0$ (שמופיעות בכל המסמכים) יקבלו אותו ייצוג.</span></div></div>
+</section>
+
+<section id="practice">
+<h2>תרגול</h2>
+<ol class="qa">
+<li>באוסף של 10,000 מסמכים, <bdi dir="ltr">neural</bdi> מופיעה ב-100 מסמכים. במסמך d היא מופיעה 9 פעמים. מה ה-TF-IDF (לוג בבסיס 10, $TF=\log(\text{count}+1)$)?<details class="ans"><summary>פתרון</summary>$$IDF=\log\frac{10{,}000}{100}=\log100=2\qquad TF=\log(9+1)=1\qquad\text{weight}=1\cdot2=2$$</details></li>
+<li>מה ה-TF-IDF של מילה שמופיעה בכל המסמכים? ושל מילה שלא מופיעה במסמך?<details class="ans"><summary>פתרון</summary><p>בשני המקרים 0. מילה בכל המסמכים: $IDF=\log(N/N)=0$. מילה שלא במסמך: $TF=\log(0+1)=0$.</p></details></li>
+<li>$v=(1,2,0)$, $w=(2,1,1)$. חשבו מכפלה פנימית וקוסינוס.<details class="ans"><summary>פתרון</summary>$$v\cdot w=2+2+0=4\qquad\lVert v\rVert=\sqrt5\qquad\lVert w\rVert=\sqrt6\qquad\cos=\frac{4}{\sqrt{30}}\approx0.730$$</details></li>
+<li>מטריצת confusion לשתי מחלקות (spam / ham): אמיתי spam: 40 נחזו spam, 10 נחזו ham. אמיתי ham: 5 נחזו spam, 945 נחזו ham. חשבו accuracy, ואת precision, recall ו-F1 של spam.<details class="ans"><summary>פתרון</summary><p>$TP=40$, $FN=10$, $FP=5$, $TN=945$.</p>$$\text{acc}=\frac{985}{1000}=0.985\quad P=\frac{40}{45}\approx0.889\quad R=\frac{40}{50}=0.8\quad F_1=\frac{2\cdot0.889\cdot0.8}{1.689}\approx0.842$$<p>ה-accuracy גבוה מאוד בגלל חוסר האיזון (95% ham). מסווג שתמיד אומר ham היה מקבל 0.95, עם recall 0 לספאם.</p></details></li>
+<li>חשבו χ² למילה <bdi dir="ltr">book</bdi> שמופיעה 20 פעמים בחיוביות ו-20 בשליליות (500 מילים בכל מחלקה). מה המסקנה?<details class="ans"><summary>פתרון</summary><p>הצפוי: 20 ו-20. התצפיות שוות לצפוי, ולכן $\chi^2=0$. המילה לא מבחינה בין המחלקות, כמו <bdi dir="ltr">book</bdi> בטבלה מהשקף (נמוכה בשתיהן). זה המועמד הראשון להשמטה.</p></details></li>
+</ol>
+</section>

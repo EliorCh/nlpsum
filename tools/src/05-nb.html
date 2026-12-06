@@ -1,0 +1,131 @@
+<!--{"file":"nb.html","title":"סיווג טקסטים ו-Naive Bayes","order":5,"num":5}-->
+<section id="tasks">
+<h2>משימות סיווג טקסטים</h2>
+<p>בסיווג טקסט מקבלים טקסט ומחזירים תווית מתוך קבוצה סגורה. דוגמאות מההרצאה:</p>
+<div class="tbl"><table><tr><th>משימה</th><th>דוגמה</th><th>תוויות</th></tr>
+<tr><td>ניתוח סנטימנט</td><td>ביקורת על ספר: ״<bdi dir="ltr">I enjoyed this. However, it wasn’t my absolute fave</bdi>״</td><td>חיובי / שלילי / ניטרלי</td></tr>
+<tr><td>זיהוי שפה</td><td>״<bdi dir="ltr">Heute ist das Wetter sehr schön…</bdi>״</td><td>אנגלית / גרמנית / ספרדית…</td></tr>
+<tr><td>שיוך נושא</td><td>כתבה בעיתון</td><td>ספורט / כלכלה / פוליטיקה…</td></tr>
+<tr><td>דחיפות בתמיכה טכנית</td><td>״<bdi dir="ltr">Our server is down. Pls help ASAP!</bdi>״</td><td>דחוף / לא דחוף</td></tr>
+<tr><td>זיהוי חדשות כוזבות</td><td>״<bdi dir="ltr">Scientists Discover That Coffee Makes Humans Live over 100 Years</bdi>״</td><td>כוזב / אמיתי</td></tr>
+<tr><td>זיהוי כוונה</td><td>״<bdi dir="ltr">I’d like to cancel my hotel reservation</bdi>״</td><td>הזמנה / ביטול / שינוי / אחר</td></tr>
+<tr><td>ניטור תוכן ברשתות</td><td>איום על קבוצה</td><td>איום / שיח שנאה / הטרדה</td></tr>
+<tr><td>חילוץ כישורים ממודעת דרושים</td><td>״<bdi dir="ltr">Looking for Python developers with SQL and AWS experience</bdi>״</td><td>Python / SQL / AWS… (כמה תוויות)</td></tr></table></div>
+<h3>סוגי מסווגים</h3>
+<figure class="fig"><svg viewBox="0 0 720 260" role="img" aria-label="עץ סוגי המסווגים"><g font-size="14" text-anchor="middle">
+<g class="bx bk"><rect x="290" y="10" width="140" height="34" rx="8"/><text x="360" y="32" font-weight="700">text classification</text></g>
+<g class="bx bk"><rect x="110" y="70" width="140" height="34" rx="8"/><text x="180" y="92">rule-based</text></g>
+<g class="bx bk"><rect x="470" y="70" width="140" height="34" rx="8"/><text x="540" y="92">probabilistic</text></g>
+<g class="bx bdat"><rect x="330" y="130" width="160" height="34" rx="8"/><text x="410" y="152">generative</text></g>
+<g class="bx bhyp"><rect x="540" y="130" width="160" height="34" rx="8"/><text x="620" y="152">discriminative</text></g>
+<g class="bx bdat"><rect x="345" y="195" width="130" height="34" rx="8"/><text x="410" y="217" font-weight="700">Naive Bayes</text></g>
+<g class="bx bhyp"><rect x="500" y="195" width="100" height="34" rx="8"/><text x="550" y="212" font-size="12">linear</text><text x="550" y="226" font-size="11">LR, SVM</text></g>
+<g class="bx bhyp"><rect x="610" y="195" width="100" height="34" rx="8"/><text x="660" y="212" font-size="12">non-linear</text><text x="660" y="226" font-size="11">KNN, NN</text></g>
+<line class="lk" x1="330" y1="44" x2="200" y2="70"/><line class="lk" x1="390" y1="44" x2="520" y2="70"/>
+<line class="lk" x1="520" y1="104" x2="430" y2="130"/><line class="lk" x1="560" y1="104" x2="610" y2="130"/>
+<line class="lk" x1="410" y1="164" x2="410" y2="195"/><line class="lk" x1="600" y1="164" x2="550" y2="195"/><line class="lk" x1="640" y1="164" x2="660" y2="195"/>
+</g></svg><figcaption>מודל גנרטיבי לומד איך כל מחלקה ״מייצרת״ טקסט ($P(d\mid c)$). מודל דיסקרימינטיבי לומד ישר את הגבול בין המחלקות.</figcaption></figure>
+<h3>מסווג מבוסס-חוקים, ולמה הוא לא מספיק</h3>
+<pre><code>def classify_sentiment(document):
+    for word in document:
+        if word in {"good", "wonderful", "excellent"}:
+            return 5
+        if word in {"bad", "awful", "terrible"}:
+            return 1
+    return 3</code></pre>
+<ul><li>קשה לדעת מראש אילו מילים אינפורמטיביות ומה בדיוק המידע שהן נושאות.</li>
+<li>מילים בודדות לא תופסות הקשר: ״<bdi dir="ltr">vulgar and mean but I liked it!</bdi>״ (חיובי, למרות המילים השליליות), ״<bdi dir="ltr">not a bad movie ruined by people laughing and talking in a theatre behind me</bdi>״.</li></ul>
+</section>
+
+<section id="supervised">
+<h2>סיווג מונחה</h2>
+<div class="box rule"><h4>ההגדרה הפורמלית</h4><ul>
+<li>$X=(x_1,x_2,\ldots,x_n)$: מאפיינים (<bdi dir="ltr">features</bdi>).</li>
+<li>$y$: תווית מתוך קבוצת המחלקות $\{y_1,\ldots,y_k\}$.</li>
+<li>בהינתן דוגמאות $(X_1,\ldots,X_m)$ עם התוויות שלהן, מאמנים פונקציה (מודל) $f(X)=y$, ומפעילים אותה על דוגמאות חדשות.</li></ul></div>
+<h3>מאיפה מגיעות התוויות</h3>
+<div class="tbl"><table><tr><th>מקור</th><th>מה זה</th><th>דוגמה</th></tr>
+<tr><td><strong>תיוג אנושי</strong></td><td>מומחים או עובדי <bdi dir="ltr">crowdsourcing</bdi>. איכות גבוהה, יקר.</td><td>תיוג שפה פוגענית בטוויטר</td></tr>
+<tr><td><strong>תוויות חלשות</strong> (<bdi dir="ltr">weak labels</bdi>)</td><td>תוויות רועשות שמגיעות מכלל אצבע (היוריסטיקה)</td><td>כל מייל עם ״<bdi dir="ltr">prize</bdi>״ או ״<bdi dir="ltr">claim your money</bdi>״ = ספאם</td></tr>
+<tr><td><strong>self-supervised</strong></td><td>התווית נגזרת מהדאטה עצמו</td><td>אימון מודל שפה: התווית היא המילה הבאה בטקסט</td></tr></table></div>
+</section>
+
+<section id="nb">
+<h2>Naive Bayes</h2>
+<p>שיטת סיווג פשוטה, מבוססת על חוק בייס ועל ייצוג פשוט מאוד של מסמך (<bdi dir="ltr">bag of words</bdi>). היא נקודת השוואה (<bdi dir="ltr">baseline</bdi>) טובה למודלים מתוחכמים יותר.</p>
+<p>בהינתן מסמך $d$ (למשל ביקורת סרט), מחשבים לכל מחלקה $c$ את $P(c\mid d)$ ובוחרים את הגבוהה:</p>
+$$\hat c=\arg\max_{c\in C}P(c\mid d)=\arg\max_{c}\frac{P(d\mid c)\,P(c)}{P(d)}$$
+<p>$P(d\mid c)$ נקרא <strong>likelihood</strong> (נראות) ו-$P(c)$ נקרא <strong>prior</strong>. אם רוצים הסתברויות אמיתיות ולא רק השוואה, אפשר לנרמל כך ש-$\sum_c P(c\mid d)=1$.</p>
+<h3>ייצוג: bag of words</h3>
+<p>מתעלמים מהסדר. המסמך הוא רק <strong>כמה פעמים הופיעה כל מילה</strong>. הביקורת מהשקף (״<bdi dir="ltr">I love this movie. It’s sweet but with satirical humor…</bdi>״) הופכת לטבלה: <bdi dir="ltr">it</bdi> 6, <bdi dir="ltr">I</bdi> 5, <bdi dir="ltr">the</bdi> 4, <bdi dir="ltr">to</bdi> 3, <bdi dir="ltr">and</bdi> 3, <bdi dir="ltr">seen</bdi> 2, <bdi dir="ltr">sweet</bdi> 1, <bdi dir="ltr">satirical</bdi> 1…</p>
+<h3>הגזירה, שלב אחרי שלב</h3>
+<div class="stp" data-static>
+<div class="q"><b>מבייס לנוסחת הסיווג</b></div>
+<div class="s"><div class="b">$$\hat c=\arg\max_c P(c\mid d)=\arg\max_c\frac{P(d\mid c)P(c)}{P(d)}$$</div><div class="t"><span class="sh">1. חוק בייס</span><p>הופכים את ההתניה: במקום ״מה המחלקה בהינתן המסמך״, ״מה הסיכוי שהמחלקה הזו תייצר את המסמך״.</p></div></div>
+<div class="s"><div class="b">$$\hat c=\arg\max_c P(d\mid c)\,P(c)$$</div><div class="t"><span class="sh">2. מוחקים את המכנה</span><p>$P(d)$ זהה לכל המחלקות, ולא משנה מי הכי גבוהה.</p></div></div>
+<div class="s"><div class="b">$$\hat c=\arg\max_c P(w_1,w_2,\ldots,w_n\mid c)\,P(c)$$</div><div class="t"><span class="sh">3. ייצוג</span><p>המסמך הוא אוסף המילים שלו (bag of words).</p></div></div>
+<div class="s"><div class="b">$$P(w_1,\ldots,w_n\mid c)=\prod_{i=1}^{n}P(w_i\mid c)$$</div><div class="t"><span class="sh">4. ההנחה ה״נאיבית״</span><p><b>אי-תלות מותנית:</b> בהינתן המחלקה, כל מילה בלתי תלויה בשאר. זה לא נכון בשפה (<bdi dir="ltr">San</bdi> כמעט תמיד מופיעה עם <bdi dir="ltr">Francisco</bdi>), אבל זה מאפשר לאמן מספירות פשוטות.</p></div></div>
+<div class="s"><div class="b">$$\hat c=\arg\max_c P(c)\prod_{i=1}^{n}P(w_i\mid c)$$$$\hat c=\arg\max_c\Big(\log P(c)+\sum_{i=1}^{n}\log P(w_i\mid c)\Big)$$</div><div class="t"><span class="sh">5. הנוסחה הסופית, ובלוג</span><p>כמו במודלי שפה, עובדים בלוג כדי למנוע underflow. $\log$ היא פונקציה עולה, ולכן ה-$\arg\max$ לא משתנה.</p></div></div>
+</div>
+<h3>אימון: אומדן הפרמטרים</h3>
+<p>לומדים $P(c)$ ו-$P(w_i\mid c)$ מהדאטה המתויג. מחברים את כל המסמכים של מחלקה $c$ לטקסט אחד גדול, ואז:</p>
+$$P(c)=\frac{\text{doc\_count}(C=c)}{N_{doc}}\qquad P(w_i\mid c)=\frac{\text{count}(w_i,c)}{\sum_{w\in V}\text{count}(w,c)}=\frac{\text{count}(w_i,c)}{\text{total \# of words in }c}$$
+<h3>חיזוי, והבעיה של אפס</h3>
+<p>מסווגים ״<bdi dir="ltr">a fantastic movie…</bdi>״. אם <bdi dir="ltr">fantastic</bdi> לא הופיעה אף פעם בביקורות החיוביות באימון, $P(\text{fantastic}\mid\text{positive})=0$ והמכפלה כולה מתאפסת, לא משנה מה עוד כתוב. לכן באימון מחליקים, למשל ב-add-one:</p>
+$$P(w_i\mid c)=\frac{\text{count}(w_i,c)+1}{\sum_{w\in V}\text{count}(w,c)+|V|}=\frac{\text{count}(w_i,c)+1}{\text{total \# of words in }c+|V|}$$
+<p>$|V|$ הוא מספר המילים השונות בכל האימון (כל המחלקות יחד). מילים שלא מופיעות באימון בכלל (וגם <span class="gt" tabindex="0" data-tip="מילים נפוצות מאוד ולא אינפורמטיביות כמו the, a, with.">stop words</span> כמו <bdi dir="ltr">with</bdi>) בדרך כלל משמיטים מהמסמך לפני הסיווג.</p>
+</section>
+
+<section id="example">
+<h2>הדוגמה מהשקפים, צעד אחר צעד</h2>
+<div class="tbl"><table><tr><th></th><th>מחלקה</th><th>טקסט</th></tr>
+<tr><td rowspan="5">אימון</td><td>neg</td><td><bdi dir="ltr">just plain boring</bdi></td></tr><tr><td>neg</td><td><bdi dir="ltr">no surprises and very few laughs</bdi></td></tr><tr><td>neg</td><td><bdi dir="ltr">entirely predictable and lacks energy</bdi></td></tr><tr><td>pos</td><td><bdi dir="ltr">the most fun film of the summer</bdi></td></tr><tr><td>pos</td><td><bdi dir="ltr">very powerful</bdi></td></tr>
+<tr><td>בדיקה</td><td>?</td><td><bdi dir="ltr">predictable with no fun</bdi></td></tr></table></div>
+<div class="tool wide nbtool"></div>
+<div class="box tip"><h4>התוצאה מהשקף</h4><p>$P(\text{neg})=0.6$, $P(\text{pos})=0.4$. במחלקה neg יש 14 מילים, ב-pos 9, ו-$|V|=20$. <bdi dir="ltr">with</bdi> לא באימון, ולכן מושמטת.</p>$$0.6\cdot\frac{2\cdot2\cdot1}{34^3}\approx0.000061\qquad 0.4\cdot\frac{1\cdot1\cdot2}{29^3}\approx0.000033$$<p>הסיווג: <b>שלילי</b>. המחשבון מראה כל ספירה וכל גורם.</p></div>
+</section>
+
+<section id="naive">
+<h2>לא כל כך נאיבי</h2>
+<ul>
+<li>מודל הסתברותי, שנקרא ״נאיבי״ כי הוא מניח שהמאפיינים (המילים) בלתי תלויים, וזה לא נכון בשפה.</li>
+<li>אפשר להראות שהוא <strong>אופטימלי</strong> אם הנחת אי-התלות מתקיימת.</li>
+<li>מהיר מאוד, צריך מעט זיכרון (רק טבלת ספירות).</li>
+<li>baseline טוב לסיווג טקסט. אחריו בודקים רגרסיה לוגיסטית, KNN, SVM ורשתות נוירונים (MLP).</li>
+</ul>
+<div class="box lect"><h4>שאלה 5 בתשפ״ה ושאלה 4 בתשפ״ו (אותה שאלה בשתי השנים)</h4>
+<p><strong>א. מה ההנחה המפשטת, ולמה נקרא naive?</strong> התשובה הרשמית: הנחת ה-<bdi dir="ltr">bag of words</bdi>, אי-תלות מוחלטת בין המילים בטקסט (בהינתן המחלקה). המודל לא מתחשב בסדר המילים ולא בקשרים ביניהן.</p>
+<p><strong>ב. תנו משפט קצר שעלול להיות מסווג לא נכון בגלל ההנחה, והסבירו.</strong> צריך משפט שבו <b>הקשר בין מילים</b> הופך את המשמעות:</p>
+<ul><li>״<bdi dir="ltr">The movie was not good at all</bdi>״: <bdi dir="ltr">good</bdi> מושכת לחיובי, ו-<bdi dir="ltr">not</bdi> נספרת לבד, בלי לדעת שהיא שוללת את <bdi dir="ltr">good</bdi>. מודל שמתחשב בצירוף <bdi dir="ltr">not good</bdi> היה מסווג נכון: שלילי.</li>
+<li>״<bdi dir="ltr">Not bad at all, I really enjoyed it</bdi>״: <bdi dir="ltr">bad</bdi> מושכת לשלילי, אבל <bdi dir="ltr">not bad</bdi> חיובי.</li>
+<li>״<bdi dir="ltr">I expected a great film, but it was boring</bdi>״: <bdi dir="ltr">great</bdi> ו-<bdi dir="ltr">boring</bdi> מתקזזות, והמבנה ״ציפיתי ל-X אבל״ הולך לאיבוד.</li></ul></div>
+</section>
+
+<section id="challenges">
+<h2>אתגרים בסיווג טקסט</h2>
+<ul>
+<li><strong>מחלקות לא מאוזנות:</strong> 99% מהמיילים לא ספאם. מסווג שתמיד אומר ״לא ספאם״ מקבל 99% דיוק ולא שווה כלום. לכן מסתכלים על precision ו-recall (פרק 6), ומאזנים את הדאטה (דגימה, משקלים).</li>
+<li><strong>שינוי תחום</strong> (<bdi dir="ltr">domain shift</bdi>): מסווג שאומן על תחום אחד נכשל על תחום אחר, כי אותן מילים מתנהגות אחרת. דאטה מהתחום עצמו חשוב.</li>
+<li><strong>בעיות תיוג:</strong> תוויות רועשות, ו<span class="gt" tabindex="0" data-tip="עד כמה מתייגים שונים נותנים לאותה דוגמה את אותה תווית. הסכמה נמוכה = המשימה עמומה או ההנחיות לא ברורות.">הסכמה בין מתייגים</span> (<bdi dir="ltr">inter-annotator agreement</bdi>).</li></ul>
+<div class="box lect"><h4>שאלה 5 בתשפ״ו, סעיפים א–ב</h4>
+<div class="tf">
+<span class="tag-t f">לא נכון</span><span>״מסווג שאומן על כתבות ספורט צפוי להכליל היטב על ביקורות קולנוע, כל עוד שתי המשימות משתמשות באותו אוצר מילים״. זה domain shift: אותו לקסיקון לא אומר אותה התפלגות. מילים כמו <bdi dir="ltr">attack</bdi>, <bdi dir="ltr">score</bdi> או <bdi dir="ltr">defeat</bdi> מתנהגות אחרת בכל תחום, והמשימה עצמה שונה.</span>
+<span class="tag-t f">לא נכון</span><span>״Naive Bayes שאומן על טקסטים קצרים (פסקה) סביר שייכשל על טקסטים ארוכים (מסמך) מאותו התחום״. ההסתברויות $P(w\mid c)$ הן לפי מילה, ולא תלויות באורך הטקסט. טקסט ארוך רק נותן יותר ראיות (יותר גורמים במכפלה). מאותו תחום, אין סיבה שייכשל.</span></div></div>
+</section>
+
+<section id="app">
+<h2>יישום: לימוד מופשטות של מושגים (Rabinovich et al., EMNLP 2018)</h2>
+<p>מילים מייצגות מושגים ברמות שונות של מופשטות: <bdi dir="ltr">feminism, ideology, freedom of speech</bdi> (מופשט) לעומת <bdi dir="ltr">screwdriver, notebook, electric guitar</bdi> (מוחשי). המשימה: לקבוע את מידת המופשטות של מושג.</p>
+<p><strong>ההשערה:</strong> ההקשר המיידי של מילה במשפטים שבהם היא מופיעה מעיד על המופשטות שלה. <strong>תוויות חלשות:</strong> לקחו מילים עם סיומות כמו <bdi dir="ltr">-ity, -ness, -ism, -ance, -ation, -dom, -hood, -ship</bdi> כמופשטות, ומדגם אקראי באותו גודל משאר הלקסיקון כמוחשיות. תיוג אנושי אישר דיוק של יותר מ-80% בתוויות האלה.</p>
+<p>אימנו שלושה מסווגים (Naive Bayes, שכן קרוב ברדיוס, RNN) על 800 אלף משפטים מוויקיפדיה, והשוו לשיפוט של מתייגים על 500 מושגים. RNN היה הכי טוב, אבל האחרים לא רחוקים. מושגים של מילה אחת קלים יותר. המסקנה: <strong>weak supervision עובד</strong> (לפחות לפעמים).</p>
+</section>
+
+<section id="practice">
+<h2>תרגול</h2>
+<ol class="qa">
+<li>אימון: <bdi dir="ltr">pos|great acting great story</bdi>, <bdi dir="ltr">pos|loved it</bdi>, <bdi dir="ltr">neg|boring story</bdi>. סווגו את <bdi dir="ltr">great story</bdi> עם add-1. (אפשר להדביק במחשבון למעלה.)<details class="ans"><summary>פתרון</summary><p>$P(\text{pos})=\tfrac23$, $P(\text{neg})=\tfrac13$. מילים ב-pos: <bdi dir="ltr">great acting great story loved it</bdi> = 6. ב-neg: <bdi dir="ltr">boring story</bdi> = 2. $V=\{\text{great, acting, story, loved, it, boring}\}$, $|V|=6$.</p>$$\text{pos: }\tfrac23\cdot\frac{2+1}{6+6}\cdot\frac{1+1}{6+6}=\tfrac23\cdot\tfrac{3}{12}\cdot\tfrac{2}{12}=\frac{12}{432}\approx0.0278$$$$\text{neg: }\tfrac13\cdot\frac{0+1}{2+6}\cdot\frac{1+1}{2+6}=\tfrac13\cdot\tfrac18\cdot\tfrac28=\frac{2}{192}\approx0.0104$$<p>חיובי.</p></details></li>
+<li>במחלקה c יש 1,000 מילים, $|V|=500$, ו-<bdi dir="ltr">awesome</bdi> הופיעה בה 9 פעמים. מה $P(\text{awesome}\mid c)$ עם add-1? ומה עבור מילה שלא הופיעה בה?<details class="ans"><summary>פתרון</summary>$$\frac{9+1}{1000+500}=\frac{10}{1500}\approx0.0067\qquad\frac{0+1}{1500}\approx0.00067$$</details></li>
+<li>למה אפשר להשמיט את $P(d)$ בנוסחה, ומתי בכל זאת צריך אותו?<details class="ans"><summary>פתרון</summary><p>$P(d)$ לא תלוי במחלקה, ולכן מחלק את כל הציונים באותו מספר, וה-argmax לא משתנה. צריך אותו (או נרמול שקול: לחלק כל ציון בסכום הציונים) רק כשרוצים הסתברות אמיתית לכל מחלקה, למשל ״בכמה אחוזים זה ספאם״.</p></details></li>
+<li>מסווג מבוסס-חוקים לסנטימנט נותן 5 לכל ביקורת עם <bdi dir="ltr">good</bdi>. תנו שתי ביקורות שהוא יטעה בהן ושתי סיבות כלליות לבעיה.<details class="ans"><summary>פתרון</summary><p>״<bdi dir="ltr">not good</bdi>״, ״<bdi dir="ltr">good actors, terrible script</bdi>״. הסיבות מהשקף: קשה לדעת מראש אילו מילים אינפורמטיביות ובאיזו מידה, ומילים בודדות לא תופסות את ההקשר הרחב.</p></details></li>
+</ol>
+</section>

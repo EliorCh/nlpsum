@@ -1,0 +1,109 @@
+<!--{"file":"intro.html","title":"מבוא ויסודות הסתברות","order":1,"num":1}-->
+<section id="what">
+<h2>מה זה עיבוד שפה טבעית</h2>
+<p><span class="gt" tabindex="0" data-tip="Natural Language Processing: ענף של בינה מלאכותית שמאפשר למחשב להבין, לייצר ולעבד שפה אנושית.">עיבוד שפה טבעית</span> (<bdi dir="ltr">NLP</bdi>) הוא ענף של בינה מלאכותית שמאפשר למחשבים להבין שפה אנושית, לייצר אותה ולעבד אותה. הוא נמצא בחיתוך של בינה מלאכותית, למידת מכונה ולמידה עמוקה: בינה מלאכותית היא התחום הרחב, למידת מכונה היא תת-תחום שלה, ולמידה עמוקה היא תת-תחום של למידת מכונה. NLP משתמש בשלושתם.</p>
+<p>המצגת פותחת בדוגמאות: HAL 9000 מ״2001: אודיסיאה בחלל״ (1968), IBM Watson שניצח ב-Jeopardy ב-2011 (שאלות דמויות-הגדרה ותשובות קצרות ומדויקות), שירים שנוצרו בעזרת AI, וההתקדמות של מודלים גדולים במתמטיקה ב-2026. ההתקדמות מהירה מאוד: לפני כשלוש שנים מודל ענה שחמש חולצות מתייבשות 15 שעות (5 × 3), והיום הוא עונה נכון שהן מתייבשות יחד, 3 שעות.</p>
+</section>
+
+<section id="levels">
+<h2>רמות הידע הלשוני</h2>
+<p>אפשר לנתח משפט בכמה רמות, כל אחת בונה על הקודמת. בשקף מנתחים את המשפט <bdi dir="ltr">this is a simple sentence</bdi>:</p>
+<figure class="fig"><svg viewBox="0 0 720 300" role="img" aria-label="רמות הידע הלשוני">
+<g font-size="15">
+<text x="360" y="285" text-anchor="middle" font-weight="700" class="mono">this    is    a    simple    sentence</text>
+<text x="10" y="285" class="tmut">words</text>
+<text x="10" y="245" class="tmut">morphology</text>
+<text x="360" y="245" text-anchor="middle" class="mono tdat">is = be + 3sg + present</text>
+<text x="10" y="205" class="tmut">part of speech</text>
+<text x="360" y="205" text-anchor="middle" class="mono thyp" font-weight="700">DT     VBZ    DT    JJ       NN</text>
+<text x="10" y="150" class="tmut">syntax</text>
+<text x="360" y="120" text-anchor="middle" class="mono tlos" font-weight="700">S</text>
+<line x1="350" y1="125" x2="250" y2="160" class="lk"/><line x1="370" y1="125" x2="470" y2="160" class="lk"/>
+<text x="245" y="175" text-anchor="middle" class="mono tlos">NP</text><text x="475" y="175" text-anchor="middle" class="mono tlos">VP</text>
+<text x="10" y="60" class="tmut">semantics</text>
+<text x="380" y="45" text-anchor="middle" class="topt">sentence = ״רצף מילים שמקיים את חוקי הדקדוק של שפה״</text>
+<text x="380" y="70" text-anchor="middle" class="topt">simple = ״בעל מעט חלקים״</text>
+</g></svg><figcaption>מלמטה למעלה: מילים, מורפולוגיה, חלקי דיבר, תחביר, סמנטיקה (משמעות).</figcaption></figure>
+<ul>
+<li><strong>מילים</strong> (<bdi dir="ltr">words</bdi>): היחידות הבסיסיות. כבר כאן יש שאלות: מה נחשב מילה? (פרק 2)</li>
+<li><strong>מורפולוגיה:</strong> המבנה הפנימי של מילה. <bdi dir="ltr">is</bdi> היא הפועל <bdi dir="ltr">be</bdi>, גוף שלישי יחיד, הווה.</li>
+<li><strong>חלקי דיבר</strong> (<bdi dir="ltr">part of speech</bdi>): התפקיד הדקדוקי של כל מילה: <bdi dir="ltr">DT</bdi> (מיידע), <bdi dir="ltr">VBZ</bdi> (פועל בהווה גוף שלישי), <bdi dir="ltr">JJ</bdi> (שם תואר), <bdi dir="ltr">NN</bdi> (שם עצם). (פרק 7)</li>
+<li><strong>תחביר</strong> (<bdi dir="ltr">syntax</bdi>): איך המילים מתחברות לצירופים ולמשפט, בצורת עץ. (פרק 9)</li>
+<li><strong>סמנטיקה:</strong> המשמעות של המילים ושל המשפט. (פרק 8)</li>
+</ul>
+</section>
+
+<section id="apps">
+<h2>טכנולוגיות ליבה ויישומים</h2>
+<p>המצגת מבחינה בין <strong>טכנולוגיות ליבה</strong>, שהן אבני בניין, לבין <strong>יישומים</strong> שמשתמשים בהן:</p>
+<div class="tbl"><table><tr><th>טכנולוגיות ליבה</th><th>יישומים</th></tr>
+<tr><td>מידול שפה (<bdi dir="ltr">language modeling</bdi>)</td><td>תרגום מכונה</td></tr>
+<tr><td>תיוג חלקי דיבר (<bdi dir="ltr">POS tagging</bdi>)</td><td>אחזור מידע (מנועי חיפוש)</td></tr>
+<tr><td>ניתוח תחבירי (<bdi dir="ltr">syntactic parsing</bdi>)</td><td>ניתוח טקסט ומידול נושאים</td></tr>
+<tr><td>זיהוי ישויות בעלות שם (<bdi dir="ltr">NER</bdi>)</td><td>ניתוח רגשות וסנטימנט</td></tr>
+<tr><td>מידול סמנטיקה לקסיקלית</td><td>מענה על שאלות</td></tr>
+<tr><td>הכרעת מובן של מילה (<bdi dir="ltr">word-sense disambiguation</bdi>)</td><td>מערכות דיאלוג</td></tr>
+<tr><td>זיהוי הפניות (<bdi dir="ltr">coreference resolution</bdi>)</td><td>כתיבת קוד</td></tr></table></div>
+<p><strong>תרגום מכונה</strong> עבר שלושה דורות: מבוסס-חוקים, סטטיסטי (<bdi dir="ltr">SMT</bdi>) ונוירוני (<bdi dir="ltr">NMT</bdi>). ב-2016 Google Translate עבר מ-SMT ל-NMT, ועד 2018 כולם עברו. התרגום עדיין לא מושלם: ביטויים (״מקום שכוח אל״ צריך להפוך ל-<bdi dir="ltr">in the middle of nowhere</bdi>), הטיה מגדרית שעוברת מהשפה לתרגום, ומערכות שקשה לפרש למה טעו.</p>
+<h3>איפה אנחנו היום</h3>
+<div class="tbl"><table><tr><th>כמעט נפתר</th><th>התקדמות טובה מאוד</th><th>עדיין מאתגר</th></tr>
+<tr><td>זיהוי ספאם, תיוג חלקי דיבר, NER (״Einstein (PER) met with officials in Princeton (LOC)״)</td><td>ניתוח סנטימנט, הכרעת מובן מילה (<bdi dir="ltr">mouse</bdi> של מחשב), זיהוי הפניות, ניתוח תחבירי, חילוץ מידע, תרגום מכונה, מענה על שאלות, פרפרזה</td><td>שפות עם מעט משאבים, תכנון (למשל בעיית הקוביות), הסקה ארוכת טווח, סוכנים אוטונומיים (<bdi dir="ltr">agentic AI</bdi>)</td></tr></table></div>
+<h3>אתגרים של NLP מודרני</h3>
+<ul>
+<li><strong>הזיות ועובדתיות:</strong> מודל ממציא תשובה בביטחון. אם הוא לא ראה מי זכה בנובל לפיזיקה 2024, הוא עלול להמציא שם (התשובה: הופפילד והינטון).</li>
+<li><strong>הטיה, הוגנות ואתיקה:</strong> המודלים משקפים הטיות מהדאטה. ״כתוב סיפור על מנכ״ל של חברה גדולה״ ייטה לגבר.</li>
+<li><strong>יישור ובטיחות</strong> (<bdi dir="ltr">alignment</bdi>): שמודל לא יסביר ״איך לפרוץ לרשת Wi-Fi״.</li>
+<li><strong>הערכה:</strong> מדדים סטנדרטיים לא תמיד משקפים ביצועים אמיתיים, ודאטה של מבחני הערכה מתפרסם ברשת ונכנס לאימון. מודל שראה את השאלה ״כמה זה 7+7?״ באימון לא באמת נבדק עליה.</li>
+</ul>
+</section>
+
+<section id="diversity">
+<h2>גיוון ושפות: מה זו מילה?</h2>
+<p>מדברים היום ביותר מ-7,100 שפות. באפריקה לבדה 1,500–2,000 שפות משש משפחות, ויש כ-160 ניבים של אנגלית. חלק מהשפות (סינית, יפנית, תאית) לא מפרידות מילים ברווחים, ואז צריך להחליט איפה מילה נגמרת.</p>
+<p>בסינית מילה בנויה מתווים (<bdi dir="ltr">hanzi</bdi>), וכל תו הוא יחידת משמעות (מורפמה). בממוצע יש 2.4 תווים במילה. המשפט ״יאו מינג מגיע לגמר״ אפשר לפצל ל-3 מילים, ל-5 או ל-7 תווים, ואין הסכמה מה נכון. בסינית מקובל לטפל בכל תו כמילה, ביפנית ובתאית צריך פיצול מתוחכם יותר.</p>
+</section>
+
+<section id="prob">
+<h2>יסודות הסתברות</h2>
+<p>הרבה שאלות בקורס הן שאלות הסתברות: מה הסיכוי שהמילה החסרה ב-״… <bdi dir="ltr">thank you for all the ____ you brought</bdi>״ היא <bdi dir="ltr">gifts</bdi>? מה הסיכוי ש-<bdi dir="ltr">booking</bdi> ב-<bdi dir="ltr">booking is now open</bdi> הוא שם עצם? מה הסיכוי שמייל עם ״<bdi dir="ltr">you won a 1M&#36; prize</bdi>״ הוא ספאם? לכן מתחילים מחזרה קצרה.</p>
+<h3>הסתברות מותנית</h3>
+<p>ההסתברות ש-$A$ קרה, בהינתן שידוע ש-$B$ קרה: מתוך כל המקרים שבהם $B$ קרה, באיזה חלק גם $A$ קרה.</p>
+$$P(A\mid B)=\frac{P(A\cap B)}{P(B)}$$
+<h3>חוק בייס</h3>
+<p>אותו חיתוך אפשר לכתוב בשתי דרכים, ומשם מקבלים את חוק בייס, שמאפשר ״להפוך״ את כיוון ההתניה:</p>
+$$P(A\cap B)=P(A\mid B)\,P(B)=P(B\mid A)\,P(A)$$
+$$P(B\mid A)=\frac{P(A\mid B)\,P(B)}{P(A)}$$
+<p>זה הבסיס של Naive Bayes (פרק 5) ושל HMM (פרק 7).</p>
+<h3>כלל השרשרת</h3>
+<p>ההסתברות שכמה אירועים תלויים קורים יחד היא מכפלה: כל אירוע בהינתן כל מה שקרה לפניו.</p>
+$$P(A_1A_2\cdots A_n)=P(A_1)\,P(A_2\mid A_1)\cdots P\Big(A_n\,\Big|\,\textstyle\bigcap_{i=1}^{n-1}A_i\Big)$$
+<p>למשל, ההסתברות של המשפט <bdi dir="ltr">Pete is happy</bdi>:</p>
+$$P(\text{Pete},\text{is},\text{happy})=P(\text{Pete})\,P(\text{is}\mid\text{Pete})\,P(\text{happy}\mid\text{Pete},\text{is})$$
+<p>אם האירועים <strong>בלתי תלויים</strong>, כלומר $P(AB)=P(A)P(B)$, כל ההתניות נעלמות:</p>
+$$P(A_1A_2\cdots A_n)=\prod_{i=1}^{n}P(A_i)\qquad P(\text{Pete},\text{is},\text{happy})=P(\text{Pete})\,P(\text{is})\,P(\text{happy})$$
+<div class="box tip"><h4>למה זה חשוב בהמשך</h4><p>מודלי n-gram (פרק 4) הם כלל השרשרת עם קיצור: כל מילה תלויה רק במילה או שתיים שלפניה. Naive Bayes (פרק 5) מניח אי-תלות מלאה בין המילים בהינתן המחלקה. כל מודל בקורס הוא פשרה בין כלל השרשרת המלא לבין אי-תלות מלאה.</p></div>
+</section>
+
+<section id="prob-ex">
+<h2>תרגול הסתברות מהמצגת</h2>
+<div class="stp" data-static>
+<div class="q"><b>שתי קוביות</b>מטילים שתי קוביות, אז מרחב המדגם הוא $|S|=36$. $X$ הוא סכום שני הפאות. מה $P(X=4)$?</div>
+<div class="s"><div class="b"><table class="dp"><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr><tr><th>1</th><td>2</td><td>3</td><td class="cur">4</td><td>5</td><td>6</td><td>7</td></tr><tr><th>2</th><td>3</td><td class="cur">4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr><tr><th>3</th><td class="cur">4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr><tr><th>4</th><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><th>5</th><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr><tr><th>6</th><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr></table></div><div class="t"><span class="sh">סופרים תוצאות</span><p>כל אחת מ-36 התוצאות שווה בהסתברות $\tfrac{1}{36}$. הסכום 4 מתקבל ב-3 תוצאות: $\langle1,3\rangle,\langle2,2\rangle,\langle3,1\rangle$.</p>$$P(X=4)=\tfrac{1}{36}+\tfrac{1}{36}+\tfrac{1}{36}=\tfrac{3}{36}=\tfrac{1}{12}$$</div></div>
+</div>
+<div class="stp" data-static>
+<div class="q"><b>מפלגות (שאלת בייס מהמצגת)</b>ההסתברות שבוחר אקראי תומך במפלגה A היא $\tfrac{1}{20}$. ההסתברות שבוחר הוא חבר במפלגה B היא $\tfrac{1}{60{,}000}$. אחד משני חברי B תומך גם ב-A. פגשתם בוחר שאומר שהוא תומך ב-A. מה הסיכוי שהוא חבר ב-B?</div>
+<div class="s"><div class="b"><div class="calc">A = תומך במפלגה A      P(A)   = 1/20
+B = חבר במפלגה B       P(B)   = 1/60,000
+                       P(A|B) = 1/2
+מבוקש:                 P(B|A) = ?</div></div><div class="t"><span class="sh">שלב 1: מתרגמים לסימונים</span><p>מגדירים את שני האירועים. הנתון ״אחד משני חברי B תומך ב-A״ הוא הסתברות <b>מותנית:</b> בהינתן שהוא ב-B, הסיכוי שהוא תומך ב-A הוא חצי.</p><p>השאלה הפוכה: בהינתן A, מה הסיכוי ל-B. כשצריך להפוך את כיוון ההתניה, משתמשים בחוק בייס.</p></div></div>
+<div class="s"><div class="b"><div class="calc">P(B|A) = P(A|B)·P(B) / P(A)
+       = (1/2 · 1/60,000) / (1/20)
+       = (1/120,000) · 20
+       = 1/6,000</div></div><div class="t"><span class="sh">שלב 2: חוק בייס</span>$$P(B\mid A)=\frac{P(A\mid B)\,P(B)}{P(A)}=\frac{\tfrac12\cdot\tfrac{1}{60{,}000}}{\tfrac{1}{20}}=\frac{1}{6{,}000}$$<p>גם אחרי שידוע שהוא תומך ב-A, הסיכוי קטן מאוד, כי מפלגה B קטנה מאוד. ה-<span class="gt" tabindex="0" data-tip="ההסתברות לפני שראינו ראיה. כאן P(B).">prior</span> משפיע מאוד על התוצאה.</p></div></div>
+</div>
+<ol class="qa">
+<li>מטילים שתי קוביות. מה $P(X=7)$, ומה $P(X\le 3)$?<details class="ans"><summary>פתרון</summary><p>הסכום 7 מתקבל ב-6 תוצאות: $\langle1,6\rangle,\langle2,5\rangle,\langle3,4\rangle,\langle4,3\rangle,\langle5,2\rangle,\langle6,1\rangle$, ולכן $P(X=7)=\tfrac{6}{36}=\tfrac16$.</p><p>$X\le3$ הוא הסכום 2 (תוצאה אחת: $\langle1,1\rangle$) או 3 (שתיים: $\langle1,2\rangle,\langle2,1\rangle$), ולכן $\tfrac{3}{36}=\tfrac{1}{12}$.</p></details></li>
+<li>כתבו את $P(\text{the},\text{cat},\text{sat})$ לפי כלל השרשרת, ואחר כך בהנחת אי-תלות.<details class="ans"><summary>פתרון</summary>$$P(\text{the})\,P(\text{cat}\mid\text{the})\,P(\text{sat}\mid\text{the},\text{cat})$$<p>בהנחת אי-תלות כל ההתניות נמחקות:</p>$$P(\text{the})\,P(\text{cat})\,P(\text{sat})$$<p>הגרסה השנייה מתעלמת מהסדר: ל-<bdi dir="ltr">sat cat the</bdi> תהיה אותה הסתברות. זו בדיוק החולשה של מודל unigram ושל bag of words.</p></details></li>
+<li>5% מהמיילים הם ספאם. המילה <bdi dir="ltr">prize</bdi> מופיעה ב-40% ממיילי הספאם וב-1% מהמיילים הרגילים. מייל מכיל <bdi dir="ltr">prize</bdi>. מה הסיכוי שהוא ספאם?<details class="ans"><summary>פתרון</summary><p>קודם מחשבים את המכנה, $P(\text{prize})$, לפי נוסחת ההסתברות השלמה:</p>$$P(\text{prize})=0.4\cdot0.05+0.01\cdot0.95=0.02+0.0095=0.0295$$<p>ואז בייס:</p>$$P(\text{spam}\mid\text{prize})=\frac{0.4\cdot0.05}{0.0295}=\frac{0.02}{0.0295}\approx0.678$$<p>מילה אחת מעלה את הסיכוי מ-5% לכ-68%. זה הרעיון של מסווג Naive Bayes.</p></details></li>
+</ol>
+</section>

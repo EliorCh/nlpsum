@@ -1,0 +1,143 @@
+<!--{"file":"text.html","title":"טקסט, טוקנים וחוקי השפה","order":2,"num":2}-->
+<section id="corpora">
+<h2>קורפוסים</h2>
+<p><span class="gt" tabindex="0" data-tip="מאגר טקסטים (ברבים: corpora). משמש לאימון ולהערכה של מודלי NLP.">קורפוס</span> (ברבים <bdi dir="ltr">corpora</bdi>) הוא מאגר טקסטואלי. קורפוסים משקפים איך משתמשים בשפה בפועל, ומשמשים גם לאימון וגם להערכה של מודלים. דוגמאות: ויקיפדיה (יותר מ-7 מיליון ערכים באנגלית, כ-340 שפות), ה-<bdi dir="ltr">Wall Street Journal</bdi> (עיתון כלכלי), רשתות חברתיות (<bdi dir="ltr">Reddit</bdi>, טוויטר, יוטיוב) ו-<bdi dir="ltr">Project Gutenberg</bdi> (ספרים).</p>
+</section>
+
+<section id="norm">
+<h2>נרמול טקסט</h2>
+<p>טקסט גולמי מלא ברעש: אותה מילה מופיעה בכמה צורות (<bdi dir="ltr">create, creating, created</bdi>), סימני פיסוק דבוקים למילים (<bdi dir="ltr">(SpaceX)</bdi>), קיצורים (<bdi dir="ltr">life’s</bdi>). <strong>נרמול</strong> הוא המרת הטקסט לצורה אחידה, כדי להקטין את הרעש שנוצר ממילה אחת עם הרבה צורות. השאלה הבסיסית: מהי היחידה הלקסיקלית שמתאימה למשימה?</p>
+<div class="tbl"><table><tr><th>פעולה</th><th>מה היא עושה</th><th>דוגמאות</th></tr>
+<tr><td><strong>טוקניזציה</strong> (<bdi dir="ltr">tokenization</bdi>)</td><td>מפרקת טקסט ליחידות קטנות (טוקנים)</td><td><bdi dir="ltr">life’s → life ’s</bdi><br><bdi dir="ltr">don’t → do n’t</bdi><br><bdi dir="ltr">(SpaceX) → ( SpaceX )</bdi></td></tr>
+<tr><td><strong>למטיזציה</strong> (<bdi dir="ltr">lemmatization</bdi>)</td><td>ממפה כל צורה של מילה לצורת הבסיס שלה (<span class="gt" tabindex="0" data-tip="צורת המילון של מילה: הפועל בצורת המקור, שם העצם ביחיד.">הלמה</span>)</td><td><bdi dir="ltr">create, creating, created, creates → create</bdi><br><bdi dir="ltr">was → be</bdi>, <bdi dir="ltr">satellites → satellite</bdi></td></tr></table></div>
+<p>בשקף, הטקסט על <bdi dir="ltr">SpaceX</bdi> אחרי למטיזציה: <bdi dir="ltr">SpaceX was founded</bdi> הופך ל-<bdi dir="ltr">SpaceX be found</bdi>, ו-<bdi dir="ltr">manufactures</bdi> הופך ל-<bdi dir="ltr">manufacture</bdi>. שימו לב שהלמטייזר טעה ב-<bdi dir="ltr">farthest → farth</bdi>: גם כלים אוטומטיים לא מושלמים.</p>
+<h3>אתגרים בטוקניזציה של אנגלית</h3>
+<ul>
+<li><strong>סימני פיסוק:</strong> בדרך כלל מפרידים אותם, אבל לא בכתובות (<bdi dir="ltr">http://www.mta.ac.il</bdi>), במספרים (<bdi dir="ltr">550,000.50</bdi>) ובקיצורים (<bdi dir="ltr">U.S.A</bdi>).</li>
+<li><strong>מקפים:</strong> <bdi dir="ltr">a text-based editor</bdi>, <bdi dir="ltr">a take-it-or-leave-it offer</bdi>: מילה אחת או כמה?</li>
+<li><strong>קיצורים</strong> (<bdi dir="ltr">contractions</bdi>): <bdi dir="ltr">you’re, don’t, life’s</bdi>.</li>
+</ul>
+<h3>למה מנרמלים</h3>
+<p>מנועי חיפוש (שאילתה עם <bdi dir="ltr">cars</bdi> צריכה למצוא מסמך עם <bdi dir="ltr">car</bdi>), סיווג טקסט (ספאם), ניתוח סנטימנט ועוד. בפייתון עושים את זה עם <bdi dir="ltr">NLTK</bdi> או <bdi dir="ltr">spaCy</bdi>.</p>
+<h3>true-casing</h3>
+<p>שחזור האותיות הגדולות הנכונות בטקסט שבו הן אבדו או שובשו. דוגמאות מהשקף:</p>
+<ul>
+<li><bdi dir="ltr">simply tell him EXACTLY what…</bdi> ← <bdi dir="ltr">Simply tell him exactly what…</bdi> (תחילת משפט, וביטול הדגשה)</li>
+<li><bdi dir="ltr">the US president…, let us wait</bdi>: <bdi dir="ltr">US</bdi> (ארה״ב) נשאר גדול, ו-<bdi dir="ltr">us</bdi> (אנחנו) נשאר קטן.</li>
+<li><bdi dir="ltr">beer-sheva … the negev desert … tel aviv</bdi> ← <bdi dir="ltr">Beer-sheva … the Negev desert … Tel Aviv</bdi>: שמות מקומות.</li>
+</ul>
+<p>איך ניגשים לזה? כללים (אות ראשונה במשפט), מילון של שמות פרטיים, ובאופן כללי יותר: סטטיסטיקה מקורפוס של הצורה הנפוצה של כל מילה בהקשר שלה. זו בעצם משימת תיוג (פרק 7): לכל מילה מחליטים ״קטנה״, ״אות ראשונה גדולה״ או ״הכול גדול״.</p>
+</section>
+
+<section id="types">
+<h2>tokens מול types</h2>
+<ul>
+<li><strong><bdi dir="ltr">type</bdi></strong> הוא איבר באוצר המילים: מילה שונה.</li>
+<li><strong><bdi dir="ltr">token</bdi></strong> הוא מופע של type בטקסט הרץ.</li>
+</ul>
+<p>מסמנים: $N$ = מספר הטוקנים, $V$ = אוצר המילים (קבוצת ה-types), ו-$|V|$ = גודלו.</p>
+<div class="stp" data-static>
+<div class="q"><b>שאלה מהשקף</b>כמה tokens וכמה types יש במשפט (בלי סימני פיסוק)?<br><bdi dir="ltr">Natural language processing combines computational linguistics, machine learning, and deep learning models to process human language.</bdi></div>
+<div class="s"><div class="b"><div class="posrow">
+<div class="pw"><b>1</b><span>Natural</span></div><div class="pw"><b>2</b><span>language</span></div><div class="pw"><b>3</b><span>processing</span></div><div class="pw"><b>4</b><span>combines</span></div><div class="pw"><b>5</b><span>computational</span></div><div class="pw"><b>6</b><span>linguistics</span></div><div class="pw"><b>7</b><span>machine</span></div><div class="pw"><b>8</b><span>learning</span></div><div class="pw"><b>9</b><span>and</span></div><div class="pw"><b>10</b><span>deep</span></div><div class="pw"><b>11</b><span>learning</span></div><div class="pw"><b>12</b><span>models</span></div><div class="pw"><b>13</b><span>to</span></div><div class="pw"><b>14</b><span>process</span></div><div class="pw"><b>15</b><span>human</span></div><div class="pw"><b>16</b><span>language</span></div></div></div>
+<div class="t"><span class="sh">סופרים tokens</span><p>כל מופע נספר: $N=16$.</p></div></div>
+<div class="s"><div class="b"><div class="posrow">
+<div class="pw"><b>1</b><span>natural</span></div><div class="pw"><b>2</b><span class="tok mg">language ×2</span></div><div class="pw"><b>3</b><span>processing</span></div><div class="pw"><b>4</b><span>combines</span></div><div class="pw"><b>5</b><span>computational</span></div><div class="pw"><b>6</b><span>linguistics</span></div><div class="pw"><b>7</b><span>machine</span></div><div class="pw"><b>8</b><span class="tok mg">learning ×2</span></div><div class="pw"><b>9</b><span>and</span></div><div class="pw"><b>10</b><span>deep</span></div><div class="pw"><b>11</b><span>models</span></div><div class="pw"><b>12</b><span>to</span></div><div class="pw"><b>13</b><span>process</span></div><div class="pw"><b>14</b><span>human</span></div></div></div>
+<div class="t"><span class="sh">סופרים types</span><p>מילים שחוזרות נספרות פעם אחת: <bdi dir="ltr">language</bdi> ו-<bdi dir="ltr">learning</bdi> מופיעות פעמיים, ולכן $|V|=14$.</p><p class="small">התשובה תלויה בהחלטות נרמול: <bdi dir="ltr">processing</bdi> ו-<bdi dir="ltr">process</bdi> הן שני types, אבל אחרי למטיזציה הן אותו type, ואז $|V|=13$. כדאי לכתוב בבוחן איזו הנחה הנחתם.</p></div></div>
+</div>
+<div class="tbl"><table><tr><th>קורפוס</th><th>tokens ($N$)</th><th>types ($|V|$)</th></tr>
+<tr><td>שייקספיר</td><td>884,000</td><td>31,000</td></tr>
+<tr><td><bdi dir="ltr">Switchboard</bdi> (שיחות טלפון)</td><td>2.4M</td><td>20,000</td></tr>
+<tr><td><bdi dir="ltr">COCA</bdi> (אנגלית אמריקאית עכשווית)</td><td>440M</td><td>2M</td></tr>
+<tr><td><bdi dir="ltr">Google N-grams</bdi></td><td>1 טריליון</td><td>13M+</td></tr></table></div>
+</section>
+
+<section id="heaps">
+<h2>חוק Heaps: גידול אוצר המילים</h2>
+<p>ניסוי: קוראים ספר, ואחרי כל פרק רושמים כמה tokens ($N$) וכמה types ($V$) ראינו עד עכשיו. מציירים את $V$ כפונקציה של $N$. מתקבל חוק <span class="gt" tabindex="0" data-tip="מיוחס ל-Harold Stanley Heaps, אבל התגלה קודם על ידי Gustav Herdan (1960).">Heaps</span>:</p>
+$$|V|=k\,N^{\beta}\qquad 0.67<\beta<0.75,\quad 10<k<100$$
+<figure class="fig">{{svg:heaps}}<figcaption>אוצר המילים ממשיך לגדול, אבל לאט יותר ויותר (כי $\beta<1$).</figcaption></figure>
+<ul>
+<li>אוצר המילים <strong>לא מתייצב</strong> לגמרי: גם אחרי 30 מיליון טוקנים עדיין רואים מילים חדשות: שגיאות כתיב, שמות של אנשים וחברות, כתובות, מספרי טלפון.</li>
+<li>המגמה בולטת יותר בקורפוסים גדולים מאוד.</li>
+<li>$k$ ו-$\beta$ <strong>שונים בין שפות</strong>. מוצאים אותם בהתאמת עקומה לנתונים (למשל רגרסיה לינארית על $\log V=\log k+\beta\log N$).</li>
+</ul>
+<div class="box tip"><h4>חישוב לדוגמה</h4><p>אם $k=30$ ו-$\beta=0.7$, בקורפוס של מיליון טוקנים:</p>$$|V|=30\cdot(10^6)^{0.7}=30\cdot10^{4.2}\approx475{,}468$$<p>הגדלת הקורפוס פי 4 מגדילה את אוצר המילים רק פי $4^{0.7}\approx2.64$, לכ-1.25 מיליון.</p></div>
+</section>
+
+<section id="zipf">
+<h2>חוק Zipf: מילים נפוצות ומילים נדירות</h2>
+<p>יש מעט מילים נפוצות מאוד והרבה מילים נדירות מאוד: <bdi dir="ltr">the</bdi> ו-<bdi dir="ltr">of</bdi> הן כמעט 10% מכל המופעים, ואת <bdi dir="ltr">amusements</bdi> כמעט לא רואים. החוק נקרא על שם <span class="gt" tabindex="0" data-tip="George Kingsley Zipf, בלשן מהרווארד. גילה את החוק ב-1935. Felix Auerbach (1913) ו-Jean-Baptiste Estoup הבחינו בו קודם.">George Kingsley Zipf</span> (1935).</p>
+<p>ממיינים את המילים בקורפוס גדול לפי שכיחות, ונותנים לכל מילה <strong>דרגה</strong> (<bdi dir="ltr">rank</bdi>): הנפוצה ביותר דרגה 1, הבאה 2, וכן הלאה.</p>
+<div class="tbl"><table class="mtx"><tr><th>word</th><th>count</th><th>frequency %</th><th>rank</th><th>F·R</th></tr>
+<tr><td>the</td><td>10,216,685</td><td>6.4</td><td>1</td><td>6.43</td></tr>
+<tr><td>of</td><td>6,219,440</td><td>3.9</td><td>2</td><td>7.82</td></tr>
+<tr><td>and</td><td>4,737,774</td><td>2.9</td><td>3</td><td>8.94</td></tr>
+<tr><td>in</td><td>3,565,417</td><td>2.2</td><td>4</td><td>8.97</td></tr>
+<tr><td>to</td><td>3,337,226</td><td>2.1</td><td>5</td><td>10.50</td></tr>
+<tr><td>a</td><td>3,049,142</td><td>1.9</td><td>6</td><td>11.51</td></tr>
+<tr><td>was</td><td>1,977,466</td><td>1.2</td><td>7</td><td>8.7</td></tr>
+<tr><td>…</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>expanded</td><td>10,311</td><td>0.00649</td><td>1350</td><td>8.76</td></tr>
+<tr><td>love</td><td>10,308</td><td>0.00648</td><td>1351</td><td>8.76</td></tr></table></div>
+<p>שכיחות כפונקציה של דרגה היא <strong>חוק חזקה:</strong></p>
+$$f(x)=a\,x^{-k}$$
+<p>בשפה טבעית $k=1$, ולכן:</p>
+$$f(x)=\frac{a}{x}\quad\Longrightarrow\quad f(x)\cdot x=a$$
+<p>כלומר <strong>שכיחות × דרגה ≈ קבוע</strong> (בטבלה, בערך 9 באחוזים). זה נכון <strong>לכל השפות הטבעיות</strong>, ו-$k=1$ הוא אוניברסלי.</p>
+<figure class="fig">{{svg:zipf}}<figcaption>משמאל: שכיחות מול דרגה, עקומה שיורדת מהר מאוד. מימין: אותם נתונים בסקאלת log-log הם קו ישר עם שיפוע $-k=-1$. הנקודות הן הנתונים מהטבלה.</figcaption></figure>
+<p>למה log-log? כי $\log f=\log a-k\log x$: קו ישר עם שיפוע $-k$. בגרף רגיל קשה לראות את הזנב הארוך.</p>
+<p><strong>לא רק בשפה:</strong> החוק מופיע גם בשכיחות אותיות (באנגלית <bdi dir="ltr">e</bdi> הכי נפוצה ו-<bdi dir="ltr">z</bdi> הכי נדירה), בשפות פורמליות, באקורדים במוזיקה, ובשפה של לווייתנים ודולפינים.</p>
+<div class="box lect"><h4>שאלה 1 בבוחן תשפ״ה: מה בדיוק נכון בחוק Zipf</h4>
+<p>נתונה הטבלה למעלה, ושש טענות. אלה התשובות הרשמיות, ולמה:</p>
+<div class="tf">
+<span class="tag-t t">נכון</span><span>סכום עמודת <bdi dir="ltr">count</bdi> שווה למספר המילים הכולל בקורפוס. כל מופע של כל מילה נספר בשורה שלה בדיוק פעם אחת.</span>
+<span class="tag-t t">נכון</span><span><bdi dir="ltr">frequency·rank</bdi> הוא בערך קבוע $A$, ו-$A$ אוניברסלי (דומה בכל השפות).</span>
+<span class="tag-t f">לא נכון</span><span>אותה טענה עם ״$A$ משתנה בין שפה לשפה״.</span>
+<span class="tag-t f">לא נכון</span><span>״המילה בדרגה $N$ מופיעה פי 8.6 יותר מהמילה בדרגה $3N$״. לפי החוק $f(N)/f(3N)=\frac{a/N}{a/(3N)}=3$: פי 3, לא פי 8.6. (8.6 הוא בערך ה<b>קבוע</b> עצמו, וזו המלכודת.)</span>
+<span class="tag-t f">לא נכון</span><span>״הגרף הוא $f(x)=ax^{-k}$ כש-$k$ משתנה בין שפות״. $k=1$ בכל השפות.</span>
+<span class="tag-t f">לא נכון</span><span>״אחרי log-log, $\text{frequency}\cdot\text{rank}$ הופך לקבוע לכל $k$״. המכפלה קבועה רק כש-$k=1$, והיא קבועה גם בלי שום log. log-log רק הופך את העקומה לקו ישר.</span>
+</div></div>
+</section>
+
+<section id="bpe">
+<h2>Byte-Pair Encoding (BPE)</h2>
+<p>הגישה המודרנית לטוקניזציה, שבה משתמשים מודלי השפה הגדולים. היא פשוטה ומבוססת שכיחות: מפרקת מילים ל<strong>יחידות תת-מילה</strong> נפוצות (לפעמים מורפמה, לפעמים תו בודד). זה פותר את בעיית המילים הנדירות ואת המילים שלא נראו באימון (<bdi dir="ltr">out-of-vocabulary</bdi>): כל מילה חדשה אפשר לבנות מחלקים מוכרים.</p>
+<p>כאן טוקן הוא תו אחד או יותר, לא בהכרח יחידה בעלת משמעות, כולל רווח, פיסוק ותווים מיוחדים. ל-BPE יש <strong>שלב אימון</strong> על קורפוס גדול, שבסופו יש מקודד BPE (רשימת חוקי מיזוג).</p>
+<div class="box rule"><h4>האלגוריתם</h4><ol>
+<li>מתחילים מאוצר מילים של כל התווים הבודדים (גודל $N$).</li>
+<li>מבצעים $K$ איטרציות. בכל איטרציה:<ul><li>מוצאים את זוג הטוקנים <strong>הסמוכים הנפוץ ביותר</strong> וממזגים אותו לטוקן חדש בכל הקורפוס.</li><li>מוסיפים את הטוקן החדש לאוצר המילים (ורושמים את חוק המיזוג).</li></ul></li>
+<li>האלגוריתם רץ בדרך כלל ברמת המילה: קודם מפצלים לפי רווחים, ומיזוג לא חוצה גבול בין מילים.</li></ol>
+<p>כל איטרציה מוסיפה בדיוק טוקן אחד, ולכן גודל אוצר המילים הסופי הוא $N+K$.</p></div>
+<p>הדוגמה מהשקף: המשפט <bdi dir="ltr">set new new renew reset renew</bdi>. הסימן <bdi dir="ltr">_</bdi> מסמן תחילת מילה. אפשר לשנות את המשפט ואת $K$ ולראות כל מיזוג:</p>
+<div class="tool wide bpetool" data-s="set new new renew reset renew" data-k="8" data-w="renewset"></div>
+<div class="box tip"><h4>שוויון בספירות</h4><p>במיזוג הראשון גם <bdi dir="ltr">(n, e)</bdi> וגם <bdi dir="ltr">(e, w)</bdi> מופיעים 4 פעמים. בשקף נבחר <bdi dir="ltr">(n, e)</bdi>, הזוג שמופיע ראשון בקורפוס. המחשבון שובר שוויון באותה דרך, ולכן מקבל בדיוק את הסדר שבשקף: <bdi dir="ltr">ne, new, _r, _re, _new, _renew, se</bdi>.</p></div>
+<h3>פיצול מילה חדשה עם מקודד מאומן</h3>
+<p>אחרי האימון, מילה שלא נראתה מפוצלת לתווים, ומפעילים עליה את חוקי המיזוג <strong>לפי הסדר שבו נלמדו</strong>. הדוגמה מהשקף, עם שבעה חוקים ושתי מילים:</p>
+<div class="stp bpeapply" data-w="higher" data-rules='[["h","i","hi"],["hi","g","hig"],["hig","h","high"],["e","r","er"],["e","s","es"],["es","t","est"],["high","er","higher"]]'></div>
+<div class="stp bpeapply" data-w="highest" data-rules='[["h","i","hi"],["hi","g","hig"],["hig","h","high"],["e","r","er"],["e","s","es"],["es","t","est"],["high","er","higher"]]'></div>
+<p><bdi dir="ltr">higher</bdi> הפכה לטוקן אחד, ו-<bdi dir="ltr">highest</bdi> לשניים: <bdi dir="ltr">high + est</bdi>. עם $K$ גדול מספיק הרבה מילים נפוצות מיוצגות כיחידה אחת. אפשר לראות איך מודלים אמיתיים מפצלים ב-<bdi dir="ltr">tiktokenizer.vercel.app</bdi>.</p>
+<div class="tbl"><table><tr><th>יתרונות BPE על טוקניזציה רגילה</th><th>חסרונות</th></tr>
+<tr><td>אין מילים לא מוכרות: כל מילה בנויה מתת-מילים, ובמקרה הגרוע מתווים.<br>אוצר מילים בגודל שבוחרים מראש ($N+K$).<br>מילים נדירות מתפרקות לחלקים בעלי משמעות (<bdi dir="ltr">high + est</bdi>) שמשותפים עם מילים אחרות.<br>לא צריך כללים ידניים לכל שפה.</td><td>הטוקנים לא תמיד בעלי משמעות לשונית.<br>תלוי בקורפוס האימון: שפה שהייתה מעט בקורפוס (למשל עברית) מתפרקת להרבה טוקנים קטנים, וזה מסביר חלק מהתרגומים המשובשים.<br>אותה מילה יכולה להתפצל אחרת בהקשרים שונים (עם או בלי רווח לפני).</td></tr></table></div>
+<div class="box lect"><h4>שאלה 1 בבוחן תשפ״ו: מה נכון על BPE</h4>
+<div class="tf">
+<span class="tag-t f">לא נכון</span><span>״ממזג זוגות סמוכים, את אלה <b>הפחות</b> שכיחים, כדי לצמצם את אוצר המילים״. ממזגים את ה<b>נפוצים</b>, ואוצר המילים <b>גדל</b> בכל מיזוג.</span>
+<span class="tag-t f">לא נכון</span><span>״מתחיל בטוקנים ברמת מילה ומפצל אותם רקורסיבית עד רמת התו״. הכיוון הפוך: מתחילים מתווים ומאחדים.</span>
+<span class="tag-t t">נכון</span><span>״מתחיל מכל התווים הבודדים וממזג איטרטיבית את הזוגות הסמוכים הנפוצים ביותר, וכל טוקן ממוזג נוסף לאוצר המילים״.</span>
+<span class="tag-t f">לא נכון</span><span>״$K$ איטרציות של פיצול, בכל אחת הטוקן הפחות נפוץ מפורק לתווים״. אין פיצולים ב-BPE.</span>
+<span class="tag-t t">נכון</span><span>״מתחיל מתווים ובונה אוצר מילים בגודל $N+K$ באמצעות $K$ מיזוגים לפי שכיחות״.</span>
+</div></div>
+</section>
+
+<section id="practice">
+<h2>תרגול</h2>
+<ol class="qa">
+<li>אחרי פיצול לתווים התקבל אוצר מילים בגודל 70. מריצים BPE עם $K=500$. מה גודל אוצר המילים הסופי?<details class="ans"><summary>פתרון</summary><p>כל מיזוג מוסיף טוקן אחד, ושום טוקן לא נמחק (גם התווים הבודדים נשארים, כדי שתמיד אפשר יהיה לפצל מילה חדשה). לכן $70+500=570$.</p></details></li>
+<li>הריצו במחשבון למעלה את המשפט <bdi dir="ltr">low low low lower lowest newest newest</bdi> עם $K=5$. מה החוקים, ואיך תפוצל המילה <bdi dir="ltr">slowest</bdi>?<details class="ans"><summary>פתרון</summary><p>ספירת המילים: <bdi dir="ltr">low</bdi> ×3, <bdi dir="ltr">newest</bdi> ×2, <bdi dir="ltr">lower</bdi> ×1, <bdi dir="ltr">lowest</bdi> ×1. הזוגות <bdi dir="ltr">(_, l)</bdi>, <bdi dir="ltr">(l, o)</bdi>, <bdi dir="ltr">(o, w)</bdi> מופיעים 5 פעמים כל אחד (3 + 1 + 1), וזה המקסימום. בשוויון לוקחים את הראשון בקורפוס.</p>
+<ol><li><bdi dir="ltr">_ + l → _l</bdi> (5)</li><li><bdi dir="ltr">_l + o → _lo</bdi> (5)</li><li><bdi dir="ltr">_lo + w → _low</bdi> (5)</li><li><bdi dir="ltr">e + s → es</bdi> (3: פעמיים ב-<bdi dir="ltr">newest</bdi> ופעם ב-<bdi dir="ltr">lowest</bdi>)</li><li><bdi dir="ltr">es + t → est</bdi> (3)</li></ol>
+<p>פיצול <bdi dir="ltr">slowest</bdi>: מתחילים מ-<bdi dir="ltr">_ s l o w e s t</bdi>. חוק 1 לא חל, כי אחרי <bdi dir="ltr">_</bdi> בא <bdi dir="ltr">s</bdi>. חוקים 2 ו-3 צריכים את <bdi dir="ltr">_l</bdi>, ולכן גם הם לא חלים. חוקים 4 ו-5 יוצרים <bdi dir="ltr">est</bdi>. התוצאה: <bdi dir="ltr">_ s l o w est</bdi>, שישה טוקנים. ה-<bdi dir="ltr">low</bdi> שבאמצע המילה לא מזוהה, כי המקודד למד רק <bdi dir="ltr">low</bdi> בתחילת מילה. אפשר לבדוק את זה במחשבון.</p></details></li>
+<li>בקורפוס עם $k=40$, $\beta=0.7$: כמה types נצפה ב-$N=10^6$ tokens?<details class="ans"><summary>פתרון</summary>$$|V|=40\cdot(10^6)^{0.7}=40\cdot10^{4.2}\approx40\cdot15{,}849\approx633{,}957$$</details></li>
+<li>לפי חוק Zipf, המילה בדרגה 10 מופיעה 2,000 פעמים. כמה פעמים בערך תופיע המילה בדרגה 40? ובדרגה 5?<details class="ans"><summary>פתרון</summary><p>$f\cdot r$ קבוע: $2000\cdot10=20{,}000$. בדרגה 40: $20{,}000/40=500$ (פי 4 פחות). בדרגה 5: $20{,}000/5=4{,}000$ (פי 2 יותר).</p></details></li>
+<li>למה BPE עוזר לתרגם מילה שלא הופיעה באימון, ולמה תרגום מעברית לפעמים יוצא משובש?<details class="ans"><summary>פתרון</summary><p>מילה חדשה מתפרקת לתת-מילים שכן הופיעו, ולכל אחת יש ייצוג שנלמד. כך המודל יכול להסיק משמעות מחלקים (<bdi dir="ltr">un + believ + able</bdi>). אבל אם השפה הייתה נדירה בקורפוס שעליו אומן ה-BPE, מעט מיזוגים שלה נלמדו, והמילים מתפרקות לחלקים קטנים מאוד וחסרי משמעות. המודל רואה רצף ארוך של שברים, וזה פוגע בתרגום.</p></details></li>
+</ol>
+</section>

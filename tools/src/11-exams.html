@@ -1,0 +1,139 @@
+<!--{"file":"exams.html","title":"מבחני אמצע קודמים, פתורים","order":11,"kicker":"חזרה ומבחנים"}-->
+<p class="lede">שני בחני האמצע של השנים הקודמות, כל שאלה עם כל הנתונים שלה, התשובה הרשמית ופתרון מלא. בשני הבחנים: שעה אחת, עמוד נוסחאות אחד ומחשבון, 10 שאלות. כדי לתרגל לפני שרואים את התשובה, אותן שאלות נמצאות ב<a href="../nlpque/">אתר התרגול</a>.</p>
+<section id="y85"><h2>בוחן תשפ״ה (7.1.2025)</h2>
+
+<h3>שאלה 1 (16 נק׳): חוק Zipf</h3>
+<p>נתונה טבלת סטטיסטיקות של מילים בקורפוס גדול: שכיחות (<bdi dir="ltr">count</bdi>), שכיחות יחסית (<bdi dir="ltr">frequency</bdi>) ודרגה (<bdi dir="ltr">rank</bdi>). סמנו נכון או לא נכון. התשובות צריכות להיות נכונות לכל קורפוס גדול מאוד. מתעלמים מפיסוק, והקורפוס לא עבר עיבוד מקדים.</p>
+<div class="tbl"><table class="mtx"><tr><th>word</th><th>count</th><th>frequency (F) %</th><th>rank (R)</th></tr><tr><td>the</td><td>10216685</td><td>6.4</td><td>1</td></tr><tr><td>of</td><td>6219440</td><td>3.9</td><td>2</td></tr><tr><td>and</td><td>4737774</td><td>2.9</td><td>3</td></tr><tr><td>in</td><td>3565417</td><td>2.2</td><td>4</td></tr><tr><td>to</td><td>3337226</td><td>2.1</td><td>5</td></tr><tr><td>a</td><td>3049142</td><td>1.9</td><td>6</td></tr><tr><td>was</td><td>1977466</td><td>1.2</td><td>7</td></tr><tr><td>…</td><td></td><td></td><td></td></tr><tr><td>expanded</td><td>10311</td><td>0.00649</td><td>1350</td></tr><tr><td>love</td><td>10308</td><td>0.00648</td><td>1351</td></tr></table></div>
+<div class="tf">
+<span class="tag-t t">נכון</span><span>א. סכום עמודת <bdi dir="ltr">count</bdi> שווה למספר המילים הכולל בדאטה. כל מופע נספר בשורה של המילה שלו פעם אחת.</span>
+<span class="tag-t t">נכון</span><span>ב. בקורפוס גדול מספיק, <bdi dir="ltr">frequency·rank</bdi> הוא בערך קבוע $A$, ו-$A$ אוניברסלי (דומה בכל השפות).</span>
+<span class="tag-t f">לא נכון</span><span>ג. אותה טענה, עם $A$ שמשתנה בין שפות. סותרת את ב.</span>
+<span class="tag-t f">לא נכון</span><span>ד. המילה בדרגה $N$ מופיעה פי 8.6 מהמילה בדרגה $3N$. לפי $f=a/r$: $\frac{f(N)}{f(3N)}=\frac{a/N}{a/3N}=3$. פי 3.</span>
+<span class="tag-t f">לא נכון</span><span>ה. הגרף הוא $f(x)=ax^{-k}$ כש-$k$ משתנה בין שפות. בשפה טבעית $k=1$ תמיד.</span>
+<span class="tag-t f">לא נכון</span><span>ו. אחרי log-log, $\text{frequency}\cdot\text{rank}$ הופך לקבוע לכל $k$. המכפלה קבועה רק כש-$k=1$, ו-log-log רק הופך את העקומה לקו ישר.</span></div>
+<p class="small">הסבר מלא: <a href="text.html#zipf">פרק 2, חוק Zipf</a>.</p>
+
+<h3>שאלה 2 (10 נק׳): מרחק עריכה</h3>
+<p>הכנסה 1, מחיקה 1, החלפה 2. חשבו את MED. התשובות הרשמיות: <bdi dir="ltr">MED(book, back) = 4</bdi>, <bdi dir="ltr">MED(faculty, facility) = 3</bdi>, <bdi dir="ltr">MED(innovation, notation) = 4</bdi>, <bdi dir="ltr">MED(comparison, comprehension) = 7</bdi>. כל טבלה מלאה, תא אחרי תא:</p>
+<p><b>book ← back</b> (LCS = <bdi dir="ltr">b k</bdi>, ולכן $4+4-2\cdot2=4$: שתי החלפות.)</p><div class="tool wide medtool" data-fixed data-a="book" data-b="back"></div>
+<p><b>faculty ← facility</b> (LCS = <bdi dir="ltr">f a c l t y</bdi>, ולכן $7+8-12=3$.)</p><div class="tool wide medtool" data-fixed data-a="faculty" data-b="facility"></div>
+<p><b>innovation ← notation</b> (LCS = <bdi dir="ltr">n o a t i o n</bdi>, ולכן $10+8-14=4$.)</p><div class="tool wide medtool" data-fixed data-a="innovation" data-b="notation"></div>
+<p><b>comparison ← comprehension</b> (LCS = <bdi dir="ltr">c o m p r i o n</bdi>, ולכן $10+13-16=7$.)</p><div class="tool wide medtool" data-fixed data-a="comparison" data-b="comprehension"></div>
+
+<h3>שאלה 3 (10 נק׳): מודל bigram</h3>
+<p>נתון קורפוס קטן, ביקורת על סרט:</p>
+<p style="direction:ltr;text-align:left;background:var(--grid);border-radius:8px;padding:10px 14px">A very high quality movie that doesn’t fit well in any single genre, brings together a superb cast, gives them a superb story, and probably lets you down at the end. If you liked the first one, you probably will like this one even though it is not nearly as funny as the first. Overall, this is a decent story about loss, recovery, and learning to move on again.</p>
+<p>במודל bigram בלי החלקה, בלי פיסוק, ובלי צורך לעבוד בלוג, חשבו:</p>
+<div class="tool wide bigtool" data-corpus="A very high quality movie that doesn’t fit well in any single genre, brings together a superb cast, gives them a superb story, and probably lets you down at the end. If you liked the first one, you probably will like this one even though it is not nearly as funny as the first. Overall, this is a decent story about loss, recovery, and learning to move on again." data-s="you probably will like this one"></div>
+$$P(\text{you probably will like this one})=\frac13\cdot\frac12\cdot1\cdot1\cdot\frac12=\frac{1}{12}$$
+<div class="tool wide bigtool" data-corpus="A very high quality movie that doesn’t fit well in any single genre, brings together a superb cast, gives them a superb story, and probably lets you down at the end. If you liked the first one, you probably will like this one even though it is not nearly as funny as the first. Overall, this is a decent story about loss, recovery, and learning to move on again." data-s="as funny as the first"></div>
+$$P(\text{as funny as the first})=\frac12\cdot1\cdot\frac12\cdot\frac23=\frac16$$
+<p class="small">התשובות הרשמיות 1/12 (וגם 1/24 התקבל) ו-1/6. חישוב בכיוון הנכון עם תוצאה שגויה קיבל ניקוד חלקי.</p>
+
+<h3>שאלה 4 (8 נק׳): TF×IDF</h3>
+<p>הסבירו מה המטרה של קידוד TF×IDF ולמה משמש ה-IDF. תנו דוגמה עם מילים.</p>
+<details class="ans" open><summary>פתרון</summary><p><b>המטרה:</b> לייצג מסמך כווקטור שבו המשקל של כל מילה משקף כמה היא חשובה למסמך: כמה היא תדירה בו (TF), וכמה היא נדירה באוסף (IDF). <b>IDF</b> מוריד את המשקל של מילים שמופיעות בהרבה מסמכים, כי הן לא מבחינות בין מסמכים: $IDF=\log\frac{N}{DF}$. <b>דוגמה:</b> באוסף של 1,000 כתבות, <bdi dir="ltr">the</bdi> מופיעה בכולן, $IDF=\log1=0$, ולכן המשקל שלה 0 בכל כתבה. <bdi dir="ltr">astronomy</bdi> מופיעה ב-14 כתבות, $IDF=\log\frac{1000}{14}\approx1.85$, ולכן בכתבה שמזכירה אותה 12 פעמים המשקל $\log13\cdot1.85\approx2.06$: היא זו שמבדילה את הכתבה ככתבה על חלל.</p></details>
+
+<h3>שאלה 5 (10 נק׳): Naive Bayes</h3>
+<p>Naive Bayes בוחר מחלקה לפי $c=\arg\max_c P(c)\prod_{i=1}^{n}P(w_i\mid c)$.</p>
+<p><b>א. מה ההנחה המפשטת (למה naive)?</b> התשובה הרשמית: הנחת ה-<bdi dir="ltr">bag of words</bdi>, אי-תלות מוחלטת בין המילים בטקסט (בהינתן המחלקה).</p>
+<p><b>ב. תנו משפט קצר לניתוח סנטימנט שעלול להיות מסווג לא נכון בגלל ההנחה, והסבירו.</b> ״<bdi dir="ltr">The movie was not good at all</bdi>״: המילה <bdi dir="ltr">good</bdi> מושכת לחיובי, והמודל לא יודע ש-<bdi dir="ltr">not</bdi> שוללת אותה. מודל שמתחשב בתלות בין המילים (למשל בצירוף <bdi dir="ltr">not good</bdi>) היה מסווג נכון: שלילי.</p>
+
+<h3>שאלה 6 (15 נק׳): מטריצת confusion</h3>
+<p>במשימת סיווג לשלוש מחלקות התקבלה המטריצה:</p>
+<div class="tbl"><table class="mtx"><tr><th></th><th>predicted A</th><th>predicted B</th><th>predicted C</th></tr><tr><th>actual A</th><td>50</td><td>10</td><td>10</td></tr><tr><th>actual B</th><td>20</td><td>50</td><td>20</td></tr><tr><th>actual C</th><td>5</td><td>5</td><td>50</td></tr></table></div>
+<div class="tbl"><table><tr><th>סעיף</th><th>חישוב</th><th>תשובה</th></tr>
+<tr><td>1. מספר הדוגמאות</td><td>סכום כל התאים: $70+90+60$</td><td>220</td></tr>
+<tr><td>2. שייכות בפועל ל-B</td><td>סכום שורת B: $20+50+20$</td><td>90</td></tr>
+<tr><td>3. precision של A</td><td>אלכסון / עמודת A: $\frac{50}{50+20+5}$</td><td>50/75</td></tr>
+<tr><td>4. recall של A</td><td>אלכסון / שורת A: $\frac{50}{50+10+10}$</td><td>50/70</td></tr>
+<tr><td>5. precision של C</td><td>$\frac{50}{10+20+50}$</td><td>50/80</td></tr>
+<tr><td>6. recall של C</td><td>$\frac{50}{5+5+50}$</td><td>50/60</td></tr>
+<tr><td>7. accuracy</td><td>האלכסון / הכול: $\frac{50+50+50}{220}$</td><td>150/220</td></tr></table></div>
+<div class="tool conftool"></div>
+
+<h3>שאלה 7 (6 נק׳): HMM</h3>
+<p>בתרשים HMM לתיוג חלקי דיבר (מצבים $q_1,q_2,q_3$, מצב התחלה $\pi$, תצפיות $o_1\ldots o_m$), הסבירו במשפט כל סימון:</p>
+<ul><li>$\pi_3$: ההסתברות שהשרשרת מתחילה במצב $q_3$, כלומר שהתגית של המילה הראשונה היא $q_3$.</li><li>$a_{12}$: ההסתברות לעבור מהמצב $q_1$ למצב $q_2$, כלומר שאחרי התגית $q_1$ תבוא התגית $q_2$.</li><li>$b_2(o_1)$: הסתברות הפליטה: ההסתברות שהמצב $q_2$ מייצר את התצפית $o_1$, כלומר שהמילה $o_1$ מופיעה עם התגית $q_2$.</li></ul>
+
+<h3>שאלה 8 (10 נק׳): דמיון סמנטי</h3>
+<p>שני וקטורים $V_1,V_2$ מייצגים שתי מילים. השיטה הטובה למדוד דמיון סמנטי (מילים שמופיעות בהקשרים דומים)? סמנו את כל הנכונות: (א) $\cos(V_1,V_2)$ (ב) $V_1\cdot V_2$ (ג) $V_1\cdot V_2$ כששניהם מנורמלים לווקטורי יחידה (ד) $\frac{V_1\cdot V_2}{\lVert V_1\rVert\lVert V_2\rVert}$ (ה) כל התשובות.</p>
+<p><b>תשובה: א, ג, ד.</b> שלושתן אותו מדד: קוסינוס. מכפלה פנימית בלי נרמול (ב) תלויה באורך הווקטורים.</p>
+
+<h3>שאלה 9 (7 נק׳): עץ תחביר</h3>
+<p>העץ של <bdi dir="ltr">He ’s smart enough to say that matters to me .</bdi> (העץ המלא ב<a href="parsing.html#practice">פרק 9</a>).</p>
+<p><b>א. תרגום שמשקף את המשמעות:</b> ״הוא מספיק חכם כדי להגיד שזה חשוב לי״. <bdi dir="ltr">that</bdi> מתויג DT, כלומר ״זה״, נושא של <bdi dir="ltr">that matters to me</bdi>.</p>
+<p><b>ב. שינוי סדר שנותן עץ אחר:</b> המרצה קיבלה את רוב ההצעות. למשל <bdi dir="ltr">He ’s smart enough to say to me that matters</bdi>: ה-PP <bdi dir="ltr">to me</bdi> מחובר עכשיו ל-<bdi dir="ltr">say</bdi>.</p>
+
+<h3>שאלה 10 (8 נק׳): רשתות נוירונים</h3>
+<p><b>א.</b> מסווג עם 10 מחלקות נתן לדוגמה $i$ הסתברות שווה לכל המחלקות ביציאה מ-softmax. מה ה-cross-entropy? (1) $-\log10$ (2) $-0.1\log1$ (3) $-\log0.1$ (4) $-10\log0.1$.</p>
+<p><b>תשובה 3.</b> $L=-\log y_{pred}^{(c)}=-\log\frac{1}{10}$.</p>
+<p><b>ב. שני יתרונות של מודלי שפה נוירוניים על n-gram:</b> (1) הכללה לרצפים שלא נראו, כי מילים דומות מקבלות ייצוגים קרובים. (2) אין בעיית אפסים ודלילות, ומספר הפרמטרים לא מתפוצץ עם אורך ההקשר. פירוט ב<a href="neural.html">פרק 10</a>.</p>
+</section>
+
+<section id="y86"><h2>בוחן תשפ״ו (29.12.2025)</h2>
+<h3>שאלה 1 (10 נק׳): BPE</h3>
+<p>אילו טענות מתארות נכון את <bdi dir="ltr">byte-pair encoding</bdi>?</p>
+<div class="tf">
+<span class="tag-t f">לא נכון</span><span>א. מנתח סטטיסטיקות של הופעת תווים יחד וממזג זוגות סמוכים, את <b>הפחות</b> שכיחים, כדי <b>לצמצם</b> את אוצר המילים. (ממזג את הנפוצים, ואוצר המילים גדל.)</span>
+<span class="tag-t f">לא נכון</span><span>ב. מתחיל בטוקנים ברמת מילה ומפצל רקורסיבית עד רמת התו. (הכיוון הפוך.)</span>
+<span class="tag-t t">נכון</span><span>ג. מתחיל מכל התווים הבודדים, וממזג איטרטיבית את הזוגות הסמוכים הנפוצים ביותר, וכל טוקן ממוזג נוסף לאוצר המילים.</span>
+<span class="tag-t f">לא נכון</span><span>ד. $K$ איטרציות של פיצול, בכל אחת הטוקן הפחות נפוץ מפורק לתווים. (אין פיצול ב-BPE.)</span>
+<span class="tag-t t">נכון</span><span>ה. מתחיל מתווים ובונה אוצר מילים בגודל $N+K$ באמצעות $K$ מיזוגים לפי שכיחות.</span></div>
+
+<h3>שאלה 2 (8 נק׳): מרחק עריכה</h3>
+<p>הכנסה 1, מחיקה 1, החלפה 2. התשובות הרשמיות: <bdi dir="ltr">MED(display, playdate) = 7</bdi>, <bdi dir="ltr">MED(innovation, annotation) = 4</bdi>, <bdi dir="ltr">MED(production, comprehension) = 13</bdi>.</p>
+<p><b>display ← playdate</b> (LCS = <bdi dir="ltr">p l a y</bdi>: $7+8-8=7$. מוחקים <bdi dir="ltr">d i s</bdi> ומוסיפים <bdi dir="ltr">d a t e</bdi>.)</p><div class="tool wide medtool" data-fixed data-a="display" data-b="playdate"></div>
+<p><b>innovation ← annotation</b> (LCS = <bdi dir="ltr">n n o a t i o n</bdi>: $10+10-16=4$. שתי החלפות: <bdi dir="ltr">i→a</bdi> ו-<bdi dir="ltr">v→t</bdi>.)</p><div class="tool wide medtool" data-fixed data-a="innovation" data-b="annotation"></div>
+<p><b>production ← comprehension</b> (LCS = <bdi dir="ltr">p r i o n</bdi>: $10+13-10=13$.)</p><div class="tool wide medtool" data-fixed data-a="production" data-b="comprehension"></div>
+
+<h3>שאלה 3 (10 נק׳): משימת cloze</h3>
+<p>נתון קורפוס גדול, טקסט עם מילה חסרה ומחסן מילים. רוצים לפתור את משימת ה-cloze בצורה הטובה ביותר, למשל להשלים <bdi dir="ltr">candles</bdi> ב-<bdi dir="ltr">Our family gathered for lighting Hanukkah ____ last Friday</bdi>. סמנו את כל הנכונות:</p>
+<ul><li>א. unigram יבחר את המילה עם ההסתברות הגבוהה ביותר בדאטה, בלי תלות בהקשר. <span class="tag-t t">נכון</span></li>
+<li>ב. תמיד נעדיף trigram על bigram, גם אם רצף ההקשר לא הופיע בקורפוס. <span class="tag-t f">לא נכון</span> (אם ההקשר לא הופיע, כל הסתברויות ה-trigram 0.)</li>
+<li>ג. bigram יחשב (בין היתר) את $P(w_{t-1}\mid w_t)$ לכל מועמד. <span class="tag-t f">לא נכון</span> (הכיוון הפוך: $P(w_t\mid w_{t-1})$.)</li>
+<li>ד. להחלקה חשיבות רבה יותר כשהקורפוס קטן יחסית. <span class="tag-t t">נכון</span></li>
+<li>ה. כל התשובות נכונות. ו. אין תשובה נכונה. <span class="tag-t f">לא</span></li></ul>
+<p><b>תשובה: א, ד.</b></p>
+
+<h3>שאלה 4 (10 נק׳): Naive Bayes</h3>
+<p>אותה שאלה כמו שאלה 5 בתשפ״ה (ההנחה המפשטת, ומשפט שיסווג לא נכון בגללה). ראו למעלה. דוגמה נוספת: ״<bdi dir="ltr">Not bad at all, I really enjoyed it</bdi>״: <bdi dir="ltr">bad</bdi> מושכת לשלילי, אבל <bdi dir="ltr">not bad</bdi> חיובי.</p>
+
+<h3>שאלה 5 (18 נק׳): נכון / לא נכון, עם הסבר</h3>
+<div class="tf">
+<span class="tag-t f">לא נכון</span><span>א. מסווג שאומן על כתבות ספורט צפוי להכליל היטב על ביקורות קולנוע, כל עוד שתי המשימות משתמשות באותו לקסיקון. (domain shift: אותן מילים מתנהגות אחרת בכל תחום, והמשימה שונה.)</span>
+<span class="tag-t f">לא נכון</span><span>ב. Naive Bayes שאומן על טקסטים קצרים (פסקה) צפוי להיכשל על טקסטים ארוכים (מסמך) מאותו תחום. (ההסתברויות הן לכל מילה, ולא תלויות באורך. טקסט ארוך רק נותן יותר ראיות.)</span>
+<span class="tag-t t">נכון</span><span>ג. ב-term-document matrix כל מסמך מיוצג כווקטור שאורכו גודל הלקסיקון.</span>
+<span class="tag-t t">נכון</span><span>ד. הגדלת אוצר המילים ב-term-document matrix עלולה להקשות על אימון מסווג, בזמן ובאיכות. (וקטורים ארוכים ודלילים יותר.)</span>
+<span class="tag-t t">נכון</span><span>ה. המעבר מ-TF ל-TF-IDF נועד לשפר את הייצוג בהתחשב במילים שכיחות לא אינפורמטיביות.</span>
+<span class="tag-t f">לא נכון</span><span>ו. שני מסמכים שונים תמיד יקבלו ייצוג שונה ב-TF-IDF. (<bdi dir="ltr">dog bites man</bdi> ו-<bdi dir="ltr">man bites dog</bdi> מקבלים אותו וקטור.)</span></div>
+
+<h3>שאלה 6 (6 נק׳): co-occurrence ו-word2vec</h3>
+<div class="tf">
+<span class="tag-t t">נכון</span><span>א. ב-co-occurrence matrix מילים בעלות משמעות דומה מקבלות וקטורים דומים, כי מילים שמופיעות בהקשרים דומים מקבלות ייצוגים דומים.</span>
+<span class="tag-t t">נכון</span><span>ב. ב-word2vec מילים בעלות משמעות דומה מקבלות וקטורים דומים, כי המודל לומד למפות מילים שמופיעות בהקשרים דומים לווקטורים שמייצרים תחזיות דומות של מילות הקשר.</span>
+<span class="tag-t f">לא נכון</span><span>ג. ב-word2vec הדמיון נובע מכך שהמודל מקבץ מילים לפי משמעות כפי שנלמדה ב-co-occurrence matrix. (word2vec לא משתמש במטריצה כזו.)</span></div>
+
+<h3>שאלה 7 (10 נק׳): הופעה משותפת מול הקשר דומה</h3>
+<p>הטענה: אם $w_1$ ו-$w_2$ אף פעם לא מופיעות באותו משפט, ו-$w_1$ ו-$w_3$ מופיעות יחד בהרבה משפטים, אז בסבירות גבוהה מאוד $\cos(\text{emb}(w_1),\text{emb}(w_3))&gt;\cos(\text{emb}(w_1),\text{emb}(w_2))$ ב-word2vec. נכונה?</p>
+<p><b>לא נכונה</b> (התשובה הרשמית). ייצוג דומה מקבלות מילים שמופיעות בהקשרים דומים, לא בהכרח באותו משפט. <b>דוגמה:</b> <bdi dir="ltr">beautiful</bdi> ו-<bdi dir="ltr">wonderful</bdi> מופיעות בהקשרים דומים מאוד, ואולי אף פעם לא יחד. <bdi dir="ltr">very</bdi> מופיעה הרבה עם <bdi dir="ltr">beautiful</bdi>, אבל הייצוגים שלהן רחוקים, יותר משל <bdi dir="ltr">beautiful</bdi> ו-<bdi dir="ltr">wonderful</bdi>.</p>
+
+<h3>שאלה 8 (10 נק׳): CKY</h3>
+<p>סמנו את כל הנכונות:</p>
+<div class="tf">
+<span class="tag-t f">לא</span><span>א. CKY יכול לפענח כל דקדוק חסר-הקשר בלי המרה מוקדמת. (צריך CNF.)</span>
+<span class="tag-t f">לא</span><span>ב. פועל מלמעלה למטה ומנסה לנחש מבנים. (מלמטה למעלה, ובאופן שיטתי.)</span>
+<span class="tag-t t">כן</span><span>ג. משתמש בתכנות דינמי ובונה ניתוחים לתת-מקטעים, מהקטנים לגדולים.</span>
+<span class="tag-t t">כן</span><span>ד. אם יש כמה ניתוחים אפשריים, יכול לייצג את כולם בטבלה לפני הבחירה הסופית.</span>
+<span class="tag-t f">לא</span><span>ה. מבטיח למצוא את העץ הנכון מבחינת משמעות. (רק דקדוקיות. העמימות נשארת.)</span></div>
+
+<h3>שאלה 9 (8 נק׳): מודל שפה feed-forward</h3>
+<p>בהינתן דאטה גדול, FFNN יכליל טוב יותר מ-n-gram למילים שלא הופיעו באימון, כי (סמנו את כל הנכונות): (א) תמיד משתמש בחלון גדול יותר (ב) softmax מבטיח הסתברויות מדויקות יותר (ג) מאפשר לייצג מילים דומות בייצוגים קרובים, וכך לנצל דמיון סמנטי גם ברצפים שלא נצפו (ד) כל התשובות.</p>
+<p><b>תשובה: ג.</b></p>
+
+<h3>שאלה 10 (10 נק׳): softmax עם טמפרטורה</h3>
+<p>לקסיקון של 3 מילים, וקטור $[0,1,2]$ לפני softmax. פלט $O_1$ עם $\theta=1$ ופלט $O_2$ עם $\theta=2$. מה נכון? (א) הסבירה ביותר תגדל ב-$O_2$ וההתפלגות חדה יותר (ב) ההסתברויות ב-$O_2$ מתקרבות וההתפלגות שטוחה יותר (ג) $O_2$ לא תשתנה (ד) ההסתברות של המילה הראשונה 0 בשני הפלטים (ה) אף אחת.</p>
+$$O_1=[0.090,\ 0.245,\ 0.665]\qquad O_2=\text{softmax}([0,0.5,1])=[0.186,\ 0.307,\ 0.506]$$
+<p><b>תשובה: ב.</b> חישוב מלא ב<a href="neural.html#temp">פרק 10</a>.</p>
+</section>

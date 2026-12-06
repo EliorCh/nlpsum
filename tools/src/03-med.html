@@ -1,0 +1,81 @@
+<!--{"file":"med.html","title":"מרחק עריכה מינימלי","order":3,"num":3}-->
+<section id="why">
+<h2>למה צריך מרחק עריכה</h2>
+<p>משתמש הקליד <bdi dir="ltr">graffe</bdi>. איזה תיקון להציע: <bdi dir="ltr">giraffe</bdi>, <bdi dir="ltr">graft</bdi> או <bdi dir="ltr">grail</bdi>? צריך מדד כמותי ל״כמה שתי מחרוזות קרובות״. זה <strong>מרחק העריכה המינימלי</strong> (<bdi dir="ltr">minimum edit distance, MED</bdi>).</p>
+<div class="box rule"><h4>הגדרה</h4><p>בהינתן שלוש פעולות: <strong>מחיקה</strong> (<bdi dir="ltr">deletion</bdi>), <strong>הכנסה</strong> (<bdi dir="ltr">insertion</bdi>) ו<strong>החלפה</strong> (<bdi dir="ltr">substitution</bdi>), המרחק בין שתי מחרוזות הוא המחיר המינימלי של רצף פעולות שהופך את הראשונה לשנייה.</p>
+<ul><li>כשכל פעולה עולה 1, זה <strong>מרחק לוונשטיין</strong>.</li><li>בקורס ובמבחנים בדרך כלל: הכנסה 1, מחיקה 1, <strong>החלפה 2</strong>. הגיוני, כי החלפה היא כמו מחיקה ואחריה הכנסה.</li></ul></div>
+<p>עם המחירים 1, 1, 2: <bdi dir="ltr">graffe → giraffe</bdi> עולה 1 (הכנסת <bdi dir="ltr">i</bdi>), <bdi dir="ltr">graft</bdi> עולה 3, ו-<bdi dir="ltr">grail</bdi> עולה 5. לכן מציעים <bdi dir="ltr">giraffe</bdi>.</p>
+<h3>הדוגמה מהשקף: intention ← execution</h3>
+<div class="align" style="display:grid"><div class="row"><span>I</span><span>N</span><span>T</span><span>E</span><span>*</span><span>N</span><span>T</span><span>I</span><span>O</span><span>N</span></div><div class="row"><span>|</span><span>|</span><span>|</span><span>|</span><span>|</span><span>|</span><span>|</span><span>|</span><span>|</span><span>|</span></div><div class="row"><span>*</span><span>E</span><span>X</span><span>E</span><span>C</span><span>U</span><span>T</span><span>I</span><span>O</span><span>N</span></div><div class="row ops"><span>d</span><span>s</span><span>s</span><span> </span><span>i</span><span>s</span><span> </span><span> </span><span> </span><span> </span></div></div>
+<p>היישור משתמש במחיקה אחת (<bdi dir="ltr">d</bdi>), שלוש החלפות (<bdi dir="ltr">s</bdi>) והכנסה אחת (<bdi dir="ltr">i</bdi>). כשכל פעולה עולה 1: $1+3+1=5$. כשהחלפה עולה 2: $1+3\cdot2+1=8$.</p>
+</section>
+
+<section id="dp">
+<h2>חישוב בתכנות דינמי</h2>
+<p>אפשר לחשוב על הבעיה כחיפוש מסלול: מהמחרוזת ההתחלתית, כל פעולת עריכה היא צעד, והיעד הוא המחרוזת הסופית. אבל מרחב רצפי העריכה עצום, ואי אפשר לסרוק אותו בצורה נאיבית. הפתרון: <strong>תכנות דינמי</strong>, כלומר פתרון הבעיה מפתרונות של תת-בעיות קטנות יותר, ששומרים בטבלה.</p>
+<p>למחרוזות $X$ באורך $M$ ו-$Y$ באורך $N$, מגדירים: $D(i,j)$ = מרחק העריכה בין $i$ התווים הראשונים של $X$ לבין $j$ התווים הראשונים של $Y$. התשובה היא $D(M,N)$.</p>
+<div class="box rule"><h4>שלושה שלבים</h4>
+<p><strong>אתחול:</strong> מהמחרוזת הריקה מגיעים לתחילית באורך $j$ רק בהכנסות, ולתחילית באורך $i$ למחרוזת ריקה רק במחיקות.</p>
+$$D(i,0)=i\qquad D(0,j)=j$$
+<p><strong>נוסחת הנסיגה:</strong> לכל $i=1\ldots M$ ולכל $j=1\ldots N$:</p>
+$$D(i,j)=\min\begin{cases}D(i-1,j)+1 & \text{deletion}\\ D(i,j-1)+1 & \text{insertion}\\ D(i-1,j-1)+\begin{cases}2 & X(i)\neq Y(j)\\ 0 & X(i)=Y(j)\end{cases} & \text{substitution / match}\end{cases}$$
+<p><strong>סיום:</strong> $D(M,N)$ הוא המרחק המינימלי.</p></div>
+<p>בטבלה של השקפים המילה $X$ כתובה בעמודה השמאלית <strong>מלמטה למעלה</strong> (# בתחתית), ו-$Y$ בשורה התחתונה משמאל לימין. כל תא מחושב משלושה שכנים: מלמטה (מחיקה), משמאל (הכנסה) ומהאלכסון למטה-שמאלה (החלפה או התאמה).</p>
+<h3>דוגמה מהשקף: flat ← cat</h3>
+<div class="tool wide medtool" data-fixed data-a="flat" data-b="cat"></div>
+<h3>מעקב לאחור (backtrace)</h3>
+<p>המספר הסופי לא מספיק: הרבה פעמים צריך גם את ה<strong>יישור</strong>, כלומר איזו אות עברה לאיזו. לשם כך, בכל פעם שממלאים תא, זוכרים מאיזה שכן הגיע המינימום. בסוף הולכים אחורה מהתא $D(M,N)$ עד $D(0,0)$, וכל צעד במסלול הוא פעולה.</p>
+<div class="tbl"><table><tr><th>משאב</th><th>סיבוכיות</th><th>למה</th></tr>
+<tr><td>זמן</td><td>$O(M\cdot N)$</td><td>ממלאים $M\cdot N$ תאים, כל אחד ב-$O(1)$</td></tr>
+<tr><td>זיכרון</td><td>$O(M\cdot N)$</td><td>שומרים את כל הטבלה (ואת המצביעים)</td></tr>
+<tr><td>מעקב לאחור</td><td>$O(M+N)$</td><td>כל צעד מקטין את $i$ או את $j$ (או את שניהם)</td></tr></table></div>
+</section>
+
+<section id="tool">
+<h2>מחשבון: כל זוג מילים, כל מחירים</h2>
+<p>הקלידו שתי מילים ומחירים, ועברו על הטבלה תא אחרי תא. בכל תא רואים את שלושת המועמדים ואיזה מהם ניצח. בסוף מוצג המסלול והיישור.</p>
+<div class="tool wide medtool" data-a="intention" data-b="execution"></div>
+</section>
+
+<section id="trick">
+<h2>קיצור דרך לבוחן: כשהחלפה עולה 2</h2>
+<p>כשהחלפה עולה בדיוק כמו מחיקה ועוד הכנסה, אף פעם לא מרוויחים מהחלפה. אז כל מה שמשנה הוא כמה אותיות אפשר <strong>להשאיר במקומן</strong>, כלומר <span class="gt" tabindex="0" data-tip="Longest Common Subsequence: תת-הסדרה המשותפת הארוכה ביותר. האותיות צריכות להופיע באותו סדר בשתי המילים, אבל לא בהכרח צמודות.">תת-הסדרה המשותפת הארוכה ביותר</span> (<bdi dir="ltr">LCS</bdi>). כל אות אחרת במילה הראשונה נמחקת, וכל אות אחרת בשנייה מוכנסת:</p>
+$$\text{MED}(X,Y)=M+N-2\cdot\text{LCS}(X,Y)\qquad(\text{ins}=\text{del}=1,\ \text{sub}=2)$$
+<div class="tbl"><table class="mtx"><tr><th>זוג</th><th>M</th><th>N</th><th>LCS</th><th>M + N − 2·LCS</th></tr>
+<tr><td>book, back</td><td>4</td><td>4</td><td>b k (2)</td><td>4</td></tr>
+<tr><td>faculty, facility</td><td>7</td><td>8</td><td>f a c l t y (6)</td><td>3</td></tr>
+<tr><td>innovation, notation</td><td>10</td><td>8</td><td>n o a t i o n (7)</td><td>4</td></tr>
+<tr><td>comparison, comprehension</td><td>10</td><td>13</td><td>c o m p r i o n (8)</td><td>7</td></tr>
+<tr><td>display, playdate</td><td>7</td><td>8</td><td>p l a y (4)</td><td>7</td></tr>
+<tr><td>innovation, annotation</td><td>10</td><td>10</td><td>n n o a t i o n (8)</td><td>4</td></tr>
+<tr><td>production, comprehension</td><td>10</td><td>13</td><td>p r i o n (5)</td><td>13</td></tr>
+<tr><td>intention, execution</td><td>9</td><td>9</td><td>e t i o n (5)</td><td>8</td></tr></table></div>
+<p>כל התוצאות בטבלה זהות לתשובות הרשמיות של הבוחנים וחושבו גם בטבלה המלאה. הקיצור טוב לבדיקה מהירה, אבל אם צריך להראות עבודה, ממלאים טבלה.</p>
+<div class="box warn"><h4>שתי מלכודות</h4><ul><li>הקיצור תקף רק כשהחלפה עולה 2 (או יותר). בלוונשטיין (הכול 1) הוא לא נכון: <bdi dir="ltr">book, back</bdi> שם הוא 2, שתי החלפות.</li><li>ב-LCS האותיות צריכות להיות באותו <strong>סדר</strong>, לא בהכרח צמודות. ב-<bdi dir="ltr">production, comprehension</bdi> אפשר לחשוב בטעות ש-<bdi dir="ltr">duction</bdi> ו-<bdi dir="ltr">hension</bdi> חולקות הרבה, אבל אחרי <bdi dir="ltr">p r</bdi> נשארות רק <bdi dir="ltr">i o n</bdi>.</li></ul></div>
+</section>
+
+<section id="apps">
+<h2>שימושים</h2>
+<ul>
+<li><strong>תיקון איות:</strong> מציעים את המילים הקרובות ביותר מהמילון.</li>
+<li><strong>הערכת תרגום מכונה וזיהוי דיבור:</strong> כמה רחוק הפלט מהתרגום או התמלול הנכון.</li>
+<li><strong>OCR:</strong> זיהוי ותיקון שגיאות בטקסט שזוהה מתמונה.</li>
+<li><strong>השוואה נאיבית של עצים וגרפים</strong> (מרחק עריכה בין עצים, למשל בהערכת ניתוח תחבירי בפרק 9).</li>
+</ul>
+<h3>יישור דיאלוגים (מחקר של המרצה, EMNLP 2021)</h3>
+<p>דיאלוג שונה ממסמך: יש לו שלד של פעולות שיח (ברכה, תיאור בעיה, בדיקה, פתרון, פרידה), ולכל משפט יש דובר (לקוח או נציג). כדי למדוד דמיון בין שתי שיחות, מריצים מרחק עריכה כשה<strong>יחידה היא משפט</strong> ולא אות:</p>
+$$D(i,j)=\min\begin{cases}D(i-1,j)+1\\ D(i,j-1)+1\\ D(i-1,j-1)+\begin{cases}w_{sub}(a_i,b_j) & a_i\neq b_j\\ 0 & a_i=b_j\end{cases}\end{cases}$$
+<p>מחיר ההחלפה $w_{sub}$ פרופורציונלי ל<strong>מרחק הסמנטי</strong> בין שני המשפטים: ״<bdi dir="ltr">Let me check this for you</bdi>״ ו-״<bdi dir="ltr">Give me a moment to check this for you</bdi>״ זולים להחלפה, ומשפטים שונים לגמרי יקרים. מודלים שהותאמו לשיחות עדיפים על מודלים של מסמכים כשמפעילים אותם על דאטה של דיאלוגים.</p>
+</section>
+
+<section id="practice">
+<h2>תרגול</h2>
+<p>מחירים: הכנסה 1, מחיקה 1, החלפה 2. נסו קודם לבד, אחר כך בדקו במחשבון למעלה.</p>
+<ol class="qa">
+<li>$\text{MED}(\text{kitten},\text{sitting})$<details class="ans"><summary>פתרון</summary><p>LCS: <bdi dir="ltr">i t t n</bdi> (4). $6+7-2\cdot4=5$. בדרך הרגילה: <bdi dir="ltr">k→s</bdi> (2), <bdi dir="ltr">e→i</bdi> (2), הכנסת <bdi dir="ltr">g</bdi> (1) = 5. בלוונשטיין זה 3.</p></details></li>
+<li>$\text{MED}(\text{listen},\text{silent})$<details class="ans"><summary>פתרון</summary><p>שתי המילים בנויות מאותן אותיות (אנגרמה), אבל הסדר שונה. LCS = 3 (למשל <bdi dir="ltr">l e n</bdi> או <bdi dir="ltr">s e n</bdi>), ולכן $6+6-6=6$. זה מראה שמרחק עריכה רגיש לסדר.</p></details></li>
+<li>$\text{MED}(\text{corpus},\text{corpora})$<details class="ans"><summary>פתרון</summary><p>LCS: <bdi dir="ltr">c o r p</bdi> (4). $6+7-8=5$: מחיקת <bdi dir="ltr">u, s</bdi> (2) והכנסת <bdi dir="ltr">o, r, a</bdi> (3).</p></details></li>
+<li>מה הערך של $D(3,2)$ בטבלה של $\text{MED}(\text{flat},\text{cat})$, ומה הוא אומר?<details class="ans"><summary>פתרון</summary><p>$D(3,2)$ הוא המרחק בין <bdi dir="ltr">fla</bdi> ל-<bdi dir="ltr">ca</bdi>. מחיקת <bdi dir="ltr">f</bdi>, החלפת <bdi dir="ltr">l→c</bdi> (או מחיקת <bdi dir="ltr">l</bdi> והכנסת <bdi dir="ltr">c</bdi>), ו-<bdi dir="ltr">a</bdi> מתאימה: $1+2+0=3$. בטבלה המלאה במחשבון רואים את 3 בתא הזה.</p></details></li>
+<li>מה סיבוכיות הזמן של חישוב MED לשתי מחרוזות באורך 20 ו-30, וכמה צעדים יש במעקב לאחור לכל היותר?<details class="ans"><summary>פתרון</summary><p>ממלאים $21\cdot31=651$ תאים, כלומר $O(M\cdot N)$, בערך 600 פעולות. במעקב לאחור כל צעד מקטין את $i$, את $j$ או את שניהם, ולכן לכל היותר $20+30=50$ צעדים: $O(M+N)$.</p></details></li>
+</ol>
+</section>

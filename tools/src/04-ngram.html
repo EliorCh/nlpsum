@@ -1,0 +1,168 @@
+<!--{"file":"ngram.html","title":"מודלי שפה n-gram","order":4,"num":4}-->
+<section id="lm">
+<h2>מה זה מודל שפה</h2>
+<p>השלמה אוטומטית בחיפוש של גוגל ובדיקת דקדוק ב-Word עובדות כי למחשב יש מושג מה <strong>סביר</strong> לבוא אחרי מה. קלוד שאנון כתב ב-1951 שכל דובר של שפה מחזיק, בלי לשים לב, ידע עצום על הסטטיסטיקה שלה, וזה מה שמאפשר לו להשלים משפט שלא נגמר.</p>
+<div class="box rule"><h4>הגדרה</h4><p><strong>מודל שפה</strong> (<bdi dir="ltr">language model, LM</bdi>) הוא התפלגות הסתברות על מילים ועל רצפי מילים. מודל שמחשב את ההסתברות של מילה בהינתן הרישא שלה הוא מודל שפה:</p>$$P(w_i\mid w_1,w_2,\ldots,w_{i-1})\qquad\text{e.g. } P(\text{olives}\mid\text{I always order pizza with})$$<p>בונים אותו מקורפוס טקסטואלי גדול מאוד.</p></div>
+<p>למה זה שימושי? כי אפשר לתת הסתברות למשפט שלם ולהשוות:</p>
+<ul>
+<li><strong>תרגום מכונה:</strong> $P(\text{high winds tonight})>P(\text{large winds tonight})$</li>
+<li><strong>תיקון דקדוק:</strong> $P(\text{wait for me there})>P(\text{wait for me their})$</li>
+<li><strong>יצירת טקסט</strong> (ניסיונות מוקדמים: <bdi dir="ltr">SCIgen</bdi> שיצר מאמרים מזויפים), <strong>השלמה אוטומטית</strong>, ומשימות <span class="gt" tabindex="0" data-tip="משימת השלמת מילה חסרה בטקסט, למשל: Our family gathered for lighting Hanukkah ____">cloze</span> (השלמת מילה חסרה).</li>
+</ul>
+</section>
+
+<section id="ngrams">
+<h2>n-grams</h2>
+<p><strong>n-gram</strong> הוא רצף של $n$ מילים בטקסט. בשקף:</p>
+<div class="q" style="background:var(--grid);border-radius:8px;padding:10px 14px;direction:ltr;text-align:left">I have a dog whose name is Lucy. I have two cats, they like playing with Lucy.</div>
+<ul>
+<li><strong>unigrams</strong> (1-gram): <bdi dir="ltr">{I, have, a, dog, whose, name, is, Lucy, two, cats, they, like, playing, with}</bdi></li>
+<li><strong>bigrams</strong> (2-gram): <bdi dir="ltr">{I have, have a, a dog, dog whose, …, with Lucy}</bdi>. <bdi dir="ltr">have cats</bdi> <b>לא</b> bigram כאן, כי המילים לא צמודות.</li>
+<li><strong>trigrams</strong> (3-gram): <bdi dir="ltr">{I have a, have a dog, a dog whose, …, playing with Lucy}</bdi></li>
+</ul>
+<p>סימון: $w_1$ הוא unigram, $w_1w_2$ bigram, $w_1w_2w_3$ trigram, ו-$w_1\cdots w_N$ הוא N-gram.</p>
+<h3>הסתברויות מספירות</h3>
+<p>גודל הקורפוס בדוגמה הוא $m=17$ מילים (בלי פיסוק). <strong>unigram:</strong></p>
+$$P(w)=\frac{C(w)}{m}\qquad P(\text{Lucy})=\frac{2}{17}\qquad P(\text{cats})=\frac{1}{17}$$
+<p><strong>bigram:</strong> ההסתברות המותנית, לפי ההגדרה מפרק 1. המכנים $m$ ו-$m-1$ כמעט שווים ומבטלים זה את זה:</p>
+$$P(w_2\mid w_1)=\frac{C(w_1,w_2)/(m-1)}{C(w_1)/m}\approx\frac{C(w_1,w_2)}{C(w_1)}$$
+<div class="tbl"><table class="mtx"><tr><th>bigram</th><th>חישוב</th><th>תוצאה</th></tr>
+<tr><td>P(have | I)</td><td>C(I have) / C(I) = 2/2</td><td>1</td></tr>
+<tr><td>P(two | have)</td><td>C(have two) / C(have) = 1/2</td><td>0.5</td></tr>
+<tr><td>P(eating | have)</td><td>C(have eating) / C(have) = 0/2</td><td>0</td></tr></table></div>
+<p><strong>trigram</strong>, ובאופן כללי <strong>n-gram:</strong> סופרים את הרצף כולו ומחלקים ברישא שלו.</p>
+$$P(w_3\mid w_1w_2)\approx\frac{C(w_1,w_2,w_3)}{C(w_1,w_2)}\qquad P(w_i\mid w_1,\ldots,w_{i-1})=\frac{C(w_1,\ldots,w_{i-1},w_i)}{C(w_1,\ldots,w_{i-1})}$$
+<p>למשל $P(\text{a}\mid\text{I have})=\tfrac{1}{2}=0.5$, ו-$P(\text{few}\mid\text{I have})=0$.</p>
+</section>
+
+<section id="chain">
+<h2>כלל השרשרת והנחת מרקוב</h2>
+<p>הסתברות של משפט שלם לפי כלל השרשרת:</p>
+$$P(w_1w_2\cdots w_n)=\prod_{i=1}^{n}P(w_i\mid w_1,\ldots,w_{i-1})$$
+$$P(\text{its water was so transparent that the})=P(\text{its})\times P(\text{water}\mid\text{its})\times\cdots\times P(\text{the}\mid\text{its water was so transparent that})$$
+<p>הבעיה: איך מעריכים את הגורם האחרון? צריך לספור את <bdi dir="ltr">its water was so transparent that the</bdi> בקורפוס. בכל הרשת יש לזה מופע אחד, ול-<bdi dir="ltr">Kinneret’s water was so transparent that the</bdi> יש 0. רצפים ארוכים כמעט אף פעם לא חוזרים, אז אי אפשר להעריך אותם מספירות.</p>
+<div class="box rule"><h4>הנחת מרקוב</h4><p>שרשרת מרקוב: ההסתברות של כל אירוע תלויה רק במצב הקודם. כאן מרחיבים ל-$k$ אירועים קודמים: מילה תלויה רק ב-$k$ המילים שלפניה.</p>
+$$P(w_i\mid w_1,\ldots,w_{i-1})\approx P(w_i\mid w_{i-k},\ldots,w_{i-1})$$
+$$P(\text{the}\mid\text{its water was so transparent that})\approx P(\text{the}\mid\text{transparent that})$$</div>
+<div class="tbl"><table><tr><th>מודל</th><th>קירוב</th><th>הסתברות משפט</th></tr>
+<tr><td>unigram</td><td>$P(w_i\mid w_1..w_{i-1})\approx P(w_i)$</td><td>$\prod_i P(w_i)$</td></tr>
+<tr><td>bigram</td><td>$\approx P(w_i\mid w_{i-1})$</td><td>$\prod_i P(w_i\mid w_{i-1})$</td></tr>
+<tr><td>trigram</td><td>$\approx P(w_i\mid w_{i-2},w_{i-1})$</td><td>$\prod_i P(w_i\mid w_{i-2},w_{i-1})$</td></tr></table></div>
+<p>הסתברות של משפט היא ה<strong>סבירות שהמשפט נוצר על ידי מודל השפה</strong> שאומן על הקורפוס.</p>
+<div class="box"><h4>מתי n-gram לא מספיק</h4><p>ב-<bdi dir="ltr">the keys to the cabinet in the corner of the room <b>are</b> on the table</bdi>, הפועל <bdi dir="ltr">are</bdi> מתאים ל-<bdi dir="ltr">keys</bdi> שרחוק ממנו 9 מילים. אף n-gram קצר לא יראה את זה. אבל בני אדם מעדיפים תלויות קצרות, גם בדיבור וגם בהבנה (<span class="gt" tabindex="0" data-tip="Dependency Length Minimization: הנטייה האנושית לבנות משפטים שבהם מילים קשורות קרובות זו לזו.">DLM</span>), למשל <bdi dir="ltr">the cabinet is in the corner of the room, and its keys are on the table</bdi>. לכן n-grams עובדים לא רע ברוב המקרים.</p></div>
+</section>
+
+<section id="berp">
+<h2>דוגמה: Berkeley Restaurant Project</h2>
+<p>קורפוס של כ-1,000 משפטים מהתשעים, שאלות של משתמשים על מסעדות (<bdi dir="ltr">can you tell me about any good cantonese restaurants close by</bdi>…). שלושה שלבים: סופרים bigrams, סופרים unigrams, ומחלקים.</p>
+<div class="stp" data-static>
+<div class="q"><b>מספירות להסתברויות</b>חלק מהטבלה של השקפים, 8 מילים.</div>
+<div class="s"><div class="b"><table class="dp"><caption>ספירות bigram: שורה = המילה הקודמת, עמודה = המילה הבאה</caption><tr><th></th><th>i</th><th>want</th><th>to</th><th>eat</th><th>chinese</th><th>food</th><th>lunch</th><th>spend</th></tr>
+<tr><th>i</th><td>5</td><td class="cur">827</td><td>0</td><td>9</td><td>0</td><td>0</td><td>0</td><td>2</td></tr>
+<tr><th>want</th><td>2</td><td>0</td><td>608</td><td>1</td><td>6</td><td>6</td><td>5</td><td>1</td></tr>
+<tr><th>to</th><td>2</td><td>0</td><td>4</td><td>686</td><td>2</td><td>0</td><td>6</td><td>211</td></tr>
+<tr><th>eat</th><td>0</td><td>0</td><td>2</td><td>0</td><td>16</td><td>2</td><td>42</td><td>0</td></tr>
+<tr><th>chinese</th><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>82</td><td>1</td><td>0</td></tr>
+<tr><th>food</th><td>15</td><td>0</td><td>15</td><td>0</td><td>1</td><td>4</td><td>0</td><td>0</td></tr>
+<tr><th>lunch</th><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><th>spend</th><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></table></div>
+<div class="t"><span class="sh">שלב 1: ספירות bigram</span><p>כל תא הוא $C(w_{i-1},w_i)$: כמה פעמים מילת השורה באה מיד לפני מילת העמודה. למשל <bdi dir="ltr">i want</bdi> מופיע 827 פעמים.</p><p>רוב התאים 0: גם בקורפוס של אלף משפטים רוב הצירופים לא מופיעים. זו בעיית ה<b>דלילות</b> (<bdi dir="ltr">sparsity</bdi>).</p></div></div>
+<div class="s"><div class="b"><table class="dp"><caption>ספירות unigram</caption><tr><th>i</th><th>want</th><th>to</th><th>eat</th><th>chinese</th><th>food</th><th>lunch</th><th>spend</th></tr><tr><td class="cur">2533</td><td>927</td><td>2417</td><td>746</td><td>158</td><td>1093</td><td>341</td><td>278</td></tr></table></div>
+<div class="t"><span class="sh">שלב 2: ספירות unigram</span><p>$C(w_{i-1})$: כמה פעמים כל מילה מופיעה בקורפוס. זה המכנה.</p></div></div>
+<div class="s"><div class="b"><table class="dp"><caption>P(עמודה | שורה) = C(שורה, עמודה) / C(שורה)</caption><tr><th></th><th>i</th><th>want</th><th>to</th><th>eat</th><th>chinese</th><th>food</th><th>lunch</th><th>spend</th></tr>
+<tr><th>i</th><td>0.002</td><td class="cur">0.33</td><td>0</td><td>0.0036</td><td>0</td><td>0</td><td>0</td><td>0.00079</td></tr>
+<tr><th>want</th><td>0.0022</td><td>0</td><td>0.66</td><td>0.0011</td><td>0.0065</td><td>0.0065</td><td>0.0054</td><td>0.0011</td></tr>
+<tr><th>to</th><td>0.00083</td><td>0</td><td>0.0017</td><td>0.28</td><td>0.00083</td><td>0</td><td>0.0025</td><td>0.087</td></tr>
+<tr><th>eat</th><td>0</td><td>0</td><td>0.0027</td><td>0</td><td>0.021</td><td>0.0027</td><td>0.056</td><td>0</td></tr>
+<tr><th>chinese</th><td>0.0063</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.52</td><td>0.0063</td><td>0</td></tr>
+<tr><th>food</th><td>0.014</td><td>0</td><td>0.014</td><td>0</td><td>0.00092</td><td>0.0037</td><td>0</td><td>0</td></tr>
+<tr><th>lunch</th><td>0.0059</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.0029</td><td>0</td><td>0</td></tr>
+<tr><th>spend</th><td>0.0036</td><td>0</td><td>0.0036</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></table></div>
+<div class="t"><span class="sh">שלב 3: מחלקים</span><p>כל שורה מחולקת בספירה של מילת השורה:</p>$$P(\text{want}\mid\text{i})=\frac{827}{2533}\approx0.33\qquad P(\text{food}\mid\text{chinese})=\frac{82}{158}\approx0.52$$<p class="small">שורה לא מסתכמת ל-1 כאן, כי זה רק חלק מהעמודות.</p></div></div>
+<div class="s"><div class="b"><div class="calc">P(&lt;s&gt; i want chinese food &lt;/s&gt;)
+ = P(i|&lt;s&gt;) · P(want|i) · P(chinese|want) · P(food|chinese) · P(&lt;/s&gt;|food)
+ = 0.25     · 0.33      · 0.0065          · 0.52            · 0.68
+ ≈ 0.000190</div></div>
+<div class="t"><span class="sh">שלב 4: הסתברות של משפט</span><p>מוסיפים <bdi dir="ltr">&lt;s&gt;</bdi> בתחילת המשפט ו-<bdi dir="ltr">&lt;/s&gt;</bdi> בסופו, כדי שגם המילה הראשונה וגם סוף המשפט יקבלו הסתברות, ומכפילים.</p><p class="small">בשקף הערכים של $P(\text{i}\mid\langle s\rangle)$ ושל $P(\langle/s\rangle\mid\text{food})$ לא מופיעים. 0.25 ו-0.68 הם הערכים מספר הלימוד (Jurafsky &amp; Martin), שממנו לקוחה הדוגמה.</p></div></div>
+</div>
+<div class="box warn"><h4>חישוב במרחב הלוג</h4><p>הכפלה של הרבה מספרים קטנים גורמת ל-<bdi dir="ltr">underflow</bdi> (המחשב מעגל ל-0). לכן עובדים עם לוגריתמים: $\log(a\cdot b)=\log a+\log b$. גם חיבור מהיר יותר מכפל.</p>$$\log P(w_1,\ldots,w_n)\approx\sum_{i=1}^{n}\log P(w_i\mid w_{i-1})$$</div>
+</section>
+
+<section id="tool">
+<h2>מחשבון bigram</h2>
+<p>הקורפוס כאן הוא הביקורת משאלה 3 בבוחן תשפ״ה. אפשר להחליף קורפוס ומשפט, להוסיף סימני התחלה וסוף ולהפעיל החלקה.</p>
+<div class="tool wide bigtool" data-corpus="A very high quality movie that doesn’t fit well in any single genre, brings together a superb cast, gives them a superb story, and probably lets you down at the end. If you liked the first one, you probably will like this one even though it is not nearly as funny as the first. Overall, this is a decent story about loss, recovery, and learning to move on again." data-s="you probably will like this one"></div>
+</section>
+
+<section id="eval">
+<h2>הערכה של מודל שפה</h2>
+<div class="tbl"><table><tr><th>הערכה חיצונית (<bdi dir="ltr">extrinsic</bdi>)</th><th>הערכה פנימית (<bdi dir="ltr">intrinsic</bdi>)</th></tr>
+<tr><td>משלבים את המודל במשימה אמיתית (מתקן איות, זיהוי דיבור, תרגום) ומודדים אותה.<br>הדרך הטובה ביותר להשוות שני מודלים.<br>איטית ולרוב יקרה.</td><td>מדד שמחושב על המודל עצמו, למשל <b>perplexity</b>.<br>קירוב לא מדויק, טוב בעיקר לניסויים ראשוניים.<br>נותן אינטואיציה כמה המודל טוב.</td></tr></table></div>
+<p>השאלה: האם המודל מעדיף משפטים טובים על פני רעים? הוא צריך לתת הסתברות גבוהה למשפטים נפוצים ותקינים, ונמוכה למשפטים לא דקדוקיים או נדירים. מחלקים את הקורפוס אקראית: <strong>80% אימון</strong> (בונים ממנו את המודל) ו-<strong>20% בדיקה</strong>. אם צריך לכוונן פרמטרים (למשל $k$ בהחלקה), משתמשים גם ב-<strong>validation set</strong>.</p>
+<h3>Perplexity</h3>
+<p>אינטואיציה: עד כמה המודל טוב בניחוש המילה הבאה ב-<bdi dir="ltr">I always order pizza with cheese and ____</bdi>? מודל טוב ייתן הרבה הסתברות ל-<bdi dir="ltr">mushrooms</bdi> ו-<bdi dir="ltr">pepperoni</bdi>, ומעט ל-<bdi dir="ltr">fried rice</bdi> או <bdi dir="ltr">and</bdi>. ניחוש טוב יותר על טקסט שלא נראה = מודל טוב יותר.</p>
+$$PP(W)=\sqrt[n]{\frac{1}{P(w_1,w_2,\ldots,w_n)}}=\sqrt[n]{\prod_{i=1}^{n}\frac{1}{P(w_i\mid w_1,\ldots,w_{i-1})}}$$
+<p>ובמודל bigram (גם כאן בדרך כלל מחשבים בלוג):</p>
+$$PP(W)=\sqrt[n]{\prod_{i=1}^{n}\frac{1}{P(w_i\mid w_{i-1})}}$$
+<div class="box rule"><h4>מה צריך לזכור על perplexity</h4><ul>
+<li><strong>מזעור perplexity = מקסום ההסתברות.</strong> perplexity נמוך יותר ← מודל טוב יותר.</li>
+<li><strong>למה מנרמלים באורך $n$ (שורש $n$)?</strong> משפט ארוך הוא מכפלה של יותר גורמים קטנים מ-1, ולכן ההסתברות שלו נמוכה יותר גם אם הוא תקין לגמרי. בלי נרמול היינו ״מענישים״ משפטים על אורכם. השורש ה-$n$ הוא ממוצע גיאומטרי של ״ההפתעה״ למילה.</li>
+<li><strong>חסם תחתון:</strong> 1 (תיאורטי), כשהמודל נותן הסתברות 1 לכל מילה נכונה. בפועל רואים ערכים כמו 2 עד 7, ויותר.</li>
+<li><strong>חסם עליון:</strong> מודל שלא למד כלום נותן הסתברות אחידה $\tfrac{1}{|V|}$ לכל מילה, ואז $PP=|V|$. מודל עם הסתברות 0 למילה בבדיקה נותן perplexity אינסופי, ולכן צריך החלקה.</li></ul></div>
+<div class="box tip"><h4>דוגמה מספרית</h4><p>למשפט <bdi dir="ltr">&lt;s&gt; i want chinese food &lt;/s&gt;</bdi> יש 5 גורמים, ומכפלתם כ-0.000190:</p>$$PP=\left(\frac{1}{0.000190}\right)^{1/5}\approx5.55$$<p>בממוצע, בכל מילה המודל ״מתלבט״ כאילו בין 5.55 אפשרויות שוות.</p></div>
+<h3>Surprisal</h3>
+<p>כמה מפתיעה מילה בהקשר שלה:</p>
+$$\text{surprisal}(w_i)=-\log P(w_i\mid w_1,\ldots,w_{i-1})\qquad\text{bigram: }-\log P(w_i\mid w_{i-1})$$
+<p>הסתברות נמוכה ← surprisal גבוה. perplexity נמוך יותר = surprisal ממוצע נמוך יותר.</p>
+</section>
+
+<section id="unk">
+<h2>מילים ו-n-grams שלא נראו</h2>
+<p>קבוצת הבדיקה לא בהכרח מתפלגת כמו האימון, ולכן המודל לא תמיד מכליל. מבחינים בין שני סוגים:</p>
+<ul><li><strong>n-gram לא מוכר:</strong> המילים מוכרות, אבל הצירוף לא נראה.</li><li><strong>מילה לא מוכרת</strong> (<bdi dir="ltr">OOV</bdi>): מילה שלא נראתה בכלל.</li></ul>
+<h3>n-gram לא מוכר והחלקה</h3>
+<p>באימון ראינו <bdi dir="ltr">denied the reports / statements / requests / claims</bdi>. בבדיקה מופיע <bdi dir="ltr">denied the suggestion</bdi>, ולכן $P(\text{suggestion}\mid\text{denied the})=0$. זה מאפס את הסתברות המשפט, ואי אפשר לחשב perplexity (חלוקה ב-0).</p>
+<p><strong>החלקה</strong> (<bdi dir="ltr">smoothing</bdi>): ״גונבים״ קצת מסת הסתברות מהאירועים שנראו ונותנים אותה לאלה שלא נראו. בשקף: במקום 3, 2, 1, 1 (מתוך 7) ל-statements, reports, claims, request, מקבלים 2.5, 1.5, 0.5, 0.5, ונשארים 2 ל״אחרים״.</p>
+<div class="box rule"><h4>Add-one (Laplace) ו-Add-k</h4><p>מוסיפים 1 לכל ספירה. כדי שההסתברויות עדיין יסתכמו ל-1, מוסיפים $|V|$ למכנה (כי הוספנו 1 לכל אחת מ-$|V|$ המילים האפשריות):</p>
+$$P_{\text{Laplace}}(w_i\mid w_{i-1})=\frac{C(w_{i-1},w_i)+1}{C(w_{i-1})+|V|}$$
+<p>הכללה: מוסיפים $k$ קטן (למשל 0.1) במקום 1, כדי לא לגנוב יותר מדי:</p>
+$$P_{\text{add-}k}(w_i\mid w_{i-1})=\frac{C(w_{i-1},w_i)+k}{C(w_{i-1})+k\,|V|}$$
+<p>בדיקה שזו התפלגות: $\sum_{w}\big(C(w_{i-1},w)+k\big)=C(w_{i-1})+k|V|$, בדיוק המכנה.</p></div>
+<p>שיטות החלקה נוספות שהוזכרו: <bdi dir="ltr">backoff</bdi> ואינטרפולציה (לרדת ל-n-gram קצר יותר כשהארוך לא נראה), <bdi dir="ltr">Church and Gale</bdi>, ו-<bdi dir="ltr">Kneser-Ney</bdi>.</p>
+<div class="box tip"><h4>החלקה חשובה יותר בקורפוס קטן</h4><p>בקורפוס קטן יותר צירופים לא נראים, ולכן יותר הסתברויות יוצאות 0. זו טענה נכונה בשאלה 3 בבוחן תשפ״ו.</p></div>
+<h3>מילים לא מוכרות: &lt;UNK&gt;</h3>
+<p>ב-<bdi dir="ltr">P(&lt;s&gt; i want indian food &lt;/s&gt;)</bdi>, אם <bdi dir="ltr">indian</bdi> לא נראתה, אי אפשר לחשב $P(\text{indian}\mid\text{want})$. הפתרון:</p>
+<ol><li>באימון: מחליפים כל מילה שמופיעה פחות מ-X פעמים בטוקן מיוחד <bdi dir="ltr">&lt;UNK&gt;</bdi>.</li><li>בבדיקה: מחליפים כל מילה שלא נראתה ב-<bdi dir="ltr">&lt;UNK&gt;</bdi>.</li><li>ממשיכים כאילו <bdi dir="ltr">&lt;UNK&gt;</bdi> היא מילה רגילה.</li></ol>
+<p>זה גם מסביר חלק מה״ג׳יבריש״ בתרגומים מעברית: מילים שהמודל לא מכיר מטופלות כ״לא ידוע״.</p>
+</section>
+
+<section id="gen">
+<h2>יצירת טקסט ממודל n-gram</h2>
+<ol><li>דוגמים bigram ראשון $(\langle s\rangle,w_1)$ לפי ההסתברות שלו.</li><li>דוגמים $w_2$ לפי $P(w_2\mid w_1)$, וכן הלאה.</li><li>עוצרים כשנדגם <bdi dir="ltr">&lt;/s&gt;</bdi>, ומחברים את המילים.</li></ol>
+<p>למשל: <bdi dir="ltr">&lt;s&gt; she → she wants → wants to → to visit → visit Paris → Paris &lt;/s&gt;</bdi> נותן <bdi dir="ltr">she wants to visit Paris</bdi>.</p>
+<p>מודלים שאומנו על 40 מיליון מילים מה-WSJ: ה-unigram מייצר רשימת מילים בלי קשר (<bdi dir="ltr">Months the my and issue of year foreign new exchange’s…</bdi>), ה-bigram כבר יוצר צירופים מקומיים סבירים, וה-trigram נשמע הרבה יותר כמו עיתון (<bdi dir="ltr">They also point to ninety nine point six billion dollars…</bdi>). ככל ש-$n$ גדל, הטקסט מקומית טבעי יותר.</p>
+<p>ב-2006 גוגל פרסמה ספירות של כל 5-grams שמופיעים לפחות 40 פעמים בטריליון מילים (כ-1.18 מיליארד רצפים, 13.6 מיליון מילים שונות אחרי סינון מילים שמופיעות פחות מ-200 פעמים). אפשר לחקור אותם ב-<bdi dir="ltr">Google Books Ngram Viewer</bdi>.</p>
+</section>
+
+<section id="apps">
+<h2>יישומים מהמחקר</h2>
+<h3>מילים קצרות וארוכות (Mahowald et al., 2012)</h3>
+<p>זוגות כמעט-נרדפים: <bdi dir="ltr">bike/bicycle, math/mathematics, exam/examination, tv/television</bdi>. מה קובע באיזו צורה נבחר? לפי פול גרייס, תקשורת יעילה מעבירה משמעות במינימום מאמץ תוך שמירה על בהירות. מילה ארוכה נותנת יותר זמן להבנה ופחות בלבול.</p>
+<p><strong>ההשערה:</strong> צורה ארוכה משמשת בהקשרים <strong>פחות צפויים</strong>. ״<bdi dir="ltr">Maya was very bad at algebra, so she hated math</bdi>״ (הקשר תומך, הצורה הקצרה מספיקה) לעומת ״<bdi dir="ltr">…someone who loved mathematics</bdi>״ (הקשר ניטרלי). מודדים עם surprisal ממודל שפה: לכל זוג, ממוצע ה-surprisal של הצורה הארוכה פחות זה של הקצרה. ברוב הזוגות ההפרש חיובי: הצורה הארוכה מופיעה בהקשרים מפתיעים יותר. גם בניסוי עם אנשים, בהקשר תומך בחרו את הקצרה ב-67% מהמקרים, לעומת 56% בהקשר ניטרלי.</p>
+<h3>השמטת that (Rabinovich, ACL 2024)</h3>
+<p>״<bdi dir="ltr">…think <b>that</b> polio vaccine is dangerous</bdi>״ מול ״<bdi dir="ltr">I initially thought [that] it seemed credible</bdi>״. אספו כ-100 אלף משפטים מ-Reddit. מה מנבא השמטה? הפועל הראשי (<bdi dir="ltr">think</bdi> ועוד 9 פעלים נפוצים מכסים 64.7% מהמשפטים), אורך המשפט הראשי ואורך המשפט הטפל, שכיחות הפועל, המרחק לנושא של המשפט הטפל, ו<strong>surprisal ואנטרופיה בתחילת המשפט הטפל</strong>, שמחושבים ממודל שפה:</p>
+$$H(p)=-\sum_i p_i\log p_i\qquad p_i=P(w_i\mid\text{MC})$$
+<p>החיזוי נעשה כבעיית סיווג עם רגרסיה לוגיסטית: המקדמים מראים אילו מאפיינים חשובים.</p>
+</section>
+
+<section id="practice">
+<h2>תרגול בסגנון הבוחן</h2>
+<ol class="qa">
+<li><strong>בוחן תשפ״ה, שאלה 3:</strong> במודל bigram בלי החלקה, בלי פיסוק, על הביקורת שבמחשבון למעלה, חשבו $P(\text{you probably will like this one})$ ו-$P(\text{as funny as the first})$.<details class="ans"><summary>פתרון</summary><p>סופרים בקורפוס (69 מילים): <bdi dir="ltr">you</bdi> ×3, <bdi dir="ltr">probably</bdi> ×2, <bdi dir="ltr">will</bdi> ×1, <bdi dir="ltr">like</bdi> ×1, <bdi dir="ltr">this</bdi> ×2. ורצפים: <bdi dir="ltr">you probably</bdi> ×1, <bdi dir="ltr">probably will</bdi> ×1, <bdi dir="ltr">will like</bdi> ×1, <bdi dir="ltr">like this</bdi> ×1, <bdi dir="ltr">this one</bdi> ×1.</p>$$P=\frac{1}{3}\cdot\frac{1}{2}\cdot\frac{1}{1}\cdot\frac{1}{1}\cdot\frac{1}{2}=\frac{1}{12}$$<p>במשפט השני: <bdi dir="ltr">as</bdi> ×2, <bdi dir="ltr">funny</bdi> ×1, <bdi dir="ltr">the</bdi> ×3, <bdi dir="ltr">as funny</bdi> ×1, <bdi dir="ltr">funny as</bdi> ×1, <bdi dir="ltr">as the</bdi> ×1, <bdi dir="ltr">the first</bdi> ×2.</p>$$P=\frac{1}{2}\cdot\frac{1}{1}\cdot\frac{1}{2}\cdot\frac{2}{3}=\frac{1}{6}$$<p>בפתרון הרשמי התקבלו 1/12 ו-1/6 (וגם 1/24 התקבל בשאלה הראשונה). חישוב בכיוון הנכון עם תוצאה שגויה קיבל ניקוד חלקי. הפתרון הרשמי לא כולל גורם למילה הראשונה. המחשבון עושה את אותו חישוב שלב אחרי שלב.</p></details></li>
+<li>באותו קורפוס, מה $P(\text{a superb story})$? ומה ההסתברות עם החלקת add-1?<details class="ans"><summary>פתרון</summary><p><bdi dir="ltr">a</bdi> מופיעה 4 פעמים, <bdi dir="ltr">a superb</bdi> פעמיים. <bdi dir="ltr">superb</bdi> פעמיים, <bdi dir="ltr">superb story</bdi> פעם אחת.</p>$$P=\frac{2}{4}\cdot\frac{1}{2}=\frac14$$<p>עם add-1 צריך את $|V|$, מספר המילים השונות בקורפוס: 53 (מתוך 69 מילים). כל מונה עולה ב-1 וכל מכנה ב-53:</p>$$P=\frac{2+1}{4+53}\cdot\frac{1+1}{2+53}=\frac{3}{57}\cdot\frac{2}{55}=\frac{6}{3135}\approx0.0019$$<p>ההחלקה הורידה מאוד את ההסתברות של צירוף שכן נראה. אפשר לבדוק במחשבון עם ״add-1״.</p></details></li>
+<li><strong>בוחן תשפ״ו, שאלה 3:</strong> משימת cloze: <bdi dir="ltr">Our family gathered for lighting Hanukkah ____ last Friday</bdi>. סמנו את כל הנכונות: (א) מודל unigram יבחר את המילה עם ההסתברות הגבוהה ביותר בדאטה, בלי תלות בהקשר. (ב) תמיד נעדיף trigram על bigram, גם אם רצף ההקשר לא הופיע בקורפוס. (ג) bigram יחשב (בין היתר) את $P(w_{t-1}\mid w_t)$ לכל מועמד. (ד) להחלקה חשיבות רבה יותר כשהקורפוס קטן.<details class="ans"><summary>פתרון</summary><p><b>א ו-ד נכונות.</b></p><ul><li>(א) נכון: unigram לא מסתכל על הקשר, ולכן תמיד יבחר את המילה הנפוצה ביותר במחסן.</li><li>(ב) לא נכון: אם <bdi dir="ltr">lighting Hanukkah</bdi> לא הופיע, כל הסתברויות ה-trigram יהיו 0 (או רק החלקה), ו-bigram עדיף. לכן יש backoff.</li><li>(ג) לא נכון: הכיוון הפוך. bigram מחשב את $P(w_t\mid w_{t-1})$, המילה בהינתן הקודמת. (מודל טוב ל-cloze יכול להתחשב גם במילה שאחרי, $P(w_{t+1}\mid w_t)$, אבל לא ב-$P(w_{t-1}\mid w_t)$.)</li><li>(ד) נכון: בקורפוס קטן יותר צירופים חסרים.</li></ul></details></li>
+<li>מודל bigram נתן למשפט בן 4 מילים (כולל <bdi dir="ltr">&lt;/s&gt;</bdi>) הסתברות $\tfrac{1}{256}$. מה ה-perplexity? ומה אם מודל אחר נתן לאותו משפט $\tfrac{1}{16}$?<details class="ans"><summary>פתרון</summary>$$PP=\left(256\right)^{1/4}=4\qquad PP'=16^{1/4}=2$$<p>המודל השני עדיף (perplexity נמוך יותר = הסתברות גבוהה יותר).</p></details></li>
+<li>לקסיקון של 10,000 מילים. מודל ״מבולבל״ נותן הסתברות אחידה לכל מילה בכל הקשר. מה ה-perplexity שלו על כל משפט?<details class="ans"><summary>פתרון</summary><p>כל גורם הוא $\tfrac{1}{10{,}000}$, ולכן $PP=\sqrt[n]{10{,}000^n}=10{,}000=|V|$. זה החסם העליון ״התיאורטי״ שהמרצה הזכירה.</p></details></li>
+<li>$C(\text{denied the})=7$, $C(\text{denied the suggestion})=0$, $|V|=1{,}000$. מה $P(\text{suggestion}\mid\text{denied the})$ עם add-1 ועם add-0.1?<details class="ans"><summary>פתרון</summary>$$\text{add-1: }\frac{0+1}{7+1000}=\frac{1}{1007}\approx0.00099\qquad\text{add-0.1: }\frac{0.1}{7+100}=\frac{0.1}{107}\approx0.00093$$<p>ומה קרה ל-<bdi dir="ltr">statements</bdi> שנספרה 3? בלי החלקה $\tfrac37\approx0.43$, ועם add-1 רק $\tfrac{4}{1007}\approx0.004$. add-1 ״גונב״ הרבה מדי, ולכן משתמשים ב-$k$ קטן.</p></details></li>
+</ol>
+</section>
