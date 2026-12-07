@@ -529,3 +529,17 @@ table.dp caption{caption-side:bottom;font-size:.85rem;color:var(--muted);padding
 .mblk .katex-display{margin:0}
 .calc{width:fit-content;max-width:100%;margin-inline:auto;box-sizing:border-box}
 td .mblk,th .mblk{margin:.15em 0;background:none;padding:2px 0}
+/* past-exam page: question first, then closed hint / what to study / solution */
+.exq{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 18px 10px;margin:16px 0}
+.exq h3{margin-top:2px}
+ol.stmts{list-style:none;counter-reset:st;padding-inline-start:0}
+ol.stmts>li{counter-increment:st;position:relative;padding-inline-start:2em;margin:6px 0}
+ol.stmts>li::before{content:counter(st,hebrew) ".";position:absolute;inset-inline-start:0;font-weight:800;color:var(--muted)}
+details.hint,details.learn{border-radius:10px;margin:8px 0;padding:6px 14px;border:1px solid var(--line)}
+details.hint{background:var(--opt-bg)}
+details.learn{background:var(--dat-bg)}
+details.hint>summary,details.learn>summary{cursor:pointer;font-weight:800}
+details.learn ul{margin:6px 0}
+.exq details.ans{margin-top:8px}
+.corpus{direction:ltr;text-align:left!important;background:var(--grid);border-radius:8px;padding:10px 14px}
+.align{display:grid!important;width:fit-content;margin:8px auto!important}

@@ -21,6 +21,10 @@ for f in sorted(glob.glob(SRC + "/*.html")):
     meta = json.loads(m.group(1)); meta["body"] = re.sub(r"\$\$(.+?)\$\$", lambda mm: mm.group(0) if "\\begin" in mm.group(1) else "".join("$$" + x.strip() + "$$" for x in mm.group(1).split("\\qquad") if x.strip()), txt[m.end():], flags=re.S)
     pages.append(meta)
 pages.sort(key=lambda p: p["order"])
+import sys as _s0; _s0.path.insert(0, "/home/claude/build"); import exams_gen
+for p in pages:
+    if p["file"] == "exams.html":
+        p["body"] = re.sub(r"\$\$(.+?)\$\$", lambda mm: mm.group(0) if "\\begin" in mm.group(1) else "".join("$$" + x.strip() + "$$" for x in mm.group(1).split("\\qquad") if x.strip()), exams_gen.body(), flags=re.S)
 
 # ---- KaTeX: collect every $$..$$ and $..$ and render in one node call ----
 DISP = re.compile(r"\$\$(.+?)\$\$", re.S)
