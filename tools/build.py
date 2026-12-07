@@ -2,6 +2,14 @@
 """Build nlpsum: src/*.html fragments -> full pages, KaTeX rendered at build time, bidi wrapped."""
 import json, re, subprocess, sys, os, glob, hashlib
 
+REL = re.compile(r"=|<|>|\\le\b|\\ge\b|\\leq|\\geq|\\approx|\\neq|\\Longrightarrow|\\Rightarrow")
+BIG = re.compile(r"\\frac|\\sum|\\prod|\\sqrt")
+ASSIGN = re.compile(r"^\s*[\\A-Za-z|_^{}0-9]{1,12}\s*(=|<|>|\\approx)\s*[-+]?(\\pm)?[\d.,{}^ ]{1,12}\s*$")
+def isf(t):
+    t = t.replace("&lt;", "<").replace("&gt;", ">")
+    if "\\cdot" not in t and ASSIGN.match(t): return False
+    return bool(REL.search(t)) or (bool(BIG.search(t)) and len(t) > 12)
+
 SRC = "/home/claude/build/src"
 OUT = "/home/claude/nlpsum"
 WRAP = glob.glob("/root/.claude/skills/synced/*/hebrew-study-guide-builder/scripts/wrap_bidi.py")[0]
@@ -10,7 +18,7 @@ pages = []
 for f in sorted(glob.glob(SRC + "/*.html")):
     txt = open(f, encoding="utf-8").read()
     m = re.match(r"<!--(\{.*?\})-->\n", txt, re.S)
-    meta = json.loads(m.group(1)); meta["body"] = txt[m.end():]
+    meta = json.loads(m.group(1)); meta["body"] = re.sub(r"\$\$(.+?)\$\$", lambda mm: mm.group(0) if "\\begin" in mm.group(1) else "".join("$$" + x.strip() + "$$" for x in mm.group(1).split("\\qquad") if x.strip()), txt[m.end():], flags=re.S)
     pages.append(meta)
 pages.sort(key=lambda p: p["order"])
 
@@ -21,7 +29,7 @@ exprs = []
 for p in pages:
     for m in DISP.finditer(p["body"]): exprs.append([m.group(1), True])
     tmp = DISP.sub("", p["body"])
-    for m in INL.finditer(tmp): exprs.append([m.group(1), False])
+    for m in INL.finditer(tmp): exprs.append([m.group(1), isf(m.group(1))])
 uniq = {json.dumps(e): e for e in exprs}
 open("/tmp/kx.json", "w").write(json.dumps(list(uniq.values())))
 import html as _h
@@ -42,7 +50,7 @@ def K(x): return json.dumps(x, ensure_ascii=False, separators=(",", ":"))
 def render(body):
     body = re.sub(r"\{\{svg:(\w+)\}\}", lambda m: open("/home/claude/build/svg/"+m.group(1)+".svg", encoding="utf-8").read(), body)
     body = DISP.sub(lambda m: '<div class="fx math">' + R[K([m.group(1), True])] + "</div>", body)
-    body = INL.sub(lambda m: '<span class="ltr math">' + R[K([m.group(1), False])] + "</span>", body)
+    body = re.compile(INL.pattern + r"([.,;:](?![\d]))?").sub(lambda m: ('<span class="mblk">' + R[K([m.group(1), True])] + "</span>" if isf(m.group(1)) else '<span class="ltr math">' + R[K([m.group(1), False])] + "</span>" + (m.group(2) or "")), body)
     return body
 
 def ver(f):

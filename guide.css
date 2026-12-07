@@ -496,18 +496,35 @@ table.dp caption{caption-side:bottom;font-size:.85rem;color:var(--muted);padding
 @media print{.noprint,.mta-menu,.mta-menu-btn,.mta-expand,.mta-foot,.pager{display:none!important}.printonly{display:block}}
 .twotrees{display:flex;flex-wrap:wrap;gap:12px}
 .twotrees>div{flex:1 1 300px;min-width:0}
-/* formula sheet */
-.fsheet{columns:2 360px;column-gap:18px;font-size:.92rem;line-height:1.55}
-.fsheet .fs{break-inside:avoid;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:0 0 12px}
-.fsheet h4{margin:0 0 4px;font-size:1rem;color:var(--ent)}
-.fsheet .katex{font-size:1em}
+/* formula sheet: label line, then the formula centered on its own line */
+.fsheet{columns:3 300px;column-gap:14px}
+.fsheet .fs{break-inside:avoid;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px 4px;margin:0 0 14px}
+.fsheet h4{margin:0 0 4px;font-size:1.02rem;color:var(--ent);border-bottom:1px solid var(--line);padding-bottom:3px}
+.fsheet .fi{break-inside:avoid;padding:3px 0;border-bottom:1px dashed var(--line)}
+.fsheet .fi:last-child{border-bottom:0}
+.fsheet .fl{font-size:.86rem;color:var(--muted);font-weight:700}
+.fsheet .fx.math{background:none;border:0;padding:2px 0;margin:0;box-shadow:none;text-align:center;font-size:.92rem;overflow-x:auto;overflow-y:hidden;white-space:nowrap}
+.fsheet .katex-display{margin:.15em 0}
 @media print{
-  @page{size:A4;margin:9mm}
-  body{font-size:9.2pt;background:#fff}
-  main{padding:0!important}.wrap{max-width:none!important}
+  @page{size:A4;margin:7mm}
+  body{background:#fff}
+  main{padding:0!important}.wrap{max-width:none!important;padding:0!important}
   header.chap,.lede{display:none!important}
-  .fsheet{columns:2;column-gap:10px;font-size:10pt;line-height:1.5}
-  .fsheet .fs{padding:4px 7px;margin:0 0 6px;border-color:#bbb}
-  .fsheet h4{font-size:10.8pt}
+  .fsheet{columns:3;column-gap:6px;font-size:7.6pt;column-fill:balance}
+  .fsheet .fs{padding:3px 6px 1px;margin:0 0 5px;border-color:#aaa;border-radius:5px}
+  .fsheet h4{font-size:8.6pt;margin:0 0 1px;padding-bottom:1px}
+  .fsheet .fl{font-size:7pt}
+  .fsheet .fi{padding:1px 0}
+  .layout,main,.wrap{margin:0!important;padding:0!important;width:auto!important;max-width:none!important;display:block!important}
+  .fsheet .fx.math{font-size:8.2pt!important;white-space:normal!important}
+  .fsheet .katex{font-size:1em!important}
+  body.pg-formulas .wrap>*:not(.fsheet),body.pg-formulas header,body.pg-formulas nav,body.pg-formulas [class*="mta-"]{display:none!important}
+  html body.pg-formulas,html.mta-has-menu body.pg-formulas,html body.pg-formulas .layout,html.mta-has-menu body.pg-formulas main{padding-top:0!important;margin-top:0!important}
+  .fsheet .fx.math{font-size:7.1pt!important}
+  .fsheet .katex-display{margin:.05em 0!important}
 }
-.chips{direction:ltr;justify-content:center}
+/* every formula on its own line, centered */
+.mblk{display:block;font-size:1.08rem;direction:ltr;unicode-bidi:isolate;text-align:center;margin:.45em 0;overflow-x:auto;overflow-y:hidden}
+.mblk .katex-display{margin:0}
+.calc{width:fit-content;max-width:100%;margin-inline:auto;box-sizing:border-box}
+td .mblk,th .mblk{margin:.15em 0}

@@ -55,7 +55,7 @@
 <p>שיטת סיווג פשוטה, מבוססת על חוק בייס ועל ייצוג פשוט מאוד של מסמך (<bdi dir="ltr">bag of words</bdi>). היא נקודת השוואה (<bdi dir="ltr">baseline</bdi>) טובה למודלים מתוחכמים יותר.</p>
 <p>בהינתן מסמך $d$ (למשל ביקורת סרט), מחשבים לכל מחלקה $c$ את $P(c\mid d)$ ובוחרים את הגבוהה:</p>
 $$\hat c=\arg\max_{c\in C}P(c\mid d)=\arg\max_{c}\frac{P(d\mid c)\,P(c)}{P(d)}$$
-<p>$P(d\mid c)$ נקרא <strong>likelihood</strong> (נראות) ו-$P(c)$ נקרא <strong>prior</strong>. אם רוצים הסתברויות אמיתיות ולא רק השוואה, אפשר לנרמל כך ש-$\sum_c P(c\mid d)=1$.</p>
+<p>$P(d\mid c)$ נקרא <strong>likelihood</strong> (נראות) ו-$P(c)$ נקרא <strong>prior</strong>. אם רוצים הסתברויות אמיתיות ולא רק השוואה, אפשר לנרמל כך שמתקיים $\sum_c P(c\mid d)=1$.</p>
 <h3>ייצוג: bag of words</h3>
 <p>מתעלמים מהסדר. המסמך הוא רק <strong>כמה פעמים הופיעה כל מילה</strong>. הביקורת מהשקף (״<bdi dir="ltr">I love this movie. It’s sweet but with satirical humor…</bdi>״) הופכת לטבלה: <bdi dir="ltr">it</bdi> 6, <bdi dir="ltr">I</bdi> 5, <bdi dir="ltr">the</bdi> 4, <bdi dir="ltr">to</bdi> 3, <bdi dir="ltr">and</bdi> 3, <bdi dir="ltr">seen</bdi> 2, <bdi dir="ltr">sweet</bdi> 1, <bdi dir="ltr">satirical</bdi> 1…</p>
 <h3>הגזירה, שלב אחרי שלב</h3>

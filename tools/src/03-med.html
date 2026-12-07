@@ -17,7 +17,7 @@
 <div class="box rule"><h4>שלושה שלבים</h4>
 <p><strong>אתחול:</strong> מהמחרוזת הריקה מגיעים לתחילית באורך $j$ רק בהכנסות, ולתחילית באורך $i$ למחרוזת ריקה רק במחיקות.</p>
 $$D(i,0)=i\qquad D(0,j)=j$$
-<p><strong>נוסחת הנסיגה:</strong> לכל $i=1\ldots M$ ולכל $j=1\ldots N$:</p>
+<p><strong>נוסחת הנסיגה,</strong> לכל תא בטבלה:</p>$$i=1\ldots M,\quad j=1\ldots N$$
 $$D(i,j)=\min\begin{cases}D(i-1,j)+1 & \text{deletion}\\ D(i,j-1)+1 & \text{insertion}\\ D(i-1,j-1)+\begin{cases}2 & X(i)\neq Y(j)\\ 0 & X(i)=Y(j)\end{cases} & \text{substitution / match}\end{cases}$$
 <p><strong>סיום:</strong> $D(M,N)$ הוא המרחק המינימלי.</p></div>
 <p>בטבלה של השקפים המילה $X$ כתובה בעמודה השמאלית <strong>מלמטה למעלה</strong> (# בתחתית), ו-$Y$ בשורה התחתונה משמאל לימין. כל תא מחושב משלושה שכנים: מלמטה (מחיקה), משמאל (הכנסה) ומהאלכסון למטה-שמאלה (החלפה או התאמה).</p>
