@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Suez+One&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="katex/katex.min.css">
 <style>.katex{direction: ltr !important}</style>
-<link rel="stylesheet" href="guide.css?v=f7d0d473">
+<link rel="stylesheet" href="guide.css?v=7a92310c">
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="nlp" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
 </head>
@@ -29,7 +29,7 @@
 <div class="tbl"><table><tr><th>פעולה</th><th>מה היא עושה</th><th>דוגמאות</th></tr>
 <tr><td><strong>טוקניזציה</strong> (<bdi dir="ltr">tokenization</bdi>)</td><td>מפרקת טקסט ליחידות קטנות (טוקנים)</td><td><bdi dir="ltr">life’s → life ’s</bdi><br><bdi dir="ltr">don’t → do n’t</bdi><br><bdi dir="ltr">(SpaceX) → ( SpaceX )</bdi></td></tr>
 <tr><td><strong>למטיזציה</strong> (<bdi dir="ltr">lemmatization</bdi>)</td><td>ממפה כל צורה של מילה לצורת הבסיס שלה (<span class="gt" tabindex="0" data-tip="צורת המילון של מילה: הפועל בצורת המקור, שם העצם ביחיד.">הלמה</span>)</td><td><bdi dir="ltr">create, creating, created, creates → create</bdi><br><bdi dir="ltr">was → be</bdi>, <bdi dir="ltr">satellites → satellite</bdi></td></tr></table></div>
-<p>בשקף, הטקסט על <bdi dir="ltr">SpaceX</bdi> אחרי למטיזציה: <bdi dir="ltr">SpaceX was founded</bdi> הופך ל-<bdi dir="ltr">SpaceX be found</bdi>, ו-<bdi dir="ltr">manufactures</bdi> הופך ל-<bdi dir="ltr">manufacture</bdi>. שימו לב שהלמטייזר טעה ב-<bdi dir="ltr">farthest → farth</bdi>: גם כלים אוטומטיים לא מושלמים.</p>
+<p>בשקף, הטקסט על <bdi dir="ltr">SpaceX</bdi> אחרי <span class="gt" tabindex="0" data-tip="המרת כל צורה של מילה לצורת הבסיס שלה: created ← create, was ← be.">למטיזציה</span>: <bdi dir="ltr">SpaceX was founded</bdi> הופך ל-<bdi dir="ltr">SpaceX be found</bdi>, ו-<bdi dir="ltr">manufactures</bdi> הופך ל-<bdi dir="ltr">manufacture</bdi>. שימו לב שהלמטייזר טעה ב-<bdi dir="ltr">farthest → farth</bdi>: גם כלים אוטומטיים לא מושלמים.</p>
 <h3>אתגרים בטוקניזציה של אנגלית</h3>
 <ul>
 <li><strong>סימני פיסוק:</strong> בדרך כלל מפרידים אותם, אבל לא בכתובות (<bdi dir="ltr">http://www.mta.ac.il</bdi>), במספרים (<bdi dir="ltr">550,000.50</bdi>) ובקיצורים (<bdi dir="ltr">U.S.A</bdi>).</li>
@@ -51,8 +51,8 @@
 <section id="types">
 <h2><bdi dir="ltr">tokens</bdi> מול <bdi dir="ltr">types</bdi></h2>
 <ul>
-<li><strong><bdi dir="ltr">type</bdi></strong> הוא איבר באוצר המילים: מילה שונה.</li>
-<li><strong><bdi dir="ltr">token</bdi></strong> הוא מופע של <bdi dir="ltr">type</bdi> בטקסט הרץ.</li>
+<li><strong><bdi dir="ltr"><span class="gt" tabindex="0" data-tip="מילה שונה באוצר המילים. מילה שחוזרת נספרת פעם אחת.">type</span></bdi></strong> הוא איבר ב<span class="gt" tabindex="0" data-tip="קבוצת המילים השונות (types), מסומנת V. גודלה |V|.">אוצר המילים</span>: מילה שונה.</li>
+<li><strong><bdi dir="ltr"><span class="gt" tabindex="0" data-tip="מופע של מילה בטקסט הרץ. כל מופע נספר.">token</span></bdi></strong> הוא מופע של <bdi dir="ltr">type</bdi> בטקסט הרץ.</li>
 </ul>
 <p>מסמנים: <span class="ltr math"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></span> = מספר הטוקנים, <span class="ltr math"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span></span> = אוצר המילים (קבוצת ה-<bdi dir="ltr">types</bdi>), ו-<span class="ltr math"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mord">∣</span></span></span></span></span> = גודלו.</p>
 <div class="stp" data-static>
@@ -121,8 +121,8 @@
 
 <section id="bpe">
 <h2>Byte-Pair Encoding (BPE)</h2>
-<p>הגישה המודרנית לטוקניזציה, שבה משתמשים מודלי השפה הגדולים. היא פשוטה ומבוססת שכיחות: מפרקת מילים ל<strong>יחידות תת-מילה</strong> נפוצות (לפעמים מורפמה, לפעמים תו בודד). זה פותר את בעיית המילים הנדירות ואת המילים שלא נראו באימון (<bdi dir="ltr">out-of-vocabulary</bdi>): כל מילה חדשה אפשר לבנות מחלקים מוכרים.</p>
-<p>כאן טוקן הוא תו אחד או יותר, לא בהכרח יחידה בעלת משמעות, כולל רווח, פיסוק ותווים מיוחדים. ל-<bdi dir="ltr">BPE</bdi> יש <strong>שלב אימון</strong> על קורפוס גדול, שבסופו יש מקודד <bdi dir="ltr">BPE</bdi> (רשימת חוקי מיזוג).</p>
+<p>הגישה המודרנית ל<span class="gt" tabindex="0" data-tip="פירוק טקסט ליחידות קטנות (טוקנים), למשל מילים וסימני פיסוק.">טוקניזציה</span>, שבה משתמשים מודלי השפה הגדולים. היא פשוטה ומבוססת שכיחות: מפרקת מילים ל<strong>יחידות תת-מילה</strong> נפוצות (לפעמים מורפמה, לפעמים תו בודד). זה פותר את בעיית המילים הנדירות ואת המילים שלא נראו באימון (<bdi dir="ltr">out-of-vocabulary</bdi>): כל מילה חדשה אפשר לבנות מחלקים מוכרים.</p>
+<p>כאן טוקן הוא תו אחד או יותר, לא בהכרח יחידה בעלת משמעות, כולל רווח, פיסוק ותווים מיוחדים. ל-<bdi dir="ltr">BPE</bdi> יש <strong>שלב אימון</strong> על קורפוס גדול, שבסופו יש מקודד <span class="gt" tabindex="0" data-tip="טוקניזציה שמתחילה מתווים וממזגת שוב ושוב את הזוג הסמוך הנפוץ ביותר. גודל אוצר המילים: N+K.">BPE</span> (רשימת חוקי מיזוג).</p>
 <div class="box rule"><h4>האלגוריתם</h4><ol>
 <li>מתחילים מאוצר מילים של כל התווים הבודדים (גודל <span class="ltr math"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></span>).</li>
 <li>מבצעים <span class="ltr math"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span></span></span></span></span> איטרציות. בכל איטרציה:<ul><li>מוצאים את זוג הטוקנים <strong>הסמוכים הנפוץ ביותר</strong> וממזגים אותו לטוקן חדש בכל הקורפוס.</li><li>מוסיפים את הטוקן החדש לאוצר המילים (ורושמים את חוק המיזוג).</li></ul></li>

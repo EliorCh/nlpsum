@@ -47,6 +47,7 @@ if r.returncode: print(r.stderr); sys.exit(1)
 R = json.load(open("/tmp/kx_out.json"))
 
 def K(x): return json.dumps(x, ensure_ascii=False, separators=(",", ":"))
+import sys as _s; _s.path.insert(0, "/home/claude/build"); import glossary
 def render(body):
     body = re.sub(r"\{\{svg:(\w+)\}\}", lambda m: open("/home/claude/build/svg/"+m.group(1)+".svg", encoding="utf-8").read(), body)
     body = DISP.sub(lambda m: '<div class="fx math">' + R[K([m.group(1), True])] + "</div>", body)
@@ -87,7 +88,7 @@ FOOT = """{pager}
 chapters = [p for p in pages if p["file"] != "index.html"]
 n_topics = sum(1 for p in chapters if p.get("num"))
 for p in pages:
-    body = render(p["body"])
+    body = render(glossary.apply(p["body"]) if p["file"] not in ("index.html", "formulas.html") else p["body"])
     if p["file"] == "index.html":
         chap, extra, bcls = "", ' data-hero="section.hero" data-home-hide=".ixgrid"', "home"
         pager = ""
