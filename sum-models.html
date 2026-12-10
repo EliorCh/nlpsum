@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מה היה לנו: סיווג, ייצוג ותחביר · עיבוד שפה טבעית</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Suez+One&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>.katex{direction: ltr !important}</style>
+<link rel="stylesheet" href="guide.css?v=03da4c3f">
+<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="nlp" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--hyp)}
+.hook{font-size:1.12rem;color:var(--muted);margin:6px 0 14px}
+.box.def{border-inline-start-color:var(--hyp)}
+.box.def h4{color:var(--hyp)} .box.def h4::before{content:"📘 "}
+.box.summary{border-inline-start-color:var(--dat)}
+.box.summary h4{color:var(--dat)} .box.summary h4::before{content:"📌 "}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
+</head>
+<body class="chapter pg-nb">
+<div class="layout">
+<main>
+<header class="chap"><div class="chapmid"><div class="chapnum">סיכום יחידה · פרקים <bdi dir="ltr">5–10</bdi></div><div class="chaptitle">מה היה לנו: סיווג, ייצוג ותחביר</div></div></header>
+<div class="wrap">
+<p class="hook"><span class="gt" tabindex="0" data-tip="מסווג הסתברותי: בוחר את המחלקה עם P(c)·Π P(w|c), בהנחה שהמילים בלתי תלויות בהינתן המחלקה."><bdi dir="ltr">Naive Bayes</bdi></span>, <bdi dir="ltr">TF-IDF, HMM, word2vec, CKY</bdi> ומודלים נוירוניים בעמוד אחד: שורה תחתונה לכל חלק, כללים, ומילון.</p>
+
+<section id="unit">
+<h2 id="map">🗺️ מפת היחידה</h2>
+<div class="tbl"><table class="unit"><tr><th>פרק</th><th>השורה התחתונה</th></tr>
+<tr><td><a href="nb.html">5 · סיווג ו-<bdi dir="ltr">Naive Bayes</bdi></a></td><td>בייס עם הנחת אי-תלות, ספירות מהאימון, והחלקה נגד אפסים.</td></tr>
+<tr><td><a href="vectors.html">6.1 · <bdi dir="ltr">term-document</bdi> ו-<bdi dir="ltr">TF-IDF</bdi></a></td><td>מסמך הוא וקטור. <bdi dir="ltr">TF-IDF</bdi> מעדיף מילים נפוצות במסמך ונדירות באוסף, וקוסינוס משווה.</td></tr>
+<tr><td><a href="dimred.html">6.2 · הקטנת ממד והערכת מסווג</a></td><td>בוחרים מאפיינים עם χ², ומעריכים עם <bdi dir="ltr">precision, recall</bdi> ו-<bdi dir="ltr">F1</bdi>.</td></tr>
+<tr><td><a href="pos.html">7.1 · חלקי דיבר ושרשראות מרקוב</a></td><td>תגית לכל מילה, ורוב ה-<bdi dir="ltr">tokens</bdi> עמומים. שרשרת מרקוב: מעברים שתלויים רק במצב הנוכחי.</td></tr>
+<tr><td><a href="hmm.html">7.2 · <bdi dir="ltr">HMM</bdi> ו-<bdi dir="ltr">Viterbi</bdi></a></td><td><bdi dir="ltr">HMM</bdi>: מעברים ופליטות. <bdi dir="ltr">Viterbi</bdi> שומר מסלול טוב לכל תגית בכל עמודה.</td></tr>
+<tr><td><a href="semantics.html">8.1 · ההשערה הדיסטריבוציונית ו-<bdi dir="ltr">word2vec</bdi></a></td><td>משמעות מהשכנים. ספירות נותנות וקטורים דלילים, <bdi dir="ltr">word2vec</bdi> צפופים.</td></tr>
+<tr><td><a href="w2v-use.html">8.2 · שכנים, אנלוגיות והטיות</a></td><td>חלון קטן תחביר, גדול נושא. הפרשי וקטורים הם יחסים, וגם הטיות.</td></tr>
+<tr><td><a href="parsing.html">9.1 · תחביר ו-<bdi dir="ltr">CFG</bdi></a></td><td>מרכיבים בונים עץ. <bdi dir="ltr">CFG</bdi> בצורת <bdi dir="ltr">CNF</bdi>: כל חוק לשניים או למילה אחת.</td></tr>
+<tr><td><a href="cky.html">9.2 · <bdi dir="ltr">CKY</bdi> ו-<bdi dir="ltr">PCFG</bdi></a></td><td><bdi dir="ltr">CKY</bdi> על <bdi dir="ltr">CNF</bdi>, מלמטה למעלה. <bdi dir="ltr">PCFG</bdi> בוחר עץ לפי מכפלת הסתברויות החוקים.</td></tr>
+<tr><td><a href="parsing-more.html">9.3 · הערכה, יישומים ותרגול</a></td><td>מודדים <bdi dir="ltr">precision</bdi> ו-<bdi dir="ltr">recall</bdi> על מרכיבים.</td></tr>
+<tr><td><a href="neural.html">10 · מודלי שפה מבוססי רשתות</a></td><td>רשת מכלילה דרך <bdi dir="ltr">embeddings</bdi>. טמפרטורה שולטת בגיוון, ו-<bdi dir="ltr">cross-entropy</bdi> הוא −<bdi dir="ltr">log p</bdi>.</td></tr>
+</table></div>
+<h2 id="rules">מה חייבים לזכור</h2>
+<div class="box summary"><h4>הכללים של היחידה</h4><ul>
+<li><span class="gt" tabindex="0" data-tip="מסווג הסתברותי: בוחר את המחלקה עם P(c)·Π P(w|c), בהנחה שהמילים בלתי תלויות בהינתן המחלקה."><bdi dir="ltr">Naive Bayes</bdi></span>: בייס עם הנחת אי-תלות, והחלקה נגד אפסים.</li>
+<li><span class="gt" tabindex="0" data-tip="log(N/DF): נמוך למילים שמופיעות בהרבה מסמכים, גבוה למילים נדירות."><bdi dir="ltr">IDF</bdi></span> של מילה שמופיעה בכל מסמך הוא 0.</li>
+<li><span class="gt" tabindex="0" data-tip="תכנות דינמי שמוצא את רצף התגיות הסביר ביותר ב-HMM, ב-O(m·|T|²)."><bdi dir="ltr">Viterbi</bdi></span> שומר את המסלול הטוב ביותר לכל תגית בכל עמודה.</li>
+<li>מילים עם אותם שכנים מקבלות וקטורים דומים, גם אם לא הופיעו יחד.</li>
+<li><span class="gt" tabindex="0" data-tip="אלגוריתם תכנות דינמי, מלמטה למעלה, שבודק אם משפט נגזר מדקדוק ב-CNF ובונה את העצים."><bdi dir="ltr">CKY</bdi></span> רק על <bdi dir="ltr">CNF</bdi>.</li>
+<li><span class="gt" tabindex="0" data-tip="מחלקים את הציונים ב-θ לפני softmax: θ גדול משטיח את ההתפלגות, θ קטן מחדד אותה.">טמפרטורה</span> גבוהה משטיחה את ההתפלגות.</li>
+</ul></div>
+<h2 id="gloss">📚 מילון המושגים של היחידה</h2>
+<div class="box def"><h4>כל ההגדרות, לפי סדר הפרקים</h4><dl class="defs">
+<dt><a href="nb.html">סיווג מונחה</a></dt><dd>לומדים פונקציה מטקסט לתווית מתוך דוגמאות שהתווית שלהן ידועה.</dd>
+<dt><a href="nb.html"><bdi dir="ltr">Bag of words</bdi></a></dt><dd>ייצוג של מסמך רק לפי כמה פעמים כל מילה מופיעה בו, בלי סדר.</dd>
+<dt><a href="nb.html"><bdi dir="ltr">Naive Bayes</bdi></a></dt><dd>מסווג שבוחר את המחלקה עם ההסתברות הגבוהה ביותר, לפי חוק בייס.</dd>
+<dt><a href="nb.html">ההנחה הנאיבית</a></dt><dd>בהינתן המחלקה, המילים בלתי תלויות זו בזו.</dd>
+<dt><a href="vectors.html">מטריצת term-document</a></dt><dd>שורה לכל מילה ועמודה לכל מסמך. בכל תא, כמה פעמים המילה מופיעה במסמך.</dd>
+<dt><a href="vectors.html"><bdi dir="ltr">TF</bdi></a></dt><dd>תדירות המילה במסמך. בגרסת הלוג: <bdi dir="ltr">log₁₀</bdi> של הספירה ועוד 1.</dd>
+<dt><a href="vectors.html"><bdi dir="ltr">DF</bdi></a></dt><dd>בכמה מסמכים המילה מופיעה, לא כמה פעמים.</dd>
+<dt><a href="vectors.html"><bdi dir="ltr">IDF</bdi></a></dt><dd>כמה המילה מבחינה בין מסמכים: גבוה למילים נדירות, 0 למילה שמופיעה בכל מסמך.</dd>
+<dt><a href="vectors.html">דמיון קוסינוס</a></dt><dd>הקוסינוס של הזווית בין שני וקטורים. לא מושפע מאורך המסמך.</dd>
+<dt><a href="dimred.html">וקטור דליל</a></dt><dd>וקטור שרוב הערכים שלו 0.</dd>
+<dt><a href="dimred.html">בחירת מאפיינים</a></dt><dd>שמירה רק על המילים שהכי קשורות לתווית.</dd>
+<dt><a href="dimred.html"><bdi dir="ltr">χ²</bdi></a></dt><dd>מבחן סטטיסטי שמודד כמה מילה ותווית תלויות זו בזו.</dd>
+<dt><a href="dimred.html"><bdi dir="ltr">Precision</bdi></a></dt><dd>מתוך מה שהמסווג סימן כחיובי, כמה באמת חיובי.</dd>
+<dt><a href="dimred.html"><bdi dir="ltr">Recall</bdi></a></dt><dd>מתוך כל החיוביים האמיתיים, כמה המסווג מצא.</dd>
+<dt><a href="dimred.html"><bdi dir="ltr">F1</bdi></a></dt><dd>הממוצע ההרמוני של <bdi dir="ltr">precision</bdi> ו-<bdi dir="ltr">recall</bdi>.</dd>
+<dt><a href="pos.html">תיוג חלקי דיבר</a></dt><dd>שיוך חלק דיבר (שם עצם, פועל וכו׳) לכל מילה בטקסט.</dd>
+<dt><a href="pos.html">תגית</a></dt><dd>הסימון של חלק הדיבר. בקורס: 17 התגיות של <bdi dir="ltr">Universal Dependencies</bdi>.</dd>
+<dt><a href="pos.html">מילה עמומה</a></dt><dd>מילה שיכולה לקבל יותר מתגית אחת, לפי ההקשר.</dd>
+<dt><a href="pos.html">שרשרת מרקוב</a></dt><dd>מצבים והסתברויות מעבר ביניהם, כשכל מעבר תלוי רק במצב הנוכחי.</dd>
+<dt><a href="hmm.html"><bdi dir="ltr">HMM</bdi></a></dt><dd>שרשרת מרקוב שבה המצבים נסתרים, וכל מצב פולט מילה שאותה רואים.</dd>
+<dt><a href="hmm.html">מטריצת מעברים</a></dt><dd>ההסתברות לעבור מתגית אחת לתגית הבאה.</dd>
+<dt><a href="hmm.html">מטריצת פליטה</a></dt><dd>ההסתברות שתגית מסוימת תפלוט מילה מסוימת.</dd>
+<dt><a href="hmm.html"><bdi dir="ltr">Viterbi</bdi></a></dt><dd>תכנות דינמי שמוצא את רצף התגיות הסביר ביותר, בלי לעבור על כל הרצפים.</dd>
+<dt><a href="hmm.html"><bdi dir="ltr">NER</bdi></a></dt><dd>זיהוי ישויות בעלות שם: אנשים, מקומות, ארגונים.</dd>
+<dt><a href="semantics.html">ההשערה הדיסטריבוציונית</a></dt><dd>מילים שמופיעות בהקשרים דומים הן בעלות משמעות דומה.</dd>
+<dt><a href="semantics.html">מטריצת word-word</a></dt><dd>שורה ועמודה לכל מילה. בכל תא, כמה פעמים שתי המילים הופיעו קרוב זו לזו.</dd>
+<dt><a href="semantics.html"><bdi dir="ltr">Embedding</bdi></a></dt><dd>וקטור צפוף וקצר שמייצג מילה.</dd>
+<dt><a href="semantics.html"><bdi dir="ltr">word2vec</bdi></a></dt><dd>מודל שלומד <bdi dir="ltr">embeddings</bdi> על ידי ניבוי של מילים שכנות.</dd>
+<dt><a href="w2v-use.html">גודל חלון</a></dt><dd>כמה מילים לכל צד נחשבות שכנות.</dd>
+<dt><a href="w2v-use.html">אנלוגיה</a></dt><dd>יחס בין זוגות מילים, שמופיע כהפרש קבוע בין הווקטורים.</dd>
+<dt><a href="w2v-use.html">הטיה</a></dt><dd>קשר לא רצוי שהמודל למד מהטקסט, למשל בין מקצוע למגדר.</dd>
+<dt><a href="parsing.html">מרכיב</a></dt><dd>קבוצת מילים שמתנהגת כיחידה אחת במשפט, למשל צירוף שמני.</dd>
+<dt><a href="parsing.html">ניתוח תחבירי</a></dt><dd>בניית עץ שמראה איך המשפט מורכב ממרכיבים.</dd>
+<dt><a href="parsing.html"><bdi dir="ltr">CFG</bdi></a></dt><dd>דקדוק חסר-הקשר: משתנים, טרמינלים, חוקי גזירה ומשתנה התחלה.</dd>
+<dt><a href="parsing.html"><bdi dir="ltr">CNF</bdi></a></dt><dd>צורה נורמלית של חומסקי: כל חוק הוא משתנה לשני משתנים, או משתנה לטרמינל אחד.</dd>
+<dt><a href="cky.html"><bdi dir="ltr">CKY</bdi></a></dt><dd>תכנות דינמי שממלא טבלה של תתי-מחרוזות, וכותב בכל תא את המשתנים שגוזרים אותה.</dd>
+<dt><a href="cky.html">עמימות תחבירית</a></dt><dd>משפט עם יותר מעץ ניתוח אחד, למשל <bdi dir="ltr">saw stars with telescope</bdi>.</dd>
+<dt><a href="cky.html"><bdi dir="ltr">PCFG</bdi></a></dt><dd><bdi dir="ltr">CFG</bdi> שבו לכל חוק יש הסתברות, וההסתברויות של כל משתנה מסתכמות ל-1.</dd>
+<dt><a href="parsing-more.html">הערכת ניתוח</a></dt><dd>השוואת המרכיבים בעץ שהמודל בנה למרכיבים בעץ הנכון, עם <bdi dir="ltr">precision</bdi> ו-<bdi dir="ltr">recall</bdi>.</dd>
+<dt><a href="neural.html">מודל feed-forward</a></dt><dd>רשת שמקבלת את ה-<bdi dir="ltr">embeddings</bdi> של המילים הקודמות ומחזירה התפלגות על המילה הבאה.</dd>
+<dt><a href="neural.html"><bdi dir="ltr">Softmax</bdi></a></dt><dd>הופכת וקטור ציונים להסתברויות חיוביות שסכומן 1.</dd>
+<dt><a href="neural.html">טמפרטורה</a></dt><dd>מספר שמחלקים בו את הציונים לפני <bdi dir="ltr">softmax</bdi>. גבוה משטיח את ההתפלגות, נמוך מחדד אותה.</dd>
+<dt><a href="neural.html"><bdi dir="ltr">Cross-entropy</bdi></a></dt><dd>פונקציית הטעות: מינוס הלוג של ההסתברות שהמודל נתן למילה הנכונה.</dd>
+</dl></div>
+</section>
+
+<nav class="pager"><a class="prev" href="neural.html"><span>→ הקודם</span>10 · מודלי שפה מבוססי רשתות</a><a class="next" href="summary.html"><span>הבא ←</span>📚 סיכום כללי: נוסחאות ומילון</a></nav>
+</div>
+</main>
+</div>
+<script src="guide.js?v=e424c7d0"></script>
+</body>
+</html>

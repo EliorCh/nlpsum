@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>מבוא ויסודות הסתברות — סיכום עיבוד שפה טבעית</title>
+<title>מבוא ויסודות הסתברות · עיבוד שפה טבעית</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Suez+One&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -12,12 +12,45 @@
 <link rel="stylesheet" href="guide.css?v=03da4c3f">
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="nlp" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--hyp)}
+.hook{font-size:1.12rem;color:var(--muted);margin:6px 0 14px}
+.box.def{border-inline-start-color:var(--hyp)}
+.box.def h4{color:var(--hyp)} .box.def h4::before{content:"📘 "}
+.box.summary{border-inline-start-color:var(--dat)}
+.box.summary h4{color:var(--dat)} .box.summary h4::before{content:"📌 "}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
 </head>
 <body class="chapter pg-intro">
 <div class="layout">
 <main>
-<header class="chap"><div class="chapmid"><div class="chapnum">פרק 1 מתוך 10</div><div class="chaptitle">מבוא ויסודות הסתברות</div></div></header>
+<header class="chap"><div class="chapmid"><div class="chapnum">פרק 1 · מבוא</div><div class="chaptitle">מבוא ויסודות הסתברות</div></div></header>
 <div class="wrap">
+<p class="hook">מה זה <span class="gt" tabindex="0" data-tip="Natural Language Processing: ענף של בינה מלאכותית שמאפשר למחשב להבין, לייצר ולעבד שפה אנושית.">עיבוד שפה טבעית</span>, אילו רמות של ידע לשוני יש, ומה המצב היום. בסוף: יסודות ההסתברות שכל הקורס נשען עליהם.</p>
+<div class="box def"><h4>הגדרות</h4><dl class="defs">
+<dt>עיבוד שפה טבעית (<bdi dir="ltr">NLP</bdi>)</dt><dd>ענף של בינה מלאכותית שמאפשר למחשבים להבין שפה אנושית, לייצר אותה ולעבד אותה.</dd>
+<dt>הסתברות מותנית</dt><dd>ההסתברות של <bdi dir="ltr">A</bdi> בהינתן שידוע ש-<bdi dir="ltr">B</bdi> קרה.</dd>
+<dt>חוק בייס</dt><dd>מאפשר להפוך הסתברות מותנית: לחשב את <bdi dir="ltr">P</bdi>(<bdi dir="ltr">A</bdi>|<bdi dir="ltr">B</bdi>) מתוך <bdi dir="ltr">P</bdi>(<bdi dir="ltr">B</bdi>|<bdi dir="ltr">A</bdi>).</dd>
+<dt>כלל השרשרת</dt><dd>ההסתברות של רצף היא מכפלת ההסתברויות של כל איבר בהינתן כל מה שלפניו.</dd>
+</dl><p style="margin:12px 0 0">הסתברות מותנית:</p><span class="fline mathl">P(A|B) = P(A, B) / P(B)</span><p style="margin:12px 0 0">חוק בייס:</p><span class="fline mathl">P(A|B) = P(B|A) · P(A) / P(B)</span></div>
+
+
 <section id="what">
 <h2>מה זה עיבוד שפה טבעית</h2>
 <p><span class="gt" tabindex="0" data-tip="Natural Language Processing: ענף של בינה מלאכותית שמאפשר למחשב להבין, לייצר ולעבד שפה אנושית.">עיבוד שפה טבעית</span> (<bdi dir="ltr">NLP</bdi>) הוא ענף של בינה מלאכותית שמאפשר למחשבים להבין שפה אנושית, לייצר אותה ולעבד אותה. הוא נמצא בחיתוך של בינה מלאכותית, למידת מכונה ולמידה עמוקה: בינה מלאכותית היא התחום הרחב, למידת מכונה היא תת-תחום שלה, ולמידה עמוקה היא תת-תחום של למידת מכונה. <bdi dir="ltr">NLP</bdi> משתמש בשלושתם.</p>
@@ -128,7 +161,14 @@ c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v600 v585 h43z"/></svg></span></span>
 <li><bdi dir="ltr">5%</bdi> מהמיילים הם ספאם. המילה <bdi dir="ltr">prize</bdi> מופיעה ב-<bdi dir="ltr">40%</bdi> ממיילי הספאם וב-<bdi dir="ltr">1%</bdi> מהמיילים הרגילים. מייל מכיל <bdi dir="ltr">prize</bdi>. מה הסיכוי שהוא ספאם?<details class="ans"><summary>פתרון</summary><p>קודם מחשבים את המכנה, <span class="ltr math"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord text"><span class="mord">prize</span></span><span class="mclose">)</span></span></span></span></span>, לפי נוסחת ההסתברות השלמה:</p><div class="fx math"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord text"><span class="mord">prize</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.05</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.01</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.95</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.02</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.0095</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.0295</span></span></span></span></span></div><p>ואז בייס:</p><div class="fx math"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord text"><span class="mord">spam</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">prize</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0.0295</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0.4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">0.05</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0.0295</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0.02</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.678</span></span></span></span></span></div><p>מילה אחת מעלה את הסיכוי מ-<bdi dir="ltr">5%</bdi> לכ-<bdi dir="ltr">68%</bdi>. זה הרעיון של מסווג <bdi dir="ltr">Naive Bayes</bdi>.</p></details></li>
 </ol>
 </section>
-<nav class="pager"><a class="next" href="text.html"><span>הבא ←</span>טקסט, טוקנים וחוקי השפה</a></nav>
+
+<div class="box summary"><h4>סיכום הפרק</h4><ul>
+<li>רמות הידע הלשוני: צליל, צורת המילה, תחביר, משמעות, ושימוש בהקשר.</li>
+<li>גם השאלה „מה זו מילה” לא פשוטה, ומשתנה בין שפות.</li>
+<li>מודלי <span class="gt" tabindex="0" data-tip="רצף של n מילים צמודות. מודל n-gram מנבא מילה לפי n−1 המילים שלפניה."><bdi dir="ltr">n-gram</bdi></span> (פרק 4) הם כלל השרשרת עם קיצור: כל מילה תלויה רק במילה או שתיים לפניה.</li>
+</ul></div>
+
+<nav class="pager"><a class="next" href="text.html"><span>הבא ←</span>2.1 · קורפוסים, נרמול וטוקנים</a></nav>
 </div>
 </main>
 </div>

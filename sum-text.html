@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מה היה לנו: טקסט ומודלי שפה · עיבוד שפה טבעית</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Suez+One&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>.katex{direction: ltr !important}</style>
+<link rel="stylesheet" href="guide.css?v=03da4c3f">
+<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="nlp" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--hyp)}
+.hook{font-size:1.12rem;color:var(--muted);margin:6px 0 14px}
+.box.def{border-inline-start-color:var(--hyp)}
+.box.def h4{color:var(--hyp)} .box.def h4::before{content:"📘 "}
+.box.summary{border-inline-start-color:var(--dat)}
+.box.summary h4{color:var(--dat)} .box.summary h4::before{content:"📌 "}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
+</head>
+<body class="chapter pg-intro">
+<div class="layout">
+<main>
+<header class="chap"><div class="chapmid"><div class="chapnum">סיכום יחידה · פרקים <bdi dir="ltr">1–4</bdi></div><div class="chaptitle">מה היה לנו: טקסט ומודלי שפה</div></div></header>
+<div class="wrap">
+<p class="hook">הסתברות, טקסט, <span class="gt" tabindex="0" data-tip="המחיר המינימלי של הכנסות, מחיקות והחלפות שהופכות מחרוזת אחת לשנייה.">מרחק עריכה</span> ומודלי <bdi dir="ltr">n-gram</bdi> בעמוד אחד: שורה תחתונה לכל חלק, כללים, ומילון.</p>
+
+<section id="unit">
+<h2 id="map">🗺️ מפת היחידה</h2>
+<div class="tbl"><table class="unit"><tr><th>פרק</th><th>השורה התחתונה</th></tr>
+<tr><td><a href="intro.html">1 · מבוא ויסודות הסתברות</a></td><td><bdi dir="ltr">NLP</bdi> ורמות הידע הלשוני. הסתברות מותנית, בייס וכלל השרשרת.</td></tr>
+<tr><td><a href="text.html">2.1 · קורפוסים, נרמול וטוקנים</a></td><td><bdi dir="ltr">token</bdi> הוא מופע, <bdi dir="ltr">type</bdi> הוא מילה שונה. אוצר המילים גדל לאט, ולא נעצר.</td></tr>
+<tr><td><a href="bpe.html">2.2 · חוק <bdi dir="ltr">Zipf</bdi> ו-<bdi dir="ltr">BPE</bdi></a></td><td><bdi dir="ltr">Zipf</bdi>: תדירות הפוכה לדירוג. <bdi dir="ltr">BPE</bdi> ממזג את הזוג השכיח ביותר שוב ושוב.</td></tr>
+<tr><td><a href="med.html">3 · מרחק עריכה מינימלי</a></td><td>טבלת תכנות דינמי: מינימום של מחיקה, הכנסה והחלפה. התשובה בתא האחרון.</td></tr>
+<tr><td><a href="ngram.html">4.1 · מודל שפה ו-<bdi dir="ltr">n-grams</bdi></a></td><td>הסתברות של משפט היא מכפלה, ובהנחת מרקוב רק המילה הקודמת נחשבת.</td></tr>
+<tr><td><a href="ngram-eval.html">4.2 · הערכה, החלקה ויצירה</a></td><td><bdi dir="ltr">perplexity</bdi> נמוך יותר הוא טוב יותר. החלקה מונעת הסתברות 0.</td></tr>
+</table></div>
+<h2 id="rules">מה חייבים לזכור</h2>
+<div class="box summary"><h4>הכללים של היחידה</h4><ul>
+<li><span class="gt" tabindex="0" data-tip="מופע של מילה בטקסט הרץ. כל מופע נספר."><bdi dir="ltr">token</bdi></span> הוא מופע, <bdi dir="ltr">type</bdi> הוא מילה שונה.</li>
+<li><span class="gt" tabindex="0" data-tip="טוקניזציה שמתחילה מתווים וממזגת שוב ושוב את הזוג הסמוך הנפוץ ביותר. גודל אוצר המילים: N+K."><bdi dir="ltr">BPE</bdi></span> ממזג את הזוג הסמוך השכיח ביותר.</li>
+<li><span class="gt" tabindex="0" data-tip="המחיר המינימלי של הכנסות, מחיקות והחלפות שהופכות מחרוזת אחת לשנייה.">מרחק עריכה</span>: מינימום של מחיקה, הכנסה והחלפה. בקורס החלפה עולה 2.</li>
+<li><span class="gt" tabindex="0" data-tip="זוג מילים צמודות. מודל bigram: כל מילה תלויה רק במילה שלפניה."><bdi dir="ltr">bigram</bdi></span> נאמד מספירות, ובלי החלקה רצף שלא נראה מאפס את המשפט.</li>
+<li><span class="gt" tabindex="0" data-tip="מדד למודל שפה: ההסתברות ההפוכה של הטקסט, מנורמלת באורך. נמוך יותר = טוב יותר."><bdi dir="ltr">perplexity</bdi></span> נמוך יותר הוא מודל טוב יותר.</li>
+</ul></div>
+<h2 id="gloss">📚 מילון המושגים של היחידה</h2>
+<div class="box def"><h4>כל ההגדרות, לפי סדר הפרקים</h4><dl class="defs">
+<dt><a href="intro.html">עיבוד שפה טבעית (<bdi dir="ltr">NLP</bdi>)</a></dt><dd>ענף של בינה מלאכותית שמאפשר למחשבים להבין שפה אנושית, לייצר אותה ולעבד אותה.</dd>
+<dt><a href="intro.html">הסתברות מותנית</a></dt><dd>ההסתברות של <bdi dir="ltr">A</bdi> בהינתן שידוע ש-<bdi dir="ltr">B</bdi> קרה.</dd>
+<dt><a href="intro.html">חוק בייס</a></dt><dd>מאפשר להפוך הסתברות מותנית: לחשב את <bdi dir="ltr">P</bdi>(<bdi dir="ltr">A</bdi>|<bdi dir="ltr">B</bdi>) מתוך <bdi dir="ltr">P</bdi>(<bdi dir="ltr">B</bdi>|<bdi dir="ltr">A</bdi>).</dd>
+<dt><a href="intro.html">כלל השרשרת</a></dt><dd>ההסתברות של רצף היא מכפלת ההסתברויות של כל איבר בהינתן כל מה שלפניו.</dd>
+<dt><a href="text.html">קורפוס</a></dt><dd>אוסף גדול של טקסטים שעליו מאמנים ובודקים מודלים.</dd>
+<dt><a href="text.html">טוקניזציה</a></dt><dd>פירוק טקסט ליחידות: מילים, חלקי מילים או סימני פיסוק.</dd>
+<dt><a href="text.html">נרמול</a></dt><dd>הבאת מילים לצורה אחידה, למשל אותיות קטנות או איחוד כתיבים.</dd>
+<dt><a href="text.html"><bdi dir="ltr">Token</bdi></a></dt><dd>מופע של מילה בטקסט. כל הופעה נספרת.</dd>
+<dt><a href="text.html"><bdi dir="ltr">Type</bdi></a></dt><dd>מילה שונה. אוצר המילים הוא קבוצת ה-<bdi dir="ltr">types</bdi>.</dd>
+<dt><a href="text.html">חוק Heaps</a></dt><dd>אוצר המילים ממשיך לגדול עם גודל הקורפוס, אבל לאט יותר ויותר.</dd>
+<dt><a href="bpe.html">חוק Zipf</a></dt><dd>התדירות של מילה הפוכה בקירוב לדירוג שלה ברשימת המילים הנפוצות.</dd>
+<dt><a href="bpe.html"><bdi dir="ltr">BPE</bdi></a></dt><dd>אלגוריתם שמתחיל מתווים בודדים, ובכל צעד ממזג את הזוג הסמוך הכי שכיח ליחידה חדשה.</dd>
+<dt><a href="bpe.html">תת-מילה</a></dt><dd>חלק ממילה שהוא יחידה באוצר המילים של <bdi dir="ltr">BPE</bdi>.</dd>
+<dt><a href="med.html">מרחק עריכה מינימלי</a></dt><dd>המספר המינימלי של פעולות (מחיקה, הכנסה, החלפה) שהופכות מחרוזת אחת לשנייה.</dd>
+<dt><a href="med.html">מרחק לוונשטיין</a></dt><dd>מרחק עריכה שבו כל פעולה עולה 1. בגרסה של הקורס החלפה עולה 2.</dd>
+<dt><a href="med.html">תכנות דינמי</a></dt><dd>מחשבים טבלה שבה כל תא נשען על תאים שכבר חושבו, במקום לנסות את כל האפשרויות.</dd>
+<dt><a href="med.html"><bdi dir="ltr">Backtrace</bdi></a></dt><dd>מעקב לאחור בטבלה, כדי לשחזר אילו פעולות נתנו את המרחק.</dd>
+<dt><a href="ngram.html">מודל שפה</a></dt><dd>התפלגות הסתברות על מילים ועל רצפי מילים.</dd>
+<dt><a href="ngram.html"><bdi dir="ltr">n-gram</bdi></a></dt><dd>רצף של <bdi dir="ltr">n</bdi> מילים סמוכות. <bdi dir="ltr">bigram</bdi> הוא זוג, <bdi dir="ltr">trigram</bdi> שלשה.</dd>
+<dt><a href="ngram.html">הנחת מרקוב</a></dt><dd>ההסתברות של מילה תלויה רק ב-<bdi dir="ltr">n</bdi> − 1 המילים שלפניה, ולא בכל ההיסטוריה.</dd>
+<dt><a href="ngram.html"><bdi dir="ltr">MLE</bdi></a></dt><dd>אומדן הסתברות מספירות: כמה פעמים הרצף הופיע, חלקי כמה פעמים ההתחלה שלו הופיעה.</dd>
+<dt><a href="ngram-eval.html"><bdi dir="ltr">Perplexity</bdi></a></dt><dd>מדד להערכת מודל שפה: ההופכי של הסתברות טקסט הבדיקה, מנורמל לפי מספר המילים. נמוך יותר הוא טוב יותר.</dd>
+<dt><a href="ngram-eval.html"><bdi dir="ltr">Surprisal</bdi></a></dt><dd>כמה מילה מפתיעה: מינוס הלוג של ההסתברות שלה.</dd>
+<dt><a href="ngram-eval.html">החלקה</a></dt><dd>הזזת מעט הסתברות לרצפים שלא נראו, כדי שלא יקבלו הסתברות 0.</dd>
+<dt><a href="ngram-eval.html"><bdi dir="ltr">Add-one</bdi></a></dt><dd>החלקת <bdi dir="ltr">Laplace</bdi>: מוסיפים 1 לכל ספירה, ואת גודל אוצר המילים למכנה.</dd>
+<dt><a href="ngram-eval.html"><bdi dir="ltr"><UNK></bdi></a></dt><dd>תג אחד לכל המילים שלא נמצאות באוצר המילים.</dd>
+</dl></div>
+</section>
+
+<nav class="pager"><a class="prev" href="ngram-eval.html"><span>→ הקודם</span>4.2 · הערכה, החלקה ויצירה</a><a class="next" href="nb.html"><span>הבא ←</span>5 · סיווג ו-Naive Bayes</a></nav>
+</div>
+</main>
+</div>
+<script src="guide.js?v=e424c7d0"></script>
+</body>
+</html>

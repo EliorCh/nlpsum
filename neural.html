@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>מודלי שפה מבוססי רשתות — סיכום עיבוד שפה טבעית</title>
+<title>מודלי שפה מבוססי רשתות נוירונים · עיבוד שפה טבעית</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Suez+One&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -12,13 +12,46 @@
 <link rel="stylesheet" href="guide.css?v=03da4c3f">
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="nlp" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--hyp)}
+.hook{font-size:1.12rem;color:var(--muted);margin:6px 0 14px}
+.box.def{border-inline-start-color:var(--hyp)}
+.box.def h4{color:var(--hyp)} .box.def h4::before{content:"📘 "}
+.box.summary{border-inline-start-color:var(--dat)}
+.box.summary h4{color:var(--dat)} .box.summary h4::before{content:"📌 "}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
 </head>
 <body class="chapter pg-neural">
 <div class="layout">
 <main>
-<header class="chap"><div class="chapmid"><div class="chapnum">פרק 10 מתוך 10</div><div class="chaptitle">מודלי שפה מבוססי רשתות</div></div></header>
+<header class="chap"><div class="chapmid"><div class="chapnum">פרק 10 · מודלי שפה מבוססי רשתות</div><div class="chaptitle">מודלי שפה מבוססי רשתות נוירונים</div></div></header>
 <div class="wrap">
-<div class="box warn"><h4>על הפרק הזה</h4><p>הרצאה 8 (מודלי שפה מבוססי רשתות נוירונים) לא הייתה בחומר שקיבלתי, אבל לפי מה שנאמר בהרצאה 5 היא כן בחומר לבוחן. הפרק בנוי לפי מה שנשאל עליה בשני מבחני העבר (שתי שאלות בכל מבחן) ולפי הרקע מהקורס במבוא ללמידת מכונה. כשיהיו המצגות של הרצאה 8, כדאי להשלים מהן.</p></div>
+<p class="hook">למה <bdi dir="ltr">n-gram</bdi> לא מספיק, ואיך רשת נוירונים מנבאת את המילה הבאה ומכלילה למילים שלא ראתה. בעמוד הזה גם <bdi dir="ltr">softmax</bdi> עם טמפרטורה ו-<span class="gt" tabindex="0" data-tip="פונקציית טעות: −log של ההסתברות שהמודל נתן לתשובה הנכונה."><bdi dir="ltr">cross-entropy</bdi></span>.</p>
+<div class="box def"><h4>הגדרות</h4><dl class="defs">
+<dt>מודל <bdi dir="ltr">feed-forward</bdi></dt><dd>רשת שמקבלת את ה-<span class="gt" tabindex="0" data-tip="וקטור צפוף וקצר (מאות ממדים) שמייצג מילה. מילים דומות מקבלות וקטורים קרובים."><bdi dir="ltr">embeddings</bdi></span> של המילים הקודמות ומחזירה התפלגות על המילה הבאה.</dd>
+<dt><bdi dir="ltr">Softmax</bdi></dt><dd>הופכת וקטור ציונים להסתברויות חיוביות שסכומן 1.</dd>
+<dt>טמפרטורה</dt><dd>מספר שמחלקים בו את הציונים לפני <span class="gt" tabindex="0" data-tip="הופכת וקטור ציונים להתפלגות: e בחזקת כל ציון, חלקי הסכום."><bdi dir="ltr">softmax</bdi></span>. גבוה משטיח את ההתפלגות, נמוך מחדד אותה.</dd>
+<dt><bdi dir="ltr">Cross-entropy</bdi></dt><dd>פונקציית הטעות: מינוס הלוג של ההסתברות שהמודל נתן למילה הנכונה.</dd>
+</dl><p style="margin:12px 0 0"><bdi dir="ltr">softmax</bdi> עם טמפרטורה:</p><span class="fline mathl">pᵢ = e^(zᵢ/θ) / Σⱼ e^(zⱼ/θ)</span><p style="margin:12px 0 0"><bdi dir="ltr">cross-entropy</bdi>:</p><span class="fline mathl">L = −log p_y</span></div>
+<details class="ctx"><summary>📅 מהקורס: הרצאה 8</summary><div class="box warn"><h4>על הפרק הזה</h4><p>הרצאה 8 (מודלי שפה מבוססי רשתות נוירונים) לא הייתה בחומר שקיבלתי, אבל לפי מה שנאמר בהרצאה 5 היא כן בחומר לבוחן. הפרק בנוי לפי מה שנשאל עליה בשני מבחני העבר (שתי שאלות בכל מבחן) ולפי הרקע מהקורס במבוא ללמידת מכונה. כשיהיו המצגות של הרצאה 8, כדאי להשלים מהן.</p></div></details>
+
+
 <section id="limits">
 <h2>למה <bdi dir="ltr">n-gram</bdi> לא מספיק</h2>
 <ul>
@@ -83,7 +116,15 @@
 <li>ראינו באימון <bdi dir="ltr">I ate an apple</bdi> אבל לא <bdi dir="ltr">I ate a pear</bdi>. למה מודל <bdi dir="ltr">FFNN</bdi> עשוי לתת הסתברות סבירה ל-<bdi dir="ltr">pear</bdi> אחרי <bdi dir="ltr">I ate a</bdi>, ומודל <bdi dir="ltr">trigram</bdi> בלי החלקה לא?<details class="ans"><summary>פתרון</summary><p>ל-<bdi dir="ltr">trigram</bdi>, <span class="mblk"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mopen">(</span><span class="mord text"><span class="mord">ate a pear</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span></span> ולכן ההסתברות 0. ב-<bdi dir="ltr">FFNN</bdi> ל-<bdi dir="ltr">pear</bdi> ול-<bdi dir="ltr">apple</bdi> יש <bdi dir="ltr">embeddings</bdi> קרובים (הן מופיעות בהקשרים דומים במקומות אחרים בקורפוס), ולכן החיזוי אחרי הקשר של אכילה נותן לשתיהן הסתברות דומה.</p></details></li>
 </ol>
 </section>
-<nav class="pager"><a class="prev" href="parsing.html"><span>→ הקודם</span>ניתוח תחבירי</a><a class="next" href="exams.html"><span>הבא ←</span>מבחני אמצע קודמים, פתורים</a></nav>
+
+<div class="box summary"><h4>סיכום הפרק</h4><ul>
+<li>מילים דומות מקבלות <span class="gt" tabindex="0" data-tip="וקטור צפוף וקצר (מאות ממדים) שמייצג מילה. מילים דומות מקבלות וקטורים קרובים."><bdi dir="ltr">embeddings</bdi></span> קרובים, ולכן המודל מכליל לרצפים שלא ראה.</li>
+<li><span class="gt" tabindex="0" data-tip="מחלקים את הציונים ב-θ לפני softmax: θ גדול משטיח את ההתפלגות, θ קטן מחדד אותה.">טמפרטורה</span> 1 היא <bdi dir="ltr">softmax</bdi> רגיל. גבוהה יותר נותנת יותר גיוון, ונמוכה מתקרבת ל-<bdi dir="ltr">argmax</bdi>.</li>
+<li>עם התפלגות שווה על 10 מחלקות, ה-<span class="gt" tabindex="0" data-tip="פונקציית טעות: −log של ההסתברות שהמודל נתן לתשובה הנכונה."><bdi dir="ltr">cross-entropy</bdi></span> הוא <bdi dir="ltr">log 10</bdi>.</li>
+<li>ממוצע ה-<bdi dir="ltr">cross-entropy</bdi> על טקסט הוא ממוצע ה-<bdi dir="ltr">surprisal</bdi>, והקשר שלו ל-<span class="gt" tabindex="0" data-tip="מדד למודל שפה: ההסתברות ההפוכה של הטקסט, מנורמלת באורך. נמוך יותר = טוב יותר."><bdi dir="ltr">perplexity</bdi></span> ישיר.</li>
+</ul></div>
+
+<nav class="pager"><a class="prev" href="parsing-more.html"><span>→ הקודם</span>9.3 · הערכה, יישומים ותרגול</a><a class="next" href="sum-models.html"><span>הבא ←</span>📌 סיכום: סיווג, ייצוג ותחביר</a></nav>
 </div>
 </main>
 </div>

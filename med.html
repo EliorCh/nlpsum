@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>מרחק עריכה מינימלי — סיכום עיבוד שפה טבעית</title>
+<title>מרחק עריכה מינימלי · עיבוד שפה טבעית</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Suez+One&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -12,12 +12,45 @@
 <link rel="stylesheet" href="guide.css?v=03da4c3f">
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="nlp" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--hyp)}
+.hook{font-size:1.12rem;color:var(--muted);margin:6px 0 14px}
+.box.def{border-inline-start-color:var(--hyp)}
+.box.def h4{color:var(--hyp)} .box.def h4::before{content:"📘 "}
+.box.summary{border-inline-start-color:var(--dat)}
+.box.summary h4{color:var(--dat)} .box.summary h4::before{content:"📌 "}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
 </head>
 <body class="chapter pg-med">
 <div class="layout">
 <main>
-<header class="chap"><div class="chapmid"><div class="chapnum">פרק 3 מתוך 10</div><div class="chaptitle">מרחק עריכה מינימלי</div></div></header>
+<header class="chap"><div class="chapmid"><div class="chapnum">פרק 3 · מרחק עריכה מינימלי</div><div class="chaptitle">מרחק עריכה מינימלי</div></div></header>
 <div class="wrap">
+<p class="hook">כמה שתי מחרוזות קרובות? בעמוד הזה: ההגדרה, איך מחשבים אותה ב<span class="gt" tabindex="0" data-tip="פתרון בעיה מפתרונות של תת-בעיות קטנות שנשמרים בטבלה, כדי לא לחשב שוב.">תכנות דינמי</span>, איך משחזרים את הפעולות, וקיצור דרך לבוחן.</p>
+<div class="box def"><h4>הגדרות</h4><dl class="defs">
+<dt>מרחק עריכה מינימלי</dt><dd>המספר המינימלי של פעולות (מחיקה, הכנסה, החלפה) שהופכות מחרוזת אחת לשנייה.</dd>
+<dt>מרחק לוונשטיין</dt><dd><span class="gt" tabindex="0" data-tip="המחיר המינימלי של הכנסות, מחיקות והחלפות שהופכות מחרוזת אחת לשנייה.">מרחק עריכה</span> שבו כל פעולה עולה 1. בגרסה של הקורס החלפה עולה 2.</dd>
+<dt>תכנות דינמי</dt><dd>מחשבים טבלה שבה כל תא נשען על תאים שכבר חושבו, במקום לנסות את כל האפשרויות.</dd>
+<dt><bdi dir="ltr">Backtrace</bdi></dt><dd><span class="gt" tabindex="0" data-tip="הליכה מהתא האחרון בטבלה אחורה לפי המצביעים, כדי לשחזר את הפתרון עצמו.">מעקב לאחור</span> בטבלה, כדי לשחזר אילו פעולות נתנו את המרחק.</dd>
+</dl><p style="margin:12px 0 0">המעבר בטבלה:</p><span class="fline mathl">D(i, j) = min( D(i−1, j) + 1,  D(i, j−1) + 1,  D(i−1, j−1) + sub )</span><p style="margin:12px 0 0">קיצור כשהחלפה עולה 2:</p><span class="fline mathl">D = M + N − 2·LCS</span></div>
+
+
 <section id="why">
 <h2>למה צריך מרחק עריכה</h2>
 <p>משתמש הקליד <bdi dir="ltr">graffe</bdi>. איזה תיקון להציע: <bdi dir="ltr">giraffe</bdi>, <bdi dir="ltr">graft</bdi> או <bdi dir="ltr">grail</bdi>? צריך מדד כמותי ל״כמה שתי מחרוזות קרובות״. זה <strong>מרחק העריכה המינימלי</strong> (<bdi dir="ltr">minimum edit distance, <span class="gt" tabindex="0" data-tip="המחיר המינימלי של הכנסות, מחיקות והחלפות שהופכות מחרוזת אחת לשנייה.">MED</span></bdi>).</p>
@@ -98,7 +131,15 @@
 <li>מה סיבוכיות הזמן של חישוב <bdi dir="ltr">MED</bdi> לשתי מחרוזות באורך 20 ו-30, וכמה צעדים יש ב<span class="gt" tabindex="0" data-tip="הליכה מהתא האחרון בטבלה אחורה לפי המצביעים, כדי לשחזר את הפתרון עצמו.">מעקב לאחור</span> לכל היותר?<details class="ans"><summary>פתרון</summary><p>ממלאים <span class="mblk"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">21</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">31</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">651</span></span></span></span></span></span> תאים, כלומר <span class="ltr math"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span></span></span></span></span>, בערך 600 פעולות. במעקב לאחור כל צעד מקטין את <span class="ltr math"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span></span>, את <span class="ltr math"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span></span></span></span></span> או את שניהם, ולכן לכל היותר <span class="mblk"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">20</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">30</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">50</span></span></span></span></span></span> צעדים: <span class="ltr math"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span></span></span></span></span>.</p></details></li>
 </ol>
 </section>
-<nav class="pager"><a class="prev" href="text.html"><span>→ הקודם</span>טקסט, טוקנים וחוקי השפה</a><a class="next" href="ngram.html"><span>הבא ←</span>מודלי שפה <bdi dir="ltr">n-gram</bdi></a></nav>
+
+<div class="box summary"><h4>סיכום הפרק</h4><ul>
+<li>אתחול: השורה והעמודה הראשונות הן רק הכנסות או רק מחיקות.</li>
+<li>כל תא הוא המינימום של שלושה: מלמעלה (מחיקה), משמאל (הכנסה), ומהאלכסון (החלפה, או 0 אם האותיות שוות).</li>
+<li>התשובה בתא הימני התחתון.</li>
+<li>כשהחלפה עולה 2, אף פעם לא כדאי להחליף: המרחק הוא <bdi dir="ltr">M</bdi> + <bdi dir="ltr">N</bdi> − 2·<bdi dir="ltr">LCS</bdi>, כש-<bdi dir="ltr">LCS</bdi> היא <span class="gt" tabindex="0" data-tip="Longest Common Subsequence: תת-הסדרה המשותפת הארוכה ביותר. האותיות צריכות להופיע באותו סדר בשתי המילים, אבל לא בהכרח צמודות.">תת-הסדרה המשותפת הארוכה ביותר</span>.</li>
+</ul></div>
+
+<nav class="pager"><a class="prev" href="bpe.html"><span>→ הקודם</span>2.2 · חוק Zipf ו-BPE</a><a class="next" href="ngram.html"><span>הבא ←</span>4.1 · מודל שפה ו-n-grams</a></nav>
 </div>
 </main>
 </div>

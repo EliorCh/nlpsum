@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>סיווג טקסטים ו-Naive Bayes — סיכום עיבוד שפה טבעית</title>
+<title>סיווג טקסטים ו-Naive Bayes · עיבוד שפה טבעית</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Suez+One&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -12,12 +12,45 @@
 <link rel="stylesheet" href="guide.css?v=03da4c3f">
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="nlp" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--hyp)}
+.hook{font-size:1.12rem;color:var(--muted);margin:6px 0 14px}
+.box.def{border-inline-start-color:var(--hyp)}
+.box.def h4{color:var(--hyp)} .box.def h4::before{content:"📘 "}
+.box.summary{border-inline-start-color:var(--dat)}
+.box.summary h4{color:var(--dat)} .box.summary h4::before{content:"📌 "}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
 </head>
 <body class="chapter pg-nb">
 <div class="layout">
 <main>
-<header class="chap"><div class="chapmid"><div class="chapnum">פרק 5 מתוך 10</div><div class="chaptitle">סיווג טקסטים ו-<bdi dir="ltr">Naive Bayes</bdi></div></div></header>
+<header class="chap"><div class="chapmid"><div class="chapnum">פרק 5 · סיווג טקסטים ו-<bdi dir="ltr">Naive Bayes</bdi></div><div class="chaptitle">סיווג טקסטים ו-<bdi dir="ltr">Naive Bayes</bdi></div></div></header>
 <div class="wrap">
+<p class="hook">מקבלים טקסט ומחזירים תווית מתוך קבוצה סגורה. בעמוד הזה: סיווג מונחה, המסווג <span class="gt" tabindex="0" data-tip="מסווג הסתברותי: בוחר את המחלקה עם P(c)·Π P(w|c), בהנחה שהמילים בלתי תלויות בהינתן המחלקה."><bdi dir="ltr">Naive Bayes</bdi></span> מהגזירה ועד החיזוי, ודוגמה מלאה מהשקפים.</p>
+<div class="box def"><h4>הגדרות</h4><dl class="defs">
+<dt>סיווג מונחה</dt><dd>לומדים פונקציה מטקסט לתווית מתוך דוגמאות שהתווית שלהן ידועה.</dd>
+<dt><bdi dir="ltr">Bag of words</bdi></dt><dd>ייצוג של מסמך רק לפי כמה פעמים כל מילה מופיעה בו, בלי סדר.</dd>
+<dt><bdi dir="ltr">Naive Bayes</bdi></dt><dd>מסווג שבוחר את המחלקה עם ההסתברות הגבוהה ביותר, לפי חוק בייס.</dd>
+<dt>ההנחה הנאיבית</dt><dd>בהינתן המחלקה, המילים בלתי תלויות זו בזו.</dd>
+</dl><p style="margin:12px 0 0">הסיווג:</p><span class="fline mathl">ĉ = argmax_c  P(c) · Π P(wᵢ | c)</span><p style="margin:12px 0 0">עם החלקה:</p><span class="fline mathl">P(w | c) = (count(w, c) + 1) / (count(c) + |V|)</span></div>
+
+
 <section id="tasks">
 <h2>משימות סיווג טקסטים</h2>
 <p>בסיווג טקסט מקבלים טקסט ומחזירים תווית מתוך קבוצה סגורה. דוגמאות מההרצאה:</p>
@@ -148,7 +181,16 @@
 <li>מסווג מבוסס-חוקים לסנטימנט נותן 5 לכל ביקורת עם <bdi dir="ltr">good</bdi>. תנו שתי ביקורות שהוא יטעה בהן ושתי סיבות כלליות לבעיה.<details class="ans"><summary>פתרון</summary><p>״<bdi dir="ltr">not good</bdi>״, ״<bdi dir="ltr">good actors, terrible script</bdi>״. הסיבות מהשקף: קשה לדעת מראש אילו מילים אינפורמטיביות ובאיזו מידה, ומילים בודדות לא תופסות את ההקשר הרחב.</p></details></li>
 </ol>
 </section>
-<nav class="pager"><a class="prev" href="ngram.html"><span>→ הקודם</span>מודלי שפה <bdi dir="ltr">n-gram</bdi></a><a class="next" href="vectors.html"><span>הבא ←</span>ייצוג מסמכים, <bdi dir="ltr">TF-IDF</bdi> והערכה</a></nav>
+
+<div class="box summary"><h4>סיכום הפרק</h4><ul>
+<li>מסווג מבוסס-חוקים לא מספיק: קשה לכתוב חוקים לכל מקרה.</li>
+<li>ההסתברויות נאמדות מספירות באימון.</li>
+<li>מילה שלא נראתה עם מחלקה מאפסת את המכפלה, ולכן מחליקים (<bdi dir="ltr">add-one</bdi>).</li>
+<li>מילה שלא נמצאת ב<span class="gt" tabindex="0" data-tip="קבוצת המילים השונות (types), מסומנת V. גודלה |V|.">אוצר המילים</span> בכלל מושמטת.</li>
+<li>ההנחה הנאיבית לא נכונה, ובכל זאת המסווג עובד טוב בפועל.</li>
+</ul></div>
+
+<nav class="pager"><a class="prev" href="sum-text.html"><span>→ הקודם</span>📌 סיכום: טקסט ומודלי שפה</a><a class="next" href="vectors.html"><span>הבא ←</span>6.1 · term-document ו-TF-IDF</a></nav>
 </div>
 </main>
 </div>
