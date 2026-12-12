@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Suez+One&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="katex/katex.min.css">
 <style>.katex{direction: ltr !important}</style>
-<link rel="stylesheet" href="guide.css?v=03da4c3f">
+<link rel="stylesheet" href="guide.css?v=2c4f2b25">
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="nlp" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--hyp)}
@@ -57,7 +57,9 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><a href="parsing.html">9.1 · תחביר ו-<bdi dir="ltr">CFG</bdi></a></td><td>מרכיבים בונים עץ. <bdi dir="ltr">CFG</bdi> בצורת <bdi dir="ltr">CNF</bdi>: כל חוק לשניים או למילה אחת.</td></tr>
 <tr><td><a href="cky.html">9.2 · <bdi dir="ltr">CKY</bdi> ו-<bdi dir="ltr">PCFG</bdi></a></td><td><bdi dir="ltr">CKY</bdi> על <bdi dir="ltr">CNF</bdi>, מלמטה למעלה. <bdi dir="ltr">PCFG</bdi> בוחר עץ לפי מכפלת הסתברויות החוקים.</td></tr>
 <tr><td><a href="parsing-more.html">9.3 · הערכה, יישומים ותרגול</a></td><td>מודדים <bdi dir="ltr">precision</bdi> ו-<bdi dir="ltr">recall</bdi> על מרכיבים.</td></tr>
-<tr><td><a href="neural.html">10 · מודלי שפה מבוססי רשתות</a></td><td>רשת מכלילה דרך <bdi dir="ltr">embeddings</bdi>. טמפרטורה שולטת בגיוון, ו-<bdi dir="ltr">cross-entropy</bdi> הוא −<bdi dir="ltr">log p</bdi>.</td></tr>
+<tr><td><a href="nn.html">10.1 · נוירון, אקטיבציה ואימון</a></td><td>נוירון: <bdi dir="ltr">σ(w·x+b)</bdi>. <bdi dir="ltr">sigmoid</bdi> לפלט בינארי, <bdi dir="ltr">softmax</bdi> לרב-מחלקתי, <bdi dir="ltr">cross-entropy</bdi> הוא −<bdi dir="ltr">log p</bdi>, ומאמנים בירידה בגרדיאנט.</td></tr>
+<tr><td><a href="neural.html">10.2 · מודל שפה <bdi dir="ltr">feed-forward</bdi></a></td><td>רשת מכלילה דרך <bdi dir="ltr">embeddings</bdi>. מטריצה משותפת <bdi dir="ltr">E</bdi> מקצרת את הקלט ל-<bdi dir="ltr">k·d</bdi>. החלון עדיין קבוע.</td></tr>
+<tr><td><a href="gen.html">10.3 · דגימה, <bdi dir="ltr">top-k/top-p</bdi> ו-<bdi dir="ltr">LLM</bdi></a></td><td>טמפרטורה שולטת בגיוון. <bdi dir="ltr">top-k</bdi> שומר <bdi dir="ltr">k</bdi> מילים, <bdi dir="ltr">top-p</bdi> שומר עד מסה <bdi dir="ltr">p</bdi>, ומנרמלים מחדש.</td></tr>
 </table></div>
 <h2 id="rules">מה חייבים לזכור</h2>
 <div class="box summary"><h4>הכללים של היחידה</h4><ul>
@@ -110,13 +112,18 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt><a href="cky.html"><bdi dir="ltr">PCFG</bdi></a></dt><dd><bdi dir="ltr">CFG</bdi> שבו לכל חוק יש הסתברות, וההסתברויות של כל משתנה מסתכמות ל-1.</dd>
 <dt><a href="parsing-more.html">הערכת ניתוח</a></dt><dd>השוואת המרכיבים בעץ שהמודל בנה למרכיבים בעץ הנכון, עם <bdi dir="ltr">precision</bdi> ו-<bdi dir="ltr">recall</bdi>.</dd>
 <dt><a href="neural.html">מודל feed-forward</a></dt><dd>רשת שמקבלת את ה-<bdi dir="ltr">embeddings</bdi> של המילים הקודמות ומחזירה התפלגות על המילה הבאה.</dd>
-<dt><a href="neural.html"><bdi dir="ltr">Softmax</bdi></a></dt><dd>הופכת וקטור ציונים להסתברויות חיוביות שסכומן 1.</dd>
-<dt><a href="neural.html">טמפרטורה</a></dt><dd>מספר שמחלקים בו את הציונים לפני <bdi dir="ltr">softmax</bdi>. גבוה משטיח את ההתפלגות, נמוך מחדד אותה.</dd>
-<dt><a href="neural.html"><bdi dir="ltr">Cross-entropy</bdi></a></dt><dd>פונקציית הטעות: מינוס הלוג של ההסתברות שהמודל נתן למילה הנכונה.</dd>
+<dt><a href="nn.html"><bdi dir="ltr">Softmax</bdi></a></dt><dd>הופכת וקטור ציונים להסתברויות חיוביות שסכומן 1.</dd>
+<dt><a href="gen.html">טמפרטורה</a></dt><dd>מספר שמחלקים בו את הציונים לפני <bdi dir="ltr">softmax</bdi>. גבוה משטיח את ההתפלגות, נמוך מחדד אותה.</dd>
+<dt><a href="nn.html"><bdi dir="ltr">Cross-entropy</bdi></a></dt><dd>פונקציית הטעות: מינוס הלוג של ההסתברות שהמודל נתן למילה הנכונה.</dd>
+<dt><a href="nn.html">פונקציית אקטיבציה</a></dt><dd>פונקציה לא-לינארית על הסכום המשוקלל: <bdi dir="ltr">sigmoid</bdi> בטווח (0,1), <bdi dir="ltr">tanh</bdi> בטווח (−1,1), <bdi dir="ltr">ReLU = max(0,x)</bdi>.</dd>
+<dt><a href="nn.html">ירידה בגרדיאנט</a></dt><dd>צעד נגד הנגזרת של ה-<bdi dir="ltr">loss</bdi>: <bdi dir="ltr">x ← x − α·∇f(x)</bdi>. <bdi dir="ltr">α</bdi> קטן מדי איטי, גדול מדי קופץ.</dd>
+<dt><a href="neural.html">מטריצת <bdi dir="ltr">embedding</bdi> משותפת</a></dt><dd>מטריצה <bdi dir="ltr">E</bdi> בגודל <bdi dir="ltr">|V|×d</bdi>, אחת לכל המקומות בחלון. מכפלת <bdi dir="ltr">one-hot</bdi> בה שולפת שורה.</dd>
+<dt><a href="gen.html"><bdi dir="ltr">top-k / top-p</bdi></a></dt><dd>דגימה רק מ-<bdi dir="ltr">k</bdi> המילים הסבירות, או מהמילים עד מסה מצטברת <bdi dir="ltr">p</bdi>, עם נרמול מחדש.</dd>
+<dt><a href="gen.html"><bdi dir="ltr">LLM</bdi></a></dt><dd><bdi dir="ltr">pre-training</bdi> על חיזוי הטוקן הבא, ואחריו <bdi dir="ltr">SFT</bdi> ו-<bdi dir="ltr">alignment</bdi>. <bdi dir="ltr">Agent = LLM + Harness</bdi>.</dd>
 </dl></div>
 </section>
 
-<nav class="pager"><a class="prev" href="neural.html"><span>→ הקודם</span>10 · מודלי שפה מבוססי רשתות</a><a class="next" href="summary.html"><span>הבא ←</span>📚 סיכום כללי: נוסחאות ומילון</a></nav>
+<nav class="pager"><a class="prev" href="gen.html"><span>→ הקודם</span>10.3 · דגימה, top-k/top-p ו-LLM</a><a class="next" href="summary.html"><span>הבא ←</span>📚 סיכום כללי: נוסחאות ומילון</a></nav>
 </div>
 </main>
 </div>

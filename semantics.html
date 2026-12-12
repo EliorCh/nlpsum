@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Suez+One&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="katex/katex.min.css">
 <style>.katex{direction: ltr !important}</style>
-<link rel="stylesheet" href="guide.css?v=03da4c3f">
+<link rel="stylesheet" href="guide.css?v=2c4f2b25">
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="nlp" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--hyp)}
@@ -57,7 +57,8 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="tbl"><table><tr><th>קשר</th><th>מה זה</th><th>דוגמאות</th></tr>
 <tr><td><strong>נרדפות</strong> (<bdi dir="ltr">synonyms</bdi>)</td><td>אותה משמעות (או כמעט) בחלק מההקשרים</td><td><bdi dir="ltr">couch–sofa, automobile–car, vomit–throw up, big–large</bdi></td></tr>
 <tr><td><strong>דמיון</strong> (<bdi dir="ltr">similarity</bdi>)</td><td>לא נרדפות, אבל חולקות רכיב משמעות</td><td><bdi dir="ltr">cow–horse–dog, car–bicycle, coffee–tea</bdi></td></tr>
-<tr><td><strong>קרבה</strong> (<bdi dir="ltr">relatedness</bdi>)</td><td>קשורות בכל דרך שהיא, למשל דרך <span class="gt" tabindex="0" data-tip="קבוצת מילים שמכסות תחום משמעות אחד, למשל בית חולים: מנתח, אזמל, רופא, אחות.">שדה סמנטי</span></td><td>בית חולים: <bdi dir="ltr">surgeon, scalpel, doctor, nurse</bdi><br>מסעדה: <bdi dir="ltr">waiter, menu, plate, food, chef</bdi></td></tr></table></div>
+<tr><td><strong>קרבה</strong> (<bdi dir="ltr">relatedness</bdi>)</td><td>קשורות בכל דרך שהיא, למשל דרך <span class="gt" tabindex="0" data-tip="קבוצת מילים שמכסות תחום משמעות אחד, למשל בית חולים: מנתח, אזמל, רופא, אחות.">שדה סמנטי</span></td><td>בית חולים: <bdi dir="ltr">surgeon, scalpel, doctor, nurse</bdi><br>מסעדה: <bdi dir="ltr">waiter, menu, plate, food, chef</bdi></td></tr>
+<tr><td><strong>היפונימיה</strong> (<bdi dir="ltr">hyponymy</bdi>)</td><td>יחס הכלה בקטגוריה: מילה אחת היא סוג של השנייה</td><td><bdi dir="ltr">lion, tiger</bdi> הן סוגים של <bdi dir="ltr">animal</bdi></td></tr></table></div>
 <p>דמיון אפשר למדוד בשיפוט אנושי. במאגר <bdi dir="ltr">SimLex-999</bdi> (<bdi dir="ltr">Hill et al., 2015</bdi>) אנשים דירגו זוגות מ-0 עד 10:</p>
 <div class="tbl"><table class="mtx"><tr><th>word1</th><th>word2</th><th>similarity</th></tr><tr><td>vanish</td><td>disappear</td><td>9.80</td></tr><tr><td>behave</td><td>obey</td><td>7.30</td></tr><tr><td>belief</td><td>impression</td><td>5.95</td></tr><tr><td>muscle</td><td>bone</td><td>3.65</td></tr><tr><td>modest</td><td>flexible</td><td>0.98</td></tr><tr><td>hole</td><td>agreement</td><td>0.30</td></tr></table></div>
 <p>שימו לב: <bdi dir="ltr">muscle–bone</bdi> <b>קשורות</b> מאוד (שתיהן בגוף), אבל לא <b>דומות</b>. ההבדל בין דמיון לקרבה יחזור בהמשך.</p>

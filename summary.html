@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Suez+One&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="katex/katex.min.css">
 <style>.katex{direction: ltr !important}</style>
-<link rel="stylesheet" href="guide.css?v=03da4c3f">
+<link rel="stylesheet" href="guide.css?v=2c4f2b25">
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="nlp" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--hyp)}
@@ -62,7 +62,9 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <h3>6.2 · הקטנת ממד והערכת מסווג</h3><p style="margin:8px 0 0"><bdi dir="ltr">F1</bdi>:</p><span class="fline mathl">F1 = 2 · P · R / (P + R)</span>
 <h3>7.2 · <bdi dir="ltr">HMM</bdi> ו-<bdi dir="ltr">Viterbi</bdi></h3><p style="margin:8px 0 0">המטרה:</p><span class="fline mathl">t̂ = argmax_t  Π P(wᵢ | tᵢ) · P(tᵢ | tᵢ₋₁)</span>
 <h3>8.2 · שכנים, אנלוגיות והטיות</h3><p style="margin:8px 0 0">אנלוגיה:</p><span class="fline mathl">king − man + woman ≈ queen</span>
-<h3>10 · מודלי שפה מבוססי רשתות</h3><p style="margin:8px 0 0"><bdi dir="ltr">softmax</bdi> עם טמפרטורה:</p><span class="fline mathl">pᵢ = e^(zᵢ/θ) / Σⱼ e^(zⱼ/θ)</span><p style="margin:8px 0 0"><bdi dir="ltr">cross-entropy</bdi>:</p><span class="fline mathl">L = −log p_y</span></div>
+<h3>10.1 · נוירון, אקטיבציה ואימון</h3><p style="margin:8px 0 0">נוירון:</p><span class="fline mathl">y = σ(w·x + b)</span><p style="margin:8px 0 0">צעד אימון:</p><span class="fline mathl">x ← x − α·∇f(x)</span><p style="margin:8px 0 0"><bdi dir="ltr">cross-entropy</bdi>:</p><span class="fline mathl">J = −Σ_c y_c log p_c = −log p_correct</span>
+<h3>10.2 · מודל שפה <bdi dir="ltr">feed-forward</bdi></h3><p style="margin:8px 0 0">אורך הקלט עם מטריצה משותפת <bdi dir="ltr">E</bdi>:</p><span class="fline mathl">k·d במקום k·|V|</span>
+<h3>10.3 · דגימה ו-<bdi dir="ltr">LLM</bdi></h3><p style="margin:8px 0 0"><bdi dir="ltr">softmax</bdi> עם טמפרטורה:</p><span class="fline mathl">pᵢ = e^(zᵢ/θ) / Σⱼ e^(zⱼ/θ)</span>
 <h2 id="glossary">📚 מילון מונחים</h2>
 <div class="box def"><h4>69 מונחים, לפי סדר האלף-בית</h4><dl class="defs">
 <dt><a href="ngram-eval.html"><bdi dir="ltr">&lt;UNK&gt;</bdi></a></dt><dd>תג אחד לכל המילים שלא נמצאות ב<span class="gt" tabindex="0" data-tip="קבוצת המילים השונות (types), מסומנת V. גודלה |V|.">אוצר המילים</span>.</dd>
@@ -83,7 +85,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt><a href="bpe.html">חוק Zipf</a></dt><dd>התדירות של מילה הפוכה בקירוב לדירוג שלה ברשימת המילים הנפוצות.</dd>
 <dt><a href="intro.html">חוק בייס</a></dt><dd>מאפשר להפוך הסתברות מותנית: לחשב את <bdi dir="ltr">P</bdi>(<bdi dir="ltr">A</bdi>|<bdi dir="ltr">B</bdi>) מתוך <bdi dir="ltr">P</bdi>(<bdi dir="ltr">B</bdi>|<bdi dir="ltr">A</bdi>).</dd>
 <dt><a href="text.html">טוקניזציה</a></dt><dd>פירוק טקסט ליחידות: מילים, חלקי מילים או סימני פיסוק.</dd>
-<dt><a href="neural.html">טמפרטורה</a></dt><dd>מספר שמחלקים בו את הציונים לפני <span class="gt" tabindex="0" data-tip="הופכת וקטור ציונים להתפלגות: e בחזקת כל ציון, חלקי הסכום."><bdi dir="ltr">softmax</bdi></span>. גבוה משטיח את ההתפלגות, נמוך מחדד אותה.</dd>
+<dt><a href="gen.html">טמפרטורה</a></dt><dd>מספר שמחלקים בו את הציונים לפני <span class="gt" tabindex="0" data-tip="הופכת וקטור ציונים להתפלגות: e בחזקת כל ציון, חלקי הסכום."><bdi dir="ltr">softmax</bdi></span>. גבוה משטיח את ההתפלגות, נמוך מחדד אותה.</dd>
 <dt><a href="intro.html">כלל השרשרת</a></dt><dd>ההסתברות של רצף היא מכפלת ההסתברויות של כל איבר בהינתן כל מה שלפניו.</dd>
 <dt><a href="neural.html">מודל feed-forward</a></dt><dd>רשת שמקבלת את ה-<span class="gt" tabindex="0" data-tip="וקטור צפוף וקצר (מאות ממדים) שמייצג מילה. מילים דומות מקבלות וקטורים קרובים."><bdi dir="ltr">embeddings</bdi></span> של המילים הקודמות ומחזירה התפלגות על המילה הבאה.</dd>
 <dt><a href="ngram.html">מודל שפה</a></dt><dd>התפלגות הסתברות על מילים ועל רצפי מילים.</dd>
@@ -113,7 +115,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt><a href="parsing.html"><bdi dir="ltr">CFG</bdi></a></dt><dd><span class="gt" tabindex="0" data-tip="קבוצת חוקי גזירה A → α שמגדירה אילו משפטים דקדוקיים ואיך בנוי העץ שלהם.">דקדוק חסר-הקשר</span>: משתנים, טרמינלים, חוקי גזירה ומשתנה התחלה.</dd>
 <dt><a href="cky.html"><bdi dir="ltr">CKY</bdi></a></dt><dd><span class="gt" tabindex="0" data-tip="פתרון בעיה מפתרונות של תת-בעיות קטנות שנשמרים בטבלה, כדי לא לחשב שוב.">תכנות דינמי</span> שממלא טבלה של תתי-מחרוזות, וכותב בכל תא את המשתנים שגוזרים אותה.</dd>
 <dt><a href="parsing.html"><bdi dir="ltr">CNF</bdi></a></dt><dd>צורה נורמלית של חומסקי: כל חוק הוא משתנה לשני משתנים, או משתנה לטרמינל אחד.</dd>
-<dt><a href="neural.html"><bdi dir="ltr">Cross-entropy</bdi></a></dt><dd>פונקציית הטעות: מינוס הלוג של ההסתברות שהמודל נתן למילה הנכונה.</dd>
+<dt><a href="nn.html"><bdi dir="ltr">Cross-entropy</bdi></a></dt><dd>פונקציית הטעות: מינוס הלוג של ההסתברות שהמודל נתן למילה הנכונה.</dd>
 <dt><a href="vectors.html"><bdi dir="ltr">DF</bdi></a></dt><dd>בכמה מסמכים המילה מופיעה, לא כמה פעמים.</dd>
 <dt><a href="semantics.html"><bdi dir="ltr">Embedding</bdi></a></dt><dd>וקטור צפוף וקצר שמייצג מילה.</dd>
 <dt><a href="dimred.html"><bdi dir="ltr">F1</bdi></a></dt><dd>הממוצע ההרמוני של <span class="gt" tabindex="0" data-tip="מכל מה שהמסווג סימן כמחלקה, כמה באמת שייך אליה. התא באלכסון חלקי סכום העמודה."><bdi dir="ltr">precision</bdi></span> ו-<bdi dir="ltr">recall</bdi>.</dd>
@@ -127,7 +129,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt><a href="ngram-eval.html"><bdi dir="ltr">Perplexity</bdi></a></dt><dd>מדד להערכת <span class="gt" tabindex="0" data-tip="התפלגות הסתברות על רצפי מילים: כמה סביר רצף, ומה המילה הבאה.">מודל שפה</span>: ההופכי של הסתברות טקסט הבדיקה, מנורמל לפי מספר המילים. נמוך יותר הוא טוב יותר.</dd>
 <dt><a href="dimred.html"><bdi dir="ltr">Precision</bdi></a></dt><dd>מתוך מה שהמסווג סימן כחיובי, כמה באמת חיובי.</dd>
 <dt><a href="dimred.html"><bdi dir="ltr">Recall</bdi></a></dt><dd>מתוך כל החיוביים האמיתיים, כמה המסווג מצא.</dd>
-<dt><a href="neural.html"><bdi dir="ltr">Softmax</bdi></a></dt><dd>הופכת וקטור ציונים להסתברויות חיוביות שסכומן 1.</dd>
+<dt><a href="nn.html"><bdi dir="ltr">Softmax</bdi></a></dt><dd>הופכת וקטור ציונים להסתברויות חיוביות שסכומן 1.</dd>
 <dt><a href="ngram-eval.html"><bdi dir="ltr">Surprisal</bdi></a></dt><dd>כמה מילה מפתיעה: מינוס הלוג של ההסתברות שלה.</dd>
 <dt><a href="vectors.html"><bdi dir="ltr">TF</bdi></a></dt><dd>תדירות המילה במסמך. בגרסת הלוג: <bdi dir="ltr">log₁₀</bdi> של הספירה ועוד 1.</dd>
 <dt><a href="text.html"><bdi dir="ltr">Token</bdi></a></dt><dd>מופע של מילה בטקסט. כל הופעה נספרת.</dd>

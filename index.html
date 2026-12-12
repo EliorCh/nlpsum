@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Suez+One&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="katex/katex.min.css">
 <style>.katex{direction: ltr !important}</style>
-<link rel="stylesheet" href="guide.css?v=03da4c3f">
+<link rel="stylesheet" href="guide.css?v=2c4f2b25">
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="nlp" data-fam="db" data-footer="body" data-hero="section.hero" data-home-hide=".ixgrid"></script><!-- /mta-theme -->
 </head>
@@ -31,7 +31,7 @@
 <a class="ixcard" href="pos.html"><b>7 · תיוג חלקי דיבר ו-<bdi dir="ltr">HMM</bdi></b><span class="card-desc">תגיות <bdi dir="ltr">UD</bdi>, עמימות, שרשראות מרקוב, <bdi dir="ltr">HMM</bdi>, מטריצות מעבר ופליטה, אלגוריתם <bdi dir="ltr">Viterbi</bdi> ו-<bdi dir="ltr">NER</bdi>.</span></a>
 <a class="ixcard" href="semantics.html"><b>8 · סמנטיקה וקטורית ו-<bdi dir="ltr">word2vec</bdi></b><span class="card-desc">דמיון וקרבה, ההשערה הדיסטריבוציונית, מטריצת <bdi dir="ltr">co-occurrence, softmax, skip-gram</bdi>, אנלוגיות והטיות.</span></a>
 <a class="ixcard" href="parsing.html"><b>9 · ניתוח תחבירי</b><span class="card-desc">מרכיבים, דקדוק חסר-הקשר, <bdi dir="ltr">CNF</bdi>, אלגוריתם <bdi dir="ltr">CKY</bdi>, עמימות תחבירית, <bdi dir="ltr">PCFG</bdi> והערכה בסוגריים.</span></a>
-<a class="ixcard" href="neural.html"><b>10 · מודלי שפה מבוססי רשתות</b><span class="card-desc"><bdi dir="ltr">softmax</bdi> עם טמפרטורה, <bdi dir="ltr">cross-entropy</bdi>, ולמה מודל נוירוני מכליל טוב יותר מ-<bdi dir="ltr">n-gram</bdi>.</span></a>
+<a class="ixcard" href="nn.html"><b>10 · מודלי שפה מבוססי רשתות</b><span class="card-desc">נוירון, אקטיבציה וירידה בגרדיאנט, מודל שפה <bdi dir="ltr">feed-forward</bdi> עם <bdi dir="ltr">embeddings</bdi>, טמפרטורה, <bdi dir="ltr">top-k/top-p</bdi> ו-<bdi dir="ltr">LLM</bdi>.</span></a>
 <a class="ixcard" href="exams.html"><b>מבחני אמצע קודמים, פתורים</b><span class="card-desc">תשפ״ה ותשפ״ו, כל שאלה עם פתרון מלא, חישוב מלא והסבר למה כל טענה נכונה או לא.</span></a>
 <a class="ixcard" href="formulas.html"><b>דף נוסחאות לבוחן</b><span class="card-desc">כל הנוסחאות בעמוד אחד להדפסה, כמו עמוד העזר שמותר להביא לבוחן.</span></a>
 </div>
@@ -40,7 +40,7 @@
 <p>בפתרונות שלב אחרי שלב יש לוח קבוע (טבלה או תרשים) וטקסט שמסביר מה קרה בשלב הנוכחי. לוחצים ״השלב הבא״, והתא שנוסף מסומן בכתום. התאים שמהם הוא חושב מסומנים בכחול.</p>
 <div class="box warn"><h4>בוחן האמצע: 13.12, יום ראשון</h4>
 <ul><li><strong>מתי ואיך:</strong> בוחן של שעה אחת, אחרי השעה הראשונה של ההרצאה. אין מועד ב׳. משקלו <bdi dir="ltr">20%</bdi> מהציון.</li>
-<li><strong>החומר:</strong> לפי מה שנאמר בהרצאה 5, כל החומר עד ההרצאה של יום הבוחן, לא כולל אותה. כלומר הרצאות 1–8. הרצאה 8 (מודלי שפה מבוססי רשתות נוירונים) לא נכללה בחומר שקיבלתי, ולכן <a href="neural.html">פרק 10</a> בנוי לפי מה שנשאל עליה במבחני העבר.</li>
+<li><strong>החומר:</strong> לפי מה שנאמר בהרצאה 5, כל החומר עד ההרצאה של יום הבוחן, לא כולל אותה. כלומר הרצאות 1–8. <a href="nn.html">פרק 10</a> (מודלי שפה מבוססי רשתות נוירונים, הרצאה 8) בנוי לפי סיכום של ההרצאה ולפי מה שנשאל עליה במבחני העבר.</li>
 <li><strong>חומר עזר:</strong> עמוד אחד של נוסחאות וסיכומים ומחשבון. <a href="formulas.html">דף הנוסחאות</a> כאן בנוי בדיוק לזה.</li>
 <li><strong>מבנה:</strong> בשני מבחני העבר היו 10 שאלות קצרות: נכון/לא נכון, ״סמנו את כל התשובות הנכונות״, חישובים קצרים (מרחק עריכה, הסתברות <bdi dir="ltr">bigram</bdi>, מדדי סיווג) ושאלות הסבר של משפט או שניים. ב<a href="../nlpque/">אתר התרגול</a> יש את כל השאלות האלה ועוד שאלות באותו סגנון עם מספרים אחרים.</li></ul></div>
 <div class="box rule"><h4>על הקורס (מהמצגת הראשונה)</h4>

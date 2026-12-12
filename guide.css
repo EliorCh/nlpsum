@@ -543,3 +543,21 @@ details.learn ul{margin:6px 0}
 .exq details.ans{margin-top:8px}
 .corpus{direction:ltr;text-align:left!important;background:var(--grid);border-radius:8px;padding:10px 14px}
 .align{display:grid!important;width:fit-content;margin:8px auto!important}
+/* formula sheet: keep the shared theme's display-math box off the sheet */
+html[data-fam] .fsheet .fx.math,html[data-fam] .fsheet .katex-display{background:none!important;box-shadow:none!important;padding:2px 0!important;margin:0!important}
+html[data-fam] .fsheet .fx.math .katex-display{padding:0!important}
+@media print{html[data-fam] .fsheet .fx.math,html[data-fam] .fsheet .katex-display{padding:0!important;margin:.05em 0!important}}
+/* the shared theme boxes display math; inside our own boxed .mblk that doubles the box */
+html[data-fam] .mblk .katex-display{background:none!important;padding:0!important;margin:0!important;box-shadow:none!important}
+/* formula sheet: one-line explanation under each formula (two-sided sheet) */
+.fsheet .fe{font-size:.8rem;color:var(--ink,#333);opacity:.85;line-height:1.45;text-align:right;margin:2px 0 4px}
+@media print{
+  .fsheet{font-size:8.6pt}
+  .fsheet .fe{font-size:7.8pt;line-height:1.3;margin:0 0 2px;opacity:1;color:#333}
+  .fsheet .fx.math{font-size:8.6pt!important}
+  .fsheet .fl{font-size:8pt}
+  .fsheet h4{font-size:9.6pt}
+  .fsheet .fs{break-inside:avoid;page-break-inside:avoid;display:block}
+  .fsheet h4{break-after:avoid}
+  .fsheet .fi{break-inside:avoid}
+}
