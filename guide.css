@@ -561,3 +561,11 @@ html[data-fam] .mblk .katex-display{background:none!important;padding:0!importan
   .fsheet h4{break-after:avoid}
   .fsheet .fi{break-inside:avoid}
 }
+/* math inside parentheses stays in the sentence; wide math scrolls inside its own box */
+html[data-fam] .mblk.inl,html[data-fam] .mblk.inl .katex-display,html[data-fam] .mblk.inl .katex-display>.katex{display:inline!important;background:none!important;padding:0!important;margin:0!important;text-align:start}
+.fx,.mblk,.katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.ans,.ans>*,ol.qa>li,.kbox-b>*,.tool>*{min-width:0}
+.tool input{max-width:100%}
+.ltr.math{overflow-wrap:anywhere}
+@media(max-width:640px){.ltr.math{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:bottom}.tool label{min-width:0;max-width:100%}}
+.medtool{overflow-x:auto}.medout,.stp-grid>*{min-width:0;max-width:100%}

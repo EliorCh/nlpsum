@@ -42,8 +42,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <main>
 <header class="chap"><div class="chapmid"><div class="chapnum">סיכום יחידה · פרקים <bdi dir="ltr">1–4</bdi></div><div class="chaptitle">מה היה לנו: טקסט ומודלי שפה</div></div></header>
 <div class="wrap">
-<p class="hook">הסתברות, טקסט, <span class="gt" tabindex="0" data-tip="המחיר המינימלי של הכנסות, מחיקות והחלפות שהופכות מחרוזת אחת לשנייה.">מרחק עריכה</span> ומודלי <bdi dir="ltr">n-gram</bdi> בעמוד אחד: שורה תחתונה לכל חלק, כללים, ומילון.</p>
-
+<p class="hook">הסתברות, טקסט, <span class="gt" data-tip="המחיר המינימלי של הכנסות, מחיקות והחלפות שהופכות מחרוזת אחת לשנייה." tabindex="0">מרחק עריכה</span> ומודלי <bdi dir="ltr">n-gram</bdi> בעמוד אחד: שורה תחתונה לכל חלק, כללים, ומילון.</p>
 <section id="unit">
 <h2 id="map">🗺️ מפת היחידה</h2>
 <div class="tbl"><table class="unit"><tr><th>פרק</th><th>השורה התחתונה</th></tr>
@@ -55,13 +54,13 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><a href="ngram-eval.html">4.2 · הערכה, החלקה ויצירה</a></td><td><bdi dir="ltr">perplexity</bdi> נמוך יותר הוא טוב יותר. החלקה מונעת הסתברות 0.</td></tr>
 </table></div>
 <h2 id="rules">מה חייבים לזכור</h2>
-<div class="box summary"><h4>הכללים של היחידה</h4><ul>
-<li><span class="gt" tabindex="0" data-tip="מופע של מילה בטקסט הרץ. כל מופע נספר."><bdi dir="ltr">token</bdi></span> הוא מופע, <bdi dir="ltr">type</bdi> הוא מילה שונה.</li>
-<li><span class="gt" tabindex="0" data-tip="טוקניזציה שמתחילה מתווים וממזגת שוב ושוב את הזוג הסמוך הנפוץ ביותר. גודל אוצר המילים: N+K."><bdi dir="ltr">BPE</bdi></span> ממזג את הזוג הסמוך השכיח ביותר.</li>
-<li><span class="gt" tabindex="0" data-tip="המחיר המינימלי של הכנסות, מחיקות והחלפות שהופכות מחרוזת אחת לשנייה.">מרחק עריכה</span>: מינימום של מחיקה, הכנסה והחלפה. בקורס החלפה עולה 2.</li>
-<li><span class="gt" tabindex="0" data-tip="זוג מילים צמודות. מודל bigram: כל מילה תלויה רק במילה שלפניה."><bdi dir="ltr">bigram</bdi></span> נאמד מספירות, ובלי החלקה רצף שלא נראה מאפס את המשפט.</li>
-<li><span class="gt" tabindex="0" data-tip="מדד למודל שפה: ההסתברות ההפוכה של הטקסט, מנורמלת באורך. נמוך יותר = טוב יותר."><bdi dir="ltr">perplexity</bdi></span> נמוך יותר הוא מודל טוב יותר.</li>
-</ul></div>
+<div class="kbox summary"><div class="kbox-h"><span>הכללים של היחידה</span></div><div class="kbox-b"><ul>
+<li><span class="gt" data-tip="מופע של מילה בטקסט הרץ. כל מופע נספר." tabindex="0"><bdi dir="ltr">token</bdi></span> הוא מופע, <bdi dir="ltr">type</bdi> הוא מילה שונה.</li>
+<li><span class="gt" data-tip="טוקניזציה שמתחילה מתווים וממזגת שוב ושוב את הזוג הסמוך הנפוץ ביותר. גודל אוצר המילים: N+K." tabindex="0"><bdi dir="ltr">BPE</bdi></span> ממזג את הזוג הסמוך השכיח ביותר.</li>
+<li><span class="gt" data-tip="המחיר המינימלי של הכנסות, מחיקות והחלפות שהופכות מחרוזת אחת לשנייה." tabindex="0">מרחק עריכה</span>: מינימום של מחיקה, הכנסה והחלפה. בקורס החלפה עולה 2.</li>
+<li><span class="gt" data-tip="זוג מילים צמודות. מודל bigram: כל מילה תלויה רק במילה שלפניה." tabindex="0"><bdi dir="ltr">bigram</bdi></span> נאמד מספירות, ובלי החלקה רצף שלא נראה מאפס את המשפט.</li>
+<li><span class="gt" data-tip="מדד למודל שפה: ההסתברות ההפוכה של הטקסט, מנורמלת באורך. נמוך יותר = טוב יותר." tabindex="0"><bdi dir="ltr">perplexity</bdi></span> נמוך יותר הוא מודל טוב יותר.</li>
+</ul></div></div>
 <h2 id="gloss">📚 מילון המושגים של היחידה</h2>
 <div class="box def"><h4>כל ההגדרות, לפי סדר הפרקים</h4><dl class="defs">
 <dt><a href="intro.html">עיבוד שפה טבעית (<bdi dir="ltr">NLP</bdi>)</a></dt><dd>ענף של בינה מלאכותית שמאפשר למחשבים להבין שפה אנושית, לייצר אותה ולעבד אותה.</dd>
@@ -92,7 +91,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt><a href="ngram-eval.html"><bdi dir="ltr">&lt;UNK&gt;</bdi></a></dt><dd>תג אחד לכל המילים שלא נמצאות באוצר המילים.</dd>
 </dl></div>
 </section>
-
 <nav class="pager"><a class="prev" href="ngram-eval.html"><span>→ הקודם</span>4.2 · הערכה, החלקה ויצירה</a><a class="next" href="nb.html"><span>הבא ←</span>5 · סיווג ו-Naive Bayes</a></nav>
 </div>
 </main>

@@ -221,7 +221,7 @@ function initBPE() {
   /* the lecture's "higher / highest" example: fixed rules applied to two words */
   $$(".bpeapply").forEach(box => {
     const rules = JSON.parse(box.dataset.rules);
-    stepper(box, bpeApply(box.dataset.w, rules), { q: `פיצול ${L(box.dataset.w)} עם החוקים מהשקף` });
+    stepper(box, bpeApply(box.dataset.w, rules), { q: `פיצול ${L(box.dataset.w)} עם שבעת החוקים` });
   });
 }
 

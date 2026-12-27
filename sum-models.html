@@ -42,8 +42,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <main>
 <header class="chap"><div class="chapmid"><div class="chapnum">סיכום יחידה · פרקים <bdi dir="ltr">5–10</bdi></div><div class="chaptitle">מה היה לנו: סיווג, ייצוג ותחביר</div></div></header>
 <div class="wrap">
-<p class="hook"><span class="gt" tabindex="0" data-tip="מסווג הסתברותי: בוחר את המחלקה עם P(c)·Π P(w|c), בהנחה שהמילים בלתי תלויות בהינתן המחלקה."><bdi dir="ltr">Naive Bayes</bdi></span>, <bdi dir="ltr">TF-IDF, HMM, word2vec, CKY</bdi> ומודלים נוירוניים בעמוד אחד: שורה תחתונה לכל חלק, כללים, ומילון.</p>
-
+<p class="hook"><span class="gt" data-tip="מסווג הסתברותי: בוחר את המחלקה עם P(c)·Π P(w|c), בהנחה שהמילים בלתי תלויות בהינתן המחלקה." tabindex="0"><bdi dir="ltr">Naive Bayes</bdi></span>, <bdi dir="ltr">TF-IDF, HMM, word2vec, CKY</bdi> ומודלים נוירוניים בעמוד אחד: שורה תחתונה לכל חלק, כללים, ומילון.</p>
 <section id="unit">
 <h2 id="map">🗺️ מפת היחידה</h2>
 <div class="tbl"><table class="unit"><tr><th>פרק</th><th>השורה התחתונה</th></tr>
@@ -62,14 +61,14 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><a href="gen.html">10.3 · דגימה, <bdi dir="ltr">top-k/top-p</bdi> ו-<bdi dir="ltr">LLM</bdi></a></td><td>טמפרטורה שולטת בגיוון. <bdi dir="ltr">top-k</bdi> שומר <bdi dir="ltr">k</bdi> מילים, <bdi dir="ltr">top-p</bdi> שומר עד מסה <bdi dir="ltr">p</bdi>, ומנרמלים מחדש.</td></tr>
 </table></div>
 <h2 id="rules">מה חייבים לזכור</h2>
-<div class="box summary"><h4>הכללים של היחידה</h4><ul>
-<li><span class="gt" tabindex="0" data-tip="מסווג הסתברותי: בוחר את המחלקה עם P(c)·Π P(w|c), בהנחה שהמילים בלתי תלויות בהינתן המחלקה."><bdi dir="ltr">Naive Bayes</bdi></span>: בייס עם הנחת אי-תלות, והחלקה נגד אפסים.</li>
-<li><span class="gt" tabindex="0" data-tip="log(N/DF): נמוך למילים שמופיעות בהרבה מסמכים, גבוה למילים נדירות."><bdi dir="ltr">IDF</bdi></span> של מילה שמופיעה בכל מסמך הוא 0.</li>
-<li><span class="gt" tabindex="0" data-tip="תכנות דינמי שמוצא את רצף התגיות הסביר ביותר ב-HMM, ב-O(m·|T|²)."><bdi dir="ltr">Viterbi</bdi></span> שומר את המסלול הטוב ביותר לכל תגית בכל עמודה.</li>
+<div class="kbox summary"><div class="kbox-h"><span>הכללים של היחידה</span></div><div class="kbox-b"><ul>
+<li><span class="gt" data-tip="מסווג הסתברותי: בוחר את המחלקה עם P(c)·Π P(w|c), בהנחה שהמילים בלתי תלויות בהינתן המחלקה." tabindex="0"><bdi dir="ltr">Naive Bayes</bdi></span>: בייס עם הנחת אי-תלות, והחלקה נגד אפסים.</li>
+<li><span class="gt" data-tip="log(N/DF): נמוך למילים שמופיעות בהרבה מסמכים, גבוה למילים נדירות." tabindex="0"><bdi dir="ltr">IDF</bdi></span> של מילה שמופיעה בכל מסמך הוא 0.</li>
+<li><span class="gt" data-tip="תכנות דינמי שמוצא את רצף התגיות הסביר ביותר ב-HMM, ב-O(m·|T|²)." tabindex="0"><bdi dir="ltr">Viterbi</bdi></span> שומר את המסלול הטוב ביותר לכל תגית בכל עמודה.</li>
 <li>מילים עם אותם שכנים מקבלות וקטורים דומים, גם אם לא הופיעו יחד.</li>
-<li><span class="gt" tabindex="0" data-tip="אלגוריתם תכנות דינמי, מלמטה למעלה, שבודק אם משפט נגזר מדקדוק ב-CNF ובונה את העצים."><bdi dir="ltr">CKY</bdi></span> רק על <bdi dir="ltr">CNF</bdi>.</li>
-<li><span class="gt" tabindex="0" data-tip="מחלקים את הציונים ב-θ לפני softmax: θ גדול משטיח את ההתפלגות, θ קטן מחדד אותה.">טמפרטורה</span> גבוהה משטיחה את ההתפלגות.</li>
-</ul></div>
+<li><span class="gt" data-tip="אלגוריתם תכנות דינמי, מלמטה למעלה, שבודק אם משפט נגזר מדקדוק ב-CNF ובונה את העצים." tabindex="0"><bdi dir="ltr">CKY</bdi></span> רק על <bdi dir="ltr">CNF</bdi>.</li>
+<li><span class="gt" data-tip="מחלקים את הציונים ב-θ לפני softmax: θ גדול משטיח את ההתפלגות, θ קטן מחדד אותה." tabindex="0">טמפרטורה</span> גבוהה משטיחה את ההתפלגות.</li>
+</ul></div></div>
 <h2 id="gloss">📚 מילון המושגים של היחידה</h2>
 <div class="box def"><h4>כל ההגדרות, לפי סדר הפרקים</h4><dl class="defs">
 <dt><a href="nb.html">סיווג מונחה</a></dt><dd>לומדים פונקציה מטקסט לתווית מתוך דוגמאות שהתווית שלהן ידועה.</dd>
@@ -122,7 +121,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt><a href="gen.html"><bdi dir="ltr">LLM</bdi></a></dt><dd><bdi dir="ltr">pre-training</bdi> על חיזוי הטוקן הבא, ואחריו <bdi dir="ltr">SFT</bdi> ו-<bdi dir="ltr">alignment</bdi>. <bdi dir="ltr">Agent = LLM + Harness</bdi>.</dd>
 </dl></div>
 </section>
-
 <nav class="pager"><a class="prev" href="gen.html"><span>→ הקודם</span>10.3 · דגימה, top-k/top-p ו-LLM</a><a class="next" href="summary.html"><span>הבא ←</span>📚 סיכום כללי: נוסחאות ומילון</a></nav>
 </div>
 </main>
