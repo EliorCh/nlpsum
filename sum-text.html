@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>מה היה לנו: טקסט ומודלי שפה · עיבוד שפה טבעית</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Suez+One&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="katex/katex.min.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&amp;family=Suez+One&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="katex/katex.min.css" rel="stylesheet"/>
 <style>.katex{direction: ltr !important}</style>
-<link rel="stylesheet" href="guide.css?v=2c4f2b25">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="nlp" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
+<link href="guide.css?v=2c4f2b25" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="nlp" data-fam="db" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--hyp)}
 .hook{font-size:1.12rem;color:var(--muted);margin:6px 0 14px}
 .box.def{border-inline-start-color:var(--hyp)}
@@ -62,7 +63,8 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <li><span class="gt" data-tip="מדד למודל שפה: ההסתברות ההפוכה של הטקסט, מנורמלת באורך. נמוך יותר = טוב יותר." tabindex="0"><bdi dir="ltr">perplexity</bdi></span> נמוך יותר הוא מודל טוב יותר.</li>
 </ul></div></div>
 <h2 id="gloss">📚 מילון המושגים של היחידה</h2>
-<div class="box def"><h4>כל ההגדרות, לפי סדר הפרקים</h4><dl class="defs">
+<div class="kbox theory"><div class="kbox-h"><span>כל ההגדרות, לפי סדר הפרקים</span></div>
+<div class="kbox-b"><dl class="defs">
 <dt><a href="intro.html">עיבוד שפה טבעית (<bdi dir="ltr">NLP</bdi>)</a></dt><dd>ענף של בינה מלאכותית שמאפשר למחשבים להבין שפה אנושית, לייצר אותה ולעבד אותה.</dd>
 <dt><a href="intro.html">הסתברות מותנית</a></dt><dd>ההסתברות של <bdi dir="ltr">A</bdi> בהינתן שידוע ש-<bdi dir="ltr">B</bdi> קרה.</dd>
 <dt><a href="intro.html">חוק בייס</a></dt><dd>מאפשר להפוך הסתברות מותנית: לחשב את <bdi dir="ltr">P</bdi>(<bdi dir="ltr">A</bdi>|<bdi dir="ltr">B</bdi>) מתוך <bdi dir="ltr">P</bdi>(<bdi dir="ltr">B</bdi>|<bdi dir="ltr">A</bdi>).</dd>
@@ -89,7 +91,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt><a href="ngram-eval.html">החלקה</a></dt><dd>הזזת מעט הסתברות לרצפים שלא נראו, כדי שלא יקבלו הסתברות 0.</dd>
 <dt><a href="ngram-eval.html"><bdi dir="ltr">Add-one</bdi></a></dt><dd>החלקת <bdi dir="ltr">Laplace</bdi>: מוסיפים 1 לכל ספירה, ואת גודל אוצר המילים למכנה.</dd>
 <dt><a href="ngram-eval.html"><bdi dir="ltr">&lt;UNK&gt;</bdi></a></dt><dd>תג אחד לכל המילים שלא נמצאות באוצר המילים.</dd>
-</dl></div>
+</dl></div></div>
 </section>
 <nav class="pager"><a class="prev" href="ngram-eval.html"><span>→ הקודם</span>4.2 · הערכה, החלקה ויצירה</a><a class="next" href="nb.html"><span>הבא ←</span>5 · סיווג ו-Naive Bayes</a></nav>
 </div>

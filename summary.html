@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>כל הקורס: נוסחאות ומילון מונחים · עיבוד שפה טבעית</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Suez+One&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="katex/katex.min.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&amp;family=Suez+One&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="katex/katex.min.css" rel="stylesheet"/>
 <style>.katex{direction: ltr !important}</style>
-<link rel="stylesheet" href="guide.css?v=2c4f2b25">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="nlp" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
+<link href="guide.css?v=2c4f2b25" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="nlp" data-fam="db" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--hyp)}
 .hook{font-size:1.12rem;color:var(--muted);margin:6px 0 14px}
 .box.def{border-inline-start-color:var(--hyp)}
@@ -50,7 +51,8 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><a href="sum-models.html">סיווג, ייצוג ותחביר</a></td><td>סיווג טקסטים ו-<bdi dir="ltr">Naive Bayes</bdi> · ייצוג מסמכים · תיוג חלקי דיבר ו-<bdi dir="ltr">HMM</bdi> · סמנטיקה וקטורית · ניתוח תחבירי · מודלי שפה מבוססי רשתות</td></tr>
 </table></div>
 <h2 id="formulas">📐 כל הנוסחאות</h2>
-<div class="box def"><h4>לפי סדר הפרקים</h4><h3>1 · מבוא ויסודות הסתברות</h3><p style="margin:8px 0 0">הסתברות מותנית:</p><span class="fline mathl">P(A|B) = P(A, B) / P(B)</span><p style="margin:8px 0 0">חוק בייס:</p><span class="fline mathl">P(A|B) = P(B|A) · P(A) / P(B)</span>
+<div class="kbox theory"><div class="kbox-h"><span>לפי סדר הפרקים</span></div>
+<div class="kbox-b"><h3>1 · מבוא ויסודות הסתברות</h3><p style="margin:8px 0 0">הסתברות מותנית:</p><span class="fline mathl">P(A|B) = P(A, B) / P(B)</span><p style="margin:8px 0 0">חוק בייס:</p><span class="fline mathl">P(A|B) = P(B|A) · P(A) / P(B)</span>
 <h3>2.1 · קורפוסים, נרמול וטוקנים</h3><p style="margin:8px 0 0">חוק <bdi dir="ltr">Heaps</bdi>:</p><span class="fline mathl">|V| = k · N^β ,   β &lt; 1</span>
 <h3>2.2 · חוק <bdi dir="ltr">Zipf</bdi> ו-<bdi dir="ltr">BPE</bdi></h3><p style="margin:8px 0 0">חוק <bdi dir="ltr">Zipf</bdi>:</p><span class="fline mathl">f(r) ∝ 1 / r</span>
 <h3>3 · מרחק עריכה מינימלי</h3><p style="margin:8px 0 0">המעבר בטבלה:</p><span class="fline mathl">D(i, j) = min( D(i−1, j) + 1,  D(i, j−1) + 1,  D(i−1, j−1) + sub )</span><p style="margin:8px 0 0">קיצור כשהחלפה עולה 2:</p><span class="fline mathl">D = M + N − 2·LCS</span>
@@ -65,7 +67,8 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <h3>10.2 · מודל שפה <bdi dir="ltr">feed-forward</bdi></h3><p style="margin:8px 0 0">אורך הקלט עם מטריצה משותפת <bdi dir="ltr">E</bdi>:</p><span class="fline mathl">k·d במקום k·|V|</span>
 <h3>10.3 · דגימה ו-<bdi dir="ltr">LLM</bdi></h3><p style="margin:8px 0 0"><bdi dir="ltr">softmax</bdi> עם טמפרטורה:</p><span class="fline mathl">pᵢ = e^(zᵢ/θ) / Σⱼ e^(zⱼ/θ)</span>
 <h2 id="glossary">📚 מילון מונחים</h2>
-<div class="box def"><h4>69 מונחים, לפי סדר האלף-בית</h4><dl class="defs">
+<div class="kbox theory"><div class="kbox-h"><span>69 מונחים, לפי סדר האלף-בית</span></div>
+<div class="kbox-b"><dl class="defs">
 <dt><a href="ngram-eval.html"><bdi dir="ltr">&lt;UNK&gt;</bdi></a></dt><dd>תג אחד לכל המילים שלא נמצאות ב<span class="gt" data-tip="קבוצת המילים השונות (types), מסומנת V. גודלה |V|." tabindex="0">אוצר המילים</span>.</dd>
 <dt><a href="dimred.html"><bdi dir="ltr">χ²</bdi></a></dt><dd>מבחן סטטיסטי שמודד כמה מילה ותווית תלויות זו בזו.</dd>
 <dt><a href="w2v-use.html">אנלוגיה</a></dt><dd>יחס בין זוגות מילים, שמופיע כהפרש קבוע בין הווקטורים.</dd>
@@ -135,8 +138,8 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt><a href="text.html"><bdi dir="ltr">Type</bdi></a></dt><dd>מילה שונה. <span class="gt" data-tip="קבוצת המילים השונות (types), מסומנת V. גודלה |V|." tabindex="0">אוצר המילים</span> הוא קבוצת ה-<bdi dir="ltr">types</bdi>.</dd>
 <dt><a href="hmm.html"><bdi dir="ltr">Viterbi</bdi></a></dt><dd><span class="gt" data-tip="פתרון בעיה מפתרונות של תת-בעיות קטנות שנשמרים בטבלה, כדי לא לחשב שוב." tabindex="0">תכנות דינמי</span> שמוצא את רצף התגיות הסביר ביותר, בלי לעבור על כל הרצפים.</dd>
 <dt><a href="semantics.html"><bdi dir="ltr">word2vec</bdi></a></dt><dd>מודל שלומד <span class="gt" data-tip="וקטור צפוף וקצר (מאות ממדים) שמייצג מילה. מילים דומות מקבלות וקטורים קרובים." tabindex="0"><bdi dir="ltr">embeddings</bdi></span> על ידי ניבוי של מילים שכנות.</dd>
-</dl></div>
-</div></section>
+</dl></div></div>
+</div></div></section>
 <nav class="pager"><a class="prev" href="sum-models.html"><span>→ הקודם</span>📌 סיכום: סיווג, ייצוג ותחביר</a><a class="next" href="exams.html"><span>הבא ←</span>מבחני אמצע קודמים, פתורים</a></nav>
 </div>
 </main>
