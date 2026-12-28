@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>ההשערה הדיסטריבוציונית ו-word2vec · עיבוד שפה טבעית</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Suez+One&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="katex/katex.min.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&amp;family=Suez+One&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="katex/katex.min.css" rel="stylesheet"/>
 <style>.katex{direction: ltr !important}</style>
-<link rel="stylesheet" href="guide.css?v=2c4f2b25">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="nlp" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
+<link href="guide.css?v=2c4f2b25" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="nlp" data-fam="db" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--hyp)}
 .hook{font-size:1.12rem;color:var(--muted);margin:6px 0 14px}
 .box.def{border-inline-start-color:var(--hyp)}
@@ -43,8 +44,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <main>
 <header class="chap"><div class="chapmid"><div class="chapnum">פרק 8 · סמנטיקה וקטורית · חלק 1 מתוך 2</div><div class="chaptitle">משמעות של מילים, <bdi dir="ltr">co-occurrence</bdi> ו-<bdi dir="ltr">word2vec</bdi></div></div></header>
 <div class="wrap">
-<p class="hook">איך מחשב יודע ששתי מילים דומות במשמעות? לפי השכנים שלהן.</p><p class="klead">לפי <strong>ההשערה הדיסטריבוציונית</strong>, מילים שמופיעות בהקשרים דומים הן בעלות משמעות דומה. אפשר לספור שכנים ב<strong>מטריצת <bdi dir="ltr">word-word</bdi></strong>, ולקבל וקטורים ארוכים ודלילים. <strong><bdi dir="ltr">word2vec</bdi></strong> לומד לנבא את השכנים, ומקבל לכל מילה <strong><bdi dir="ltr">embedding</bdi></strong>: וקטור קצר וצפוף.</p>
-
+<p class="hook">איך מחשב יודע ששתי מילים דומות במשמעות? לפי השכנים שלהן.</p><p class="klead">לפי <strong>ההשערה הדיסטריבוציונית</strong>, מילים שמופיעות בהקשרים דומים הן בעלות משמעות דומה. אפשר לספור שכנים ב<strong>מטריצת <bdi dir="ltr">word-word</bdi></strong>, ולקבל וקטורים ארוכים ודלילים. <strong><bdi dir="ltr">word2vec</bdi></strong> לומד לנבא את השכנים, ומקבל לכל מילה <strong><bdi dir="ltr"><span class="gt" data-tip="וקטור צפוף וקצר (מאות ממדים) שמייצג מילה. מילים דומות מקבלות וקטורים קרובים." tabindex="0">embedding</span></bdi></strong>: וקטור קצר וצפוף.</p>
 <section id="lex">
 <h2>סמנטיקה לקסיקלית: איך מילים קשורות</h2>
 <div class="tbl"><table><tr><th>קשר</th><th>מה זה</th><th>דוגמאות</th></tr>

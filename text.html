@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>קורפוסים, נרמול טקסט, tokens ו-types · עיבוד שפה טבעית</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Suez+One&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="katex/katex.min.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&amp;family=Suez+One&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="katex/katex.min.css" rel="stylesheet"/>
 <style>.katex{direction: ltr !important}</style>
-<link rel="stylesheet" href="guide.css?v=2c4f2b25">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="nlp" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
+<link href="guide.css?v=2c4f2b25" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="nlp" data-fam="db" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--hyp)}
 .hook{font-size:1.12rem;color:var(--muted);margin:6px 0 14px}
 .box.def{border-inline-start-color:var(--hyp)}
@@ -43,8 +44,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <main>
 <header class="chap"><div class="chapmid"><div class="chapnum">פרק 2 · טקסט, טוקנים וחוקי השפה · חלק 1 מתוך 2</div><div class="chaptitle">קורפוסים, נרמול טקסט, <bdi dir="ltr">tokens</bdi> ו-<bdi dir="ltr">types</bdi></div></div></header>
 <div class="wrap">
-<p class="hook">לפני שמחשבים משהו על טקסט, צריך להחליט מה נחשב מילה.</p><p class="klead"><strong>קורפוס</strong> הוא אוסף גדול של טקסטים. ב<strong>טוקניזציה</strong> מפרקים אותו ליחידות, וב<strong>נרמול</strong> מביאים מילים לצורה אחידה. סופרים בשתי דרכים: <strong><bdi dir="ltr">token</bdi></strong> הוא כל הופעה של מילה, ו-<strong><bdi dir="ltr">type</bdi></strong> הוא מילה שונה. לפי <strong>חוק <bdi dir="ltr">Heaps</bdi></strong>, ככל שהקורפוס גדל אוצר המילים ממשיך לגדול, אבל לאט יותר.</p>
-
+<p class="hook">לפני שמחשבים משהו על טקסט, צריך להחליט מה נחשב מילה.</p><p class="klead"><strong>קורפוס</strong> הוא אוסף גדול של טקסטים. ב<strong><span class="gt" data-tip="פירוק טקסט ליחידות קטנות (טוקנים), למשל מילים וסימני פיסוק." tabindex="0">טוקניזציה</span></strong> מפרקים אותו ליחידות, וב<strong>נרמול</strong> מביאים מילים לצורה אחידה. סופרים בשתי דרכים: <strong><bdi dir="ltr">token</bdi></strong> הוא כל הופעה של מילה, ו-<strong><bdi dir="ltr">type</bdi></strong> הוא מילה שונה. לפי <strong>חוק <bdi dir="ltr">Heaps</bdi></strong>, ככל שהקורפוס גדל אוצר המילים ממשיך לגדול, אבל לאט יותר.</p>
 <section id="corpora">
 <h2>קורפוסים</h2>
 <p><span class="gt" data-tip="מאגר טקסטים (ברבים: corpora). משמש לאימון ולהערכה של מודלי NLP." tabindex="0">קורפוס</span> (ברבים <bdi dir="ltr">corpora</bdi>) הוא מאגר טקסטואלי. קורפוסים משקפים איך משתמשים בשפה בפועל, ומשמשים גם לאימון וגם להערכה של מודלים. דוגמאות: ויקיפדיה (יותר מ-7 מיליון ערכים באנגלית, כ-340 שפות), ה-<bdi dir="ltr">Wall Street Journal</bdi> (עיתון כלכלי), רשתות חברתיות (<bdi dir="ltr">Reddit</bdi>, טוויטר, יוטיוב) ו-<bdi dir="ltr">Project Gutenberg</bdi> (ספרים).</p>
